@@ -1,0 +1,28 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const fmt = (d: Date) =>
+  d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Karachi" });
+---
+<BaseLayout title="Blog | Bytellia" description="Notes from Bytellia, a three-person software team in Bhakkar, Pakistan: building QuickCards and Web PDF, design, SEO and small-team lessons.">
+  <section><div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Blog</p>
+      <h1>Notes from a small team</h1>
+      <p>Building products from Bhakkar, Pakistan — what we ship, what we learn, and what we would do differently. Also available as <a href="/rss.xml">RSS</a>.</p>
+    </div>
+    <div class="grid grid-2">
+      {posts.map((post) => (
+        <article class="card">
+          <span class="meta">{fmt(post.data.pubDate).toUpperCase()}</span>
+          <h3 style="margin-top:16px"><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
+          <p>{post.data.description}</p>
+          <p><a class="card-link" href={`/blog/${post.id}/`}>Read the post →</a></p>
+        </article>
+      ))}
+    </div>
+  </div></section>
+</BaseLayout>

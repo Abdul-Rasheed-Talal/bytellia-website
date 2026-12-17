@@ -84,7 +84,8 @@ edges, other logos — enters that zone.
 ## 3. Colour
 
 Semantic tokens live in `tokens.css` (`--bg`, `--surface`, `--text`,
-`--muted`, `--primary`, `--signal`, `--signal-text`, `--border`).
+`--muted`, `--primary`, `--on-primary`, `--signal`, `--signal-text`,
+`--on-signal`, `--border`).
 Always use the token, never a raw hex, in product code.
 
 ### Light
@@ -95,7 +96,9 @@ Always use the token, never a raw hex, in product code.
 | `--surface` | `#FFFFFF` | — | Cards, panels |
 | `--text` | `#0A0A0A` | 19:1 | Body text, headings |
 | `--muted` | `#525252` | 7.5:1 | Secondary text |
-| `--primary` | `#0A0A0A` | — | Primary buttons, key UI (paper text on it) |
+| `--primary` | `#0A0A0A` | — | Primary buttons, key UI |
+| `--on-primary` | `#FAFAF9` | 19:1 on `--primary` | **Text on primary buttons — always this token** |
+| `--on-signal` | `#0A0A0A` | 6.4:1 on `--signal` | Text on a lime fill (ink; white is 3.1:1, never) |
 | `--signal` | `#65A30D` | 3.0:1 | **Large text / UI graphics / decoration only** |
 | `--signal-text` | `#3F6212` | 6.8:1 | Lime-family **text** on light (links, labels) |
 | `--border` | `#E7E5E4` | — | Hairlines, dividers |
@@ -108,7 +111,9 @@ Always use the token, never a raw hex, in product code.
 | `--surface` | `#171717` | — | Cards, panels |
 | `--text` | `#FAFAF9` | 19:1 | Body text, headings |
 | `--muted` | `#A3A3A3` | 7.9:1 | Secondary text |
-| `--primary` | `#FAFAF9` | — | Primary buttons, key UI (ink text on it) |
+| `--primary` | `#FAFAF9` | — | Primary buttons, key UI |
+| `--on-primary` | `#0A0A0A` | 19:1 on `--primary` | **Text on primary buttons — always this token** |
+| `--on-signal` | `#0A0A0A` | 13.1:1 on `--signal` | Text on a lime fill |
 | `--signal` | `#A3E635` | 13.1:1 | Signal accent — text-safe on dark |
 | `--signal-text` | `#A3E635` | 13.1:1 | Same as `--signal` on dark |
 | `--border` | `#262626` | — | Hairlines, dividers |
@@ -121,8 +126,12 @@ Always use the token, never a raw hex, in product code.
 2. **One signal per view.** A lime rule, a live dot, one highlighted number —
    pick the thing that matters. Primary actions stay ink/paper; lime is not
    the default button colour.
-3. **Ink on lime, paper on ink.** Text on a lime fill is `#0A0A0A` (dark) —
-   on light, white on `#65A30D` only for large/bold text.
+3. **Ink on lime, paper on ink.** Text on a lime fill is always ink
+   (`--on-signal` `#0A0A0A`, 6.4:1 on light lime, 13.1:1 on dark lime);
+   white on `#65A30D` is 3.1:1 and is never used. Primary-button text is
+   always `--on-primary` (19:1 both themes) — never `--muted` or `--text`,
+   and nav-link styles must not override button text colour (scope them
+   `:not(.btn)`; this exact bug shipped once, 2026-12-18).
 4. No new colours without a reason. Status colours (error/success) in
    products are functional, kept muted, and never used as brand decoration.
 

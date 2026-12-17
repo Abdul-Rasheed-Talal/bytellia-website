@@ -23,10 +23,10 @@
   --text: #0A0A0A;            /* 19:1 on --bg */
   --muted: #525252;           /* 7.5:1 on --bg */
   --primary: #0A0A0A;         /* primary buttons / key UI */
-  --on-primary: #FAFAF9;
+  --on-primary: #FAFAF9;      /* text on --primary: 19:1 — buttons MUST use this, never --muted/--text */
   --signal: #65A30D;          /* 3.0:1 — large/UI/decorative only */
   --signal-text: #3F6212;     /* 6.8:1 — lime-family text on light */
-  --on-signal: #FFFFFF;       /* text on a --signal fill: large/bold only */
+  --on-signal: #0A0A0A;       /* ink text on lime fill: 6.4:1 AA (white was 3.1:1 — never) */
   --border: #E7E5E4;
   --focus-ring: #3F6212;      /* visible on light; use --signal-text value */
 
@@ -102,7 +102,7 @@
   --text: #FAFAF9;
   --muted: #A3A3A3;           /* 7.9:1 on --bg */
   --primary: #FAFAF9;
-  --on-primary: #0A0A0A;
+  --on-primary: #0A0A0A;      /* text on --primary: 19:1 */
   --signal: #A3E635;          /* 13.1:1 on --bg — text-safe on dark */
   --signal-text: #A3E635;
   --on-signal: #0A0A0A;       /* ink text on lime fill */
@@ -122,7 +122,7 @@
     --text: #FAFAF9;
     --muted: #A3A3A3;
     --primary: #FAFAF9;
-    --on-primary: #0A0A0A;
+    --on-primary: #0A0A0A;      /* text on --primary: 19:1 */
     --signal: #A3E635;
     --signal-text: #A3E635;
     --on-signal: #0A0A0A;

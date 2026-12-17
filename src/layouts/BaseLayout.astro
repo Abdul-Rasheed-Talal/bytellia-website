@@ -28,7 +28,11 @@ const jsonLd = {
       description:
         "A three-person software team in Bhakkar, Pakistan building focused web products such as QuickCards and Web PDF.",
       address: { "@type": "PostalAddress", addressLocality: "Bhakkar", addressCountry: "PK" },
-      founder: { "@type": "Person", name: "Abdul Rasheed Talal" },
+      founder: [
+        { "@type": "Person", name: "Abdul Rasheed Talal" },
+        { "@type": "Person", name: "Ali Raza" },
+        { "@type": "Person", name: "Muhammad Imran" },
+      ],
       sameAs: [
         "https://www.instagram.com/bytelliahq",
         "https://www.threads.net/@bytelliahq",

@@ -22,7 +22,7 @@ We are also building **MediCore**, a hospital management system, as a final-year
 
 ## The team
 
-Three people, named: **Abdul Rasheed Talal** (founder), **Ali Raza**, and **Muhammad Imran**. No invented headcount and no stock-photo team page. When you email [hello@bytellia.com](mailto:hello@bytellia.com), one of us replies — the same people who build the software.
+Three co-founders, named: **Abdul Rasheed Talal**, **Ali Raza**, and **Muhammad Imran**. No invented headcount and no stock-photo team page. When you email [hello@bytellia.com](mailto:hello@bytellia.com), one of us replies — the same people who build the software.
 
 ## What this blog will cover
 

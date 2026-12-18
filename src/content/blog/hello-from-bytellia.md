@@ -16,7 +16,7 @@ Big software tries to do everything and often does the basics badly. We would ra
 
 **[QuickCards](https://quickcards.bytellia.com)** is our free greeting-card maker: 600+ templates across 34 occasions, from birthdays and weddings to Eid, Christmas, thank-you and sorry cards. Pick a design, add your words, then download or share the finished card. It runs on its own subdomain, and it is the product most people will meet first.
 
-**[Web PDF](https://web-pdf-virid.vercel.app)** is a free PDF tool that runs entirely in your browser. Merge files, reorder pages, rotate them, or delete the ones you do not need — your documents are not uploaded to a server.
+**[Web PDF](https://pdf.bytellia.com)** is a free PDF tool that runs entirely in your browser. Merge files, reorder pages, rotate them, or delete the ones you do not need — your documents are not uploaded to a server.
 
 We are also building **MediCore**, a hospital management system, as a final-year project. It is in development, built specification-first module by module, and it is not a commercial product today. We mention it because it shows how we work: written specs before code, small verified pieces, honest status.
 

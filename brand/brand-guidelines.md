@@ -268,3 +268,22 @@ ads or print at scale:
 
 This is a pointer, not legal advice — confirm classes and process with IPO
 Pakistan or a local IP lawyer when filing.
+
+## 11. Design system in code: DESIGN.md + antislop (mandatory)
+
+Every Bytellia website/product repo carries, at its root:
+
+- `DESIGN.md` — the Signal Ink direction in this document, written for
+  coding agents (tokens, type, shape, voice, copy rules). Canonical copy is
+  kept identical across repos except a short per-product note at the end.
+- `.agents/skills/antislop*` — the antislop-ai skills (v4.1.1, installed via
+  `npx antislop-ai` or manual copy): the filter that removes generic AI UI,
+  copy, and code patterns. antislop prescribes no colours/fonts; DESIGN.md
+  supplies the direction. Neither replaces the other.
+- An `AGENTS.md` pointer section telling agents to load both before any UI
+  or user-facing copy work.
+
+New product checklist: copy `brand/tokens.css` + logo SVGs, add DESIGN.md,
+install antislop skills, add the AGENTS.md pointer — before the first page
+is designed, not after. Consistency across products is a brand requirement,
+not a preference.

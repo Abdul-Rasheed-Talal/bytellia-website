@@ -28,7 +28,11 @@ const jsonLd = {
       description:
         "A three-person software team in Bhakkar, Pakistan building focused web products such as QuickCards and Web PDF.",
       address: { "@type": "PostalAddress", addressLocality: "Bhakkar", addressCountry: "PK" },
-      founder: { "@type": "Person", name: "Abdul Rasheed Talal" },
+      founder: [
+        { "@type": "Person", name: "Abdul Rasheed Talal" },
+        { "@type": "Person", name: "Ali Raza" },
+        { "@type": "Person", name: "Muhammad Imran" },
+      ],
       sameAs: [
         "https://www.instagram.com/bytelliahq",
         "https://www.threads.net/@bytelliahq",
@@ -42,6 +46,7 @@ const jsonLd = {
       "@id": "https://bytellia.com/#website",
       url: "https://bytellia.com/",
       name: "Bytellia",
+      alternateName: "bytellia.com",
       publisher: { "@id": "https://bytellia.com/#organization" },
       inLanguage: "en",
     },
@@ -74,6 +79,7 @@ const jsonLd = {
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Bytellia" />
+    <meta name="application-name" content="Bytellia" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

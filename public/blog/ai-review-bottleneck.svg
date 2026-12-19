@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-label="Diagram: AI code generation is fast, review pickup is the bottleneck">
+<rect width="1200" height="520" fill="#FAFAF9"/>
+<text x="60" y="70" font-family="Geist, Inter, sans-serif" font-size="34" font-weight="600" fill="#0A0A0A">Where AI-written code waits</text>
+<text x="60" y="108" font-family="Geist, Inter, sans-serif" font-size="19" fill="#52525B">LinearB 2026 benchmarks, 8.1M pull requests, 75th percentile</text>
+<g font-family="Geist, Inter, sans-serif">
+<rect x="60" y="160" width="300" height="150" rx="14" fill="#0A0A0A"/>
+<text x="90" y="215" font-size="22" font-weight="600" fill="#FAFAF9">Generate</text>
+<text x="90" y="252" font-size="18" fill="#D4D4D8">Fast, cheap, large</text>
+<text x="90" y="282" font-size="18" fill="#A3E635">408 lines (AI-assisted)</text>
+<path d="M375 235 H455" stroke="#0A0A0A" stroke-width="4"/><path d="M445 222 L462 235 L445 248" fill="none" stroke="#0A0A0A" stroke-width="4"/>
+<rect x="475" y="160" width="300" height="150" rx="14" fill="#A3E635"/>
+<text x="505" y="215" font-size="22" font-weight="600" fill="#0A0A0A">Review pickup</text>
+<text x="505" y="252" font-size="18" fill="#27272A">The bottleneck</text>
+<text x="505" y="282" font-size="18" font-weight="600" fill="#0A0A0A">17.6h wait vs 3.4h manual</text>
+<path d="M790 235 H870" stroke="#0A0A0A" stroke-width="4"/><path d="M860 222 L877 235 L860 248" fill="none" stroke="#0A0A0A" stroke-width="4"/>
+<rect x="890" y="160" width="250" height="150" rx="14" fill="#FFFFFF" stroke="#D4D4D8" stroke-width="2"/>
+<text x="920" y="215" font-size="22" font-weight="600" fill="#0A0A0A">Merge</text>
+<text x="920" y="252" font-size="18" fill="#52525B">Within 30 days</text>
+<text x="920" y="282" font-size="18" font-weight="600" fill="#65A30D">32.7% AI vs 84.4%</text>
+</g>
+<text x="60" y="400" font-family="Geist, Inter, sans-serif" font-size="20" fill="#27272A">Fix: smaller changes, spec first, tests attached, measure merging — not generating.</text>
+<text x="60" y="460" font-family="Geist Mono, monospace" font-size="16" fill="#71717A">bytellia.com · source: LinearB 2026</text>
+</svg>

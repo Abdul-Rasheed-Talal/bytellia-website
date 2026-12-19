@@ -10,8 +10,9 @@ interface Props {
   ogType?: string;
   pubDate?: Date;
   author?: string;
+  schema?: Record<string, unknown>;
 }
-const { title, description, noindex = false, ogType = "website", pubDate, author } = Astro.props;
+const { title, description, noindex = false, ogType = "website", pubDate, author, schema } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL("/og-image.png", Astro.site);
 const jsonLd = {
@@ -26,12 +27,13 @@ const jsonLd = {
       email: "hello@bytellia.com",
       slogan: "Small tools, made properly.",
       description:
-        "A three-person software team in Bhakkar, Pakistan building focused web products such as QuickCards and Web PDF.",
+        "A four-person software team in Bhakkar, Pakistan building focused web products such as QuickCards and Web PDF.",
       address: { "@type": "PostalAddress", addressLocality: "Bhakkar", addressCountry: "PK" },
       founder: [
         { "@type": "Person", name: "Abdul Rasheed Talal" },
         { "@type": "Person", name: "Ali Raza" },
         { "@type": "Person", name: "Muhammad Imran" },
+        { "@type": "Person", name: "Abdul Saboor" },
       ],
       sameAs: [
         "https://www.instagram.com/bytelliahq",
@@ -110,6 +112,7 @@ const jsonLd = {
       } catch (e) {}
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

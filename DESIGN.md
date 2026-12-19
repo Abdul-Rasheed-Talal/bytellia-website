@@ -8,8 +8,8 @@
 
 ## Identity
 
-- Bytellia is a three-person software team in Bhakkar, Pakistan: Abdul Rasheed
-  Talal, Ali Raza, and Muhammad Imran — **all three are co-founders; there is
+- Bytellia is a four-person software team in Bhakkar, Pakistan: Abdul Rasheed
+  Talal, Ali Raza, Muhammad Imran, and Abdul Saboor — **all four are co-founders; there is
   no solo founder.** Never title one person "Founder" alone.
 - Tagline: **Small tools, made properly.** Handle: @bytelliahq. Domain:
   bytellia.com. Email: hello@bytellia.com.

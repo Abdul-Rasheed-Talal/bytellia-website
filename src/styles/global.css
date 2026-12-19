@@ -365,3 +365,27 @@ footer.site ul a:hover{color:var(--text)}
 .prose strong{color:var(--text)}
 .prose a{color:var(--signal-text);text-underline-offset:3px}
 .prose code{font-family:var(--font-mono);font-size:.9em}
+
+/* IA additions: breadcrumbs, jump nav, pricing (2026-12-19) */
+.breadcrumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.92rem;color:var(--muted);margin:0 0 26px}
+.breadcrumb a{color:var(--muted);text-decoration:none;padding:6px 2px}
+.breadcrumb a:hover{color:var(--text);text-decoration:underline;text-underline-offset:3px}
+.breadcrumb [aria-current="page"]{color:var(--text);font-weight:600}
+.jump-nav{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0}
+.jump-nav a{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border:1px solid var(--border);
+  border-radius:8px;background:var(--surface);color:var(--text);text-decoration:none;font-weight:550;font-size:.95rem}
+.jump-nav a:hover{border-color:var(--text)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.price{font-size:1.9rem;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:6px 0 4px;color:var(--text)}
+.price .per{font-size:.95rem;font-weight:550;color:var(--muted);letter-spacing:0}
+.price-note{font-family:"Geist Mono",ui-monospace,monospace;font-size:.8rem;color:var(--signal-text);
+  text-transform:uppercase;letter-spacing:.1em;font-weight:600;margin:0}
+.plan-meta{display:flex;flex-wrap:wrap;gap:8px 20px;border-top:1px solid var(--border);
+  padding-top:16px;margin-top:18px;font-size:.94rem;color:var(--muted)}
+.plan-meta strong{color:var(--text);font-weight:600}
+.card .plan-cta{margin-top:20px}
+.anchor{scroll-margin-top:96px}
+@media (max-width:900px){.grid-4{grid-template-columns:1fr 1fr}}
+@media (max-width:680px){.grid-4{grid-template-columns:1fr}
+  .nav-links a:not(.btn){min-height:44px;display:flex;align-items:center}
+  .icon-btn{width:44px;height:44px}}

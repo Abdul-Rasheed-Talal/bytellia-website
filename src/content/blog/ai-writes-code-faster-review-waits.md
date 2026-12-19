@@ -14,6 +14,8 @@ First, AI pull requests merge within 30 days **32.7%** of the time, against **84
 
 Read together, those numbers describe a queue, not a coding problem. Generation got cheap. Attention did not. A change that is two and a half times larger, written by a tool nobody on the team quite owns, lands in a reviewer's list and stays there. Then, when review finally starts, LinearB found AI-assisted changes clear review *faster* than manual ones — 3.2 hours against 4.2. The largest changes receive the least reading. That is the part that should worry people, more than any benchmark score.
 
+![Diagram: AI code generation is fast, review pickup is the bottleneck, merge rate drops](/blog/ai-review-bottleneck.svg)
+
 ## Why this matches what we see
 
 We are three people in Bhakkar building [QuickCards](https://quickcards.bytellia.com), [Web PDF](https://pdf.bytellia.com), and a hospital management system called MediCore. We use AI tools every day, and the pattern above is familiar in miniature.

@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://bytellia.com/" },
+    { "@type": "ListItem", position: 2, name: "Team", item: "https://bytellia.com/team/" },
+  ],
+};
+---
+<BaseLayout title="Team — the four co-founders of Bytellia" description="Meet the Bytellia team: co-founders Abdul Rasheed Talal, Ali Raza, Muhammad Imran and Abdul Saboor, a four-person software team in Bhakkar, Pakistan." schema={schema}>
+<section class="page-hero"><div class="wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Team</span></nav>
+  <p class="eyebrow">The team</p>
+  <h1>Four people.<br>No hand-offs.</h1>
+  <p class="lead">Bytellia is four co-founders in Bhakkar, Pakistan. The people on this page scope the work, write the code, check it on real phones, and answer your email. There is no one behind them to be handed off to.</p>
+  <nav class="jump-nav" aria-label="On this page">
+    <a href="#members">Members</a><a href="#how-we-work">How we work</a><a href="#work-with-us">Work with us</a>
+  </nav>
+</div></section>
+
+<section class="tight anchor" id="members"><div class="wrap">
+  <div class="section-head">
+    <h2>Members</h2>
+    <p>Named, with the skills each person actually brings. Initials stand in for photos until we take proper ones — we would rather show initials than stock faces.</p>
+  </div>
+  <div class="grid grid-2">
+    <article class="card">
+      <div class="avatar lime" aria-hidden="true">AR</div>
+      <h3>Abdul Rasheed Talal</h3>
+      <p class="role">Co-founder</p>
+      <p>Leads product and engineering. Builds across the stack with React, Node.js, Python and TypeScript, and owns the spec-first process behind MediCore. Usually the first person to reply to your email.</p>
+      <div class="pill-row"><span class="pill">React</span><span class="pill">Node.js</span><span class="pill">Python</span><span class="pill">TypeScript</span></div>
+    </article>
+    <article class="card">
+      <div class="avatar" aria-hidden="true">AR</div>
+      <h3>Ali Raza</h3>
+      <p class="role">Co-founder</p>
+      <p>Builds interfaces and the services behind them: React on the front end, Express APIs and SQL databases on the back end. Recent work includes the three-design Sorry flow on QuickCards.</p>
+      <div class="pill-row"><span class="pill">React</span><span class="pill">Express</span><span class="pill">SQL</span></div>
+    </article>
+    <article class="card">
+      <div class="avatar" aria-hidden="true">MI</div>
+      <h3>Muhammad Imran</h3>
+      <p class="role">Co-founder</p>
+      <p>Focuses on back-end systems and deployment: SQL data modelling, Node.js and Express services, and Docker-based packaging so releases are routine rather than risky.</p>
+      <div class="pill-row"><span class="pill">SQL</span><span class="pill">Node.js</span><span class="pill">Express</span><span class="pill">Docker</span></div>
+    </article>
+    <article class="card">
+      <div class="avatar" aria-hidden="true">AS</div>
+      <h3>Abdul Saboor</h3>
+      <p class="role">Co-founder</p>
+      <p>Works across product development with the rest of the team, helping turn written scope into shipped, checked software.</p>
+      <div class="pill-row"><span class="pill">Product development</span></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="alt anchor" id="how-we-work"><div class="wrap">
+  <div class="section-head">
+    <p class="eyebrow">How we work</p>
+    <h2>Small team, short loop</h2>
+    <p>Four people means a project cannot get lost between departments. The same loop runs on our own products and on client work.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><span class="n">01</span><h3>Understand first</h3><p>Who uses this, what does success look like, and what can we leave out? The problem comes before the tech stack.</p></div>
+    <div class="step"><span class="n">02</span><h3>Write it down</h3><p>Scope, screens and rules go into a short written spec before code, so surprises surface on paper where they are cheap.</p></div>
+    <div class="step"><span class="n">03</span><h3>Build in slices</h3><p>Small, verifiable pieces, shown working early. QuickCards and Web PDF are maintained the same way, release by release.</p></div>
+    <div class="step"><span class="n">04</span><h3>Verify, then launch</h3><p>Links, forms, mobile layouts and edge cases checked before anything is called done — and we stay reachable after launch.</p></div>
+  </div>
+  <p style="margin-top:36px"><a class="card-link" href="/about/">Why we started Bytellia</a> · <a class="card-link" href="/products/">What we have shipped</a></p>
+</div></section>
+
+<section class="tight anchor" id="work-with-us"><div class="wrap"><div class="cta">
+  <p class="eyebrow">Work with us</p>
+  <h2>Talk to the team directly</h2>
+  <p>Tell us what you are trying to build and who it is for. A co-founder replies — the same people who would do the work.</p>
+  <div class="hero-cta" style="justify-content:center">
+    <a class="btn" href="mailto:hello@bytellia.com">hello@bytellia.com</a>
+    <a class="btn ghost" href="/services/">Services and pricing</a>
+  </div>
+</div></div></section>
+</BaseLayout>

@@ -8,7 +8,7 @@ export async function GET(context: APIContext) {
   );
   return rss({
     title: "Bytellia Blog",
-    description: "Notes from a three-person software team in Bhakkar, Pakistan.",
+    description: "Notes from a four-person software team in Bhakkar, Pakistan.",
     site: context.site!,
     items: posts.map((post) => ({
       title: post.data.title,

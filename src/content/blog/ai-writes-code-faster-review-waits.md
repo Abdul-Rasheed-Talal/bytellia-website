@@ -1,7 +1,8 @@
 ---
 title: "AI writes code faster. Review is where it now waits"
-description: "LinearB analysed 8.1 million pull requests. AI pull requests merge far less often and wait far longer for review. What a three-person team in Bhakkar does about that."
+description: "LinearB analysed 8.1 million pull requests. AI pull requests merge far less often and wait far longer for review. Why review, not generation, is now the bottleneck."
 pubDate: 2026-12-19
+updatedDate: 2026-12-21
 author: "Abdul Rasheed Talal"
 tags: ["ai", "software-development", "code-review", "engineering"]
 ---
@@ -16,21 +17,19 @@ Read together, those numbers describe a queue, not a coding problem. Generation 
 
 ![Diagram: AI code generation is fast, review pickup is the bottleneck, merge rate drops](/blog/ai-review-bottleneck.svg)
 
-## Why this matches what we see
+## Why size changes review behaviour
 
-We are three people in Bhakkar building [QuickCards](https://quickcards.bytellia.com), [Web PDF](https://pdf.bytellia.com), and a hospital management system called MediCore. We use AI tools every day, and the pattern above is familiar in miniature.
-
-When a change arrives as one large, confident block, review slows down even in a team of three. Nobody wants to be the person who waved through 400 lines they only skimmed. When the same work arrives as a small, named piece — one module, one task, tests attached — it moves. Our MediCore work is organised exactly that way: written specification first, then backend, frontend, tests, and review as separate steps, each merged only when its checks pass. That structure was not designed for AI. It was designed because a final-year hospital system has to be defensible in a viva. It turns out to be the same structure that makes AI-written code reviewable.
+When a change arrives as one large, confident block, review slows down. Nobody wants to be the person who waved through 400 lines they only skimmed, so the change waits for a reviewer with time and context. When the same work arrives as a small, named piece — one module, one task, tests attached — it is easier to pick up, easier to check against its stated intention, and easier to reject without rejecting a week of work. Specification-first development, where rules are written and approved before code exists, gives reviewers that intention to compare against.
 
 There is a second lesson in the LinearB data that gets less attention. AI contributions refactor far less: at the 75th percentile, 37% of an unassisted pull request modifies existing code, against 22% for AI-assisted and 17% for agentic work. Models prefer adding new paths to improving old ones. Left alone, a codebase grows sideways — more files, more parallel ways of doing the same thing — while the original rough edges stay. Anyone who has maintained a product for a year knows that is where the real cost lives.
 
-## What we would tell a small team
+## What teams can do about it
 
 None of this argues against using AI. It argues for spending the saved time where the bottleneck moved.
 
 Keep changes small enough to hold in your head. LinearB has long used roughly 300 lines as that line; AI-assisted work routinely crosses it, so split before you open the pull request, not after a reviewer complains.
 
-Write the specification before the code, even briefly. A reviewer who can compare code against a stated intention reviews faster and catches more than one reading code cold. This is the single habit that has helped us most.
+Write the specification before the code, even briefly. A reviewer who can compare code against a stated intention reviews faster and catches more than one reading code cold. It is also the habit that makes AI-written code checkable by someone other than its author.
 
 Make tests part of the change, not a follow-up. A green test suite does not prove a change is right, but it gives a reviewer something to trust besides the author's confidence — and with AI authorship, confidence is the one signal that means nothing.
 
@@ -38,8 +37,8 @@ Finally, measure merging, not generating. Lines produced and tokens spent are ea
 
 ## The honest caveat
 
-LinearB's dataset comes from organisations that already measure delivery, and its AI classification depends on detecting AI involvement from git signals, so some AI-assisted work is probably counted as unassisted. The relationships are correlational. We are not treating 32.7% as a law of nature.
+LinearB's dataset comes from organisations that already measure delivery, and its AI classification depends on detecting AI involvement from git signals, so some AI-assisted work is probably counted as unassisted. The relationships are correlational. The 32.7% figure should not be treated as a law of nature.
 
-But the direction is hard to argue with, and it matches our own small sample: AI did not remove the developer's job. It moved it — from typing code to specifying, reviewing, and deciding what should exist. Teams that reorganise around that will ship more. Teams that only generate faster will build a longer queue.
+But the direction is hard to argue with: AI did not remove the developer's job. It moved it — from typing code to specifying, reviewing, and deciding what should exist. Teams that reorganise around that will ship more. Teams that only generate faster will build a longer queue.
 
-*Sources: [LinearB 2026 Engineering Benchmarks](https://linearb.io/library/engineering-benchmarks-and-research) and [LinearB, AI in software development: what the 2026 data shows](https://linearb.io/library/ai-in-software-development). Figures are LinearB's; the interpretation and team experience are ours.*
+*Sources: [LinearB 2026 Engineering Benchmarks](https://linearb.io/library/engineering-benchmarks-and-research) and [LinearB, AI in software development: what the 2026 data shows](https://linearb.io/library/ai-in-software-development). Figures are LinearB's; the interpretation is ours.*

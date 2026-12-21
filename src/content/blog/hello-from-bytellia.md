@@ -2,6 +2,7 @@
 title: "Hello from Bytellia: small tools, made properly"
 description: "We are a three-person software team in Bhakkar, Pakistan. This is who we are, what we have shipped — QuickCards and Web PDF — and what this blog will be about."
 pubDate: 2026-12-18
+updatedDate: 2026-12-21
 author: "Abdul Rasheed Talal"
 tags: ["bytellia", "quickcards", "launch"]
 ---

@@ -1,7 +1,8 @@
 ---
 title: "Bun 1.5 compiles TypeScript ahead of time. Your types finally pay rent"
-description: "Bun 1.5 adds bun compile, an ahead-of-time compiler that turns TypeScript and npm packages into a native executable. Claude Code already ships this way. Here is where it helps a small team, and where it does not."
+description: "Bun 1.5 adds bun compile, an ahead-of-time compiler that turns TypeScript and npm packages into a native executable. Claude Code already ships this way. Here is where it helps, and where it does not."
 pubDate: 2026-12-21
+updatedDate: 2026-12-21
 author: "Abdul Rasheed Talal"
 tags: ["bun", "typescript", "javascript", "compilers", "software-development"]
 ---
@@ -32,16 +33,14 @@ The constraints are practical, not theoretical. You can only build for the platf
 
 The same release also folds a type checker, linter and formatter into the Bun binary, and `Bun.serve()` and `bun build` now default to production mode — a breaking change worth checking before anyone runs `bun upgrade` on a deploy pipeline.
 
-## What this means for a four-person team in Bhakkar
+## Where it fits
 
-Most of what we ship does not need this yet, and saying so is part of the point. [QuickCards](https://quickcards.bytellia.com) is a static site on Cloudflare; there is no server process to start faster. [Web PDF](https://pdf.bytellia.com) runs in the browser, where files stay on the user's machine. This site is Astro output. AOT compilation solves a problem — cold starts and memory in long-lived or frequently-started processes — that static hosting already solved for us by having no process at all.
+AOT compilation solves a specific problem: cold starts and memory in frequently-started or memory-constrained processes. Static sites and browser apps do not have that problem — there is no server process to start faster — so for them `bun compile` changes nothing.
 
-Where it gets interesting is the next thing a small team usually builds: a small API, a CLI for a client, a background worker. Those are exactly the shapes AOT suits. A compiled binary is also a simpler thing to hand a client than "install Node, then install these packages" — one file, no runtime to manage, and 19.4 MB for a trimmed hello world by Bun's count. For a team of four co-founders that cannot afford a platform engineer, fewer moving parts on a client's machine is worth real money.
+Where it fits is the shape of program that starts often and runs briefly, or runs everywhere: a CLI, a small API, a background worker, a serverless function. Those are exactly the shapes AOT suits. A compiled binary is also simpler to distribute than "install Node, then install these packages" — one file, no runtime to manage, and 19.4 MB for a trimmed hello world by Bun's count. Fewer moving parts on the machine that runs it is worth real money.
 
-There is a quieter lesson in `--explain`. Sloppy types used to cost nothing at runtime, so nobody paid to fix them. Now a vague type shows up as a slower line in a report — the cost becomes visible, so it gets managed. MediCore, the hospital system we are building specification-first, already treats precise statements of rules as the work itself. `bun compile` is the same idea from the compiler side: say exactly what the data is, and the machine can use the statement.
+There is a quieter lesson in `--explain`. Sloppy types used to cost nothing at runtime, so nobody paid to fix them. Now a vague type shows up as a slower line in a report — the cost becomes visible, so it gets managed. Precise statements of what data is stop being documentation and start being optimisation input.
 
-We will not be recompiling anything this week. But when we next write a server or a tool that starts often and runs briefly, the first question will not be which language to rewrite it in. It will be whether the TypeScript we already have compiles well enough. That is a new question, and a cheaper one.
+For teams writing servers or tools in TypeScript, the first question used to be which language to rewrite in when startup or memory hurt. Now there is a cheaper question first: does the TypeScript already written compile well enough?
 
-See what we build on our [services page](/services/), or read [who we are](/about/).
-
-*Sources: [Bun 1.5 release post](https://bun.sh/blog/bun-v1.5) — benchmarks, Claude Code figures, compiler limits and breaking changes, read 21 December 2026. All performance figures are Bun's own measurements on Linux x64; the interpretation and team experience are ours.*
+*Sources: [Bun 1.5 release post](https://bun.sh/blog/bun-v1.5) — benchmarks, Claude Code figures, compiler limits and breaking changes, read 21 December 2026. All performance figures are Bun's own measurements on Linux x64; the interpretation is ours.*

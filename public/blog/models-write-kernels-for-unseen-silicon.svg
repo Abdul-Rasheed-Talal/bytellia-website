@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-label="Bar chart: OpenAI-reported Etched kernel results — 97 percent of roofline from scratch, prefill up 14.2 percent, decode gains by concurrency">
+<rect width="1200" height="680" fill="#FAFAF9"/>
+<text x="60" y="66" font-family="Geist, Inter, sans-serif" font-size="33" font-weight="600" fill="#0A0A0A">Kernels for unseen silicon: what OpenAI reported</text>
+<text x="60" y="102" font-family="Geist, Inter, sans-serif" font-size="19" fill="#525252">Etched first-gen hardware, 18 Dec 2026. Three different measures — do not add them up.</text>
+<g font-family="Geist, Inter, sans-serif">
+<text x="60" y="162" font-size="20" font-weight="600" fill="#0A0A0A">From scratch: share of roofline reached (28 hours)</text>
+<text x="60" y="204" font-size="18" fill="#525252">Kimi-K3 Gated MLA</text>
+<rect x="300" y="180" width="679" height="34" rx="6" fill="#A3E635"/>
+<rect x="300" y="180" width="700" height="34" rx="6" fill="none" stroke="#0A0A0A" stroke-width="1.5"/>
+<text x="994" y="204" font-size="18" font-weight="600" fill="#0A0A0A">97% of ceiling</text>
+
+<text x="60" y="286" font-size="20" font-weight="600" fill="#0A0A0A">On expert-tuned code: gain over the existing implementation</text>
+<text x="60" y="328" font-size="18" fill="#525252">Kimi-K3 prefill (30 h)</text>
+<rect x="300" y="304" width="86" height="34" rx="6" fill="#525252"/>
+<text x="400" y="328" font-size="18" font-weight="600" fill="#0A0A0A">+14.2% throughput per chip</text>
+
+<text x="60" y="396" font-size="18" fill="#525252">DeepSeek-V3.1 decode, C=1</text>
+<rect x="300" y="372" width="163" height="34" rx="6" fill="#525252"/>
+<text x="477" y="396" font-size="18" font-weight="600" fill="#0A0A0A">+27%</text>
+
+<text x="60" y="452" font-size="18" fill="#525252">DeepSeek-V3.1 decode, C=16</text>
+<rect x="300" y="428" width="296" height="34" rx="6" fill="#525252"/>
+<text x="610" y="452" font-size="18" font-weight="600" fill="#0A0A0A">+49%</text>
+
+<text x="60" y="508" font-size="18" fill="#525252">DeepSeek-V3.1 decode, C=256</text>
+<rect x="300" y="484" width="700" height="34" rx="6" fill="#0A0A0A"/>
+<text x="1014" y="508" font-size="18" font-weight="600" fill="#0A0A0A">+116%</text>
+
+<text x="60" y="564" font-size="18" fill="#525252">Kimi KDA decode, C=8</text>
+<rect x="300" y="540" width="128" height="34" rx="6" fill="#525252"/>
+<text x="442" y="564" font-size="18" font-weight="600" fill="#0A0A0A">+21.25% vs engineer baseline</text>
+</g>
+<text x="60" y="632" font-family="Geist, Inter, sans-serif" font-size="16" fill="#525252">Source: OpenAI, "From better models to faster inference with Etched", 18 Dec 2026. OpenAI's own early</text>
+<text x="60" y="656" font-family="Geist, Inter, sans-serif" font-size="16" fill="#525252">results; no independent benchmark published. C = concurrency (requests at once).</text>
+</svg>

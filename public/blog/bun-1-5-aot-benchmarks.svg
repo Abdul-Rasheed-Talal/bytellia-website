@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Bar chart: Express startup and peak memory for Node.js 26, Bun 1.5 JIT and bun compile">
+<rect width="1200" height="600" fill="#FAFAF9"/>
+<text x="60" y="70" font-family="Geist, Inter, sans-serif" font-size="34" font-weight="600" fill="#0A0A0A">bun compile: Express, compiled vs JIT vs Node</text>
+<text x="60" y="108" font-family="Geist, Inter, sans-serif" font-size="19" fill="#525252">Bun's own benchmarks, Linux x64 — medians, first response and peak memory under load</text>
+<g font-family="Geist, Inter, sans-serif">
+<text x="60" y="170" font-size="20" font-weight="600" fill="#0A0A0A">Startup to first response</text>
+<text x="60" y="212" font-size="18" fill="#525252">Node.js 26</text>
+<rect x="240" y="188" width="560" height="34" rx="6" fill="#D4D4D8"/>
+<text x="816" y="212" font-size="18" font-weight="600" fill="#0A0A0A">112 ms</text>
+<text x="60" y="268" font-size="18" fill="#525252">Bun 1.5 (JIT)</text>
+<rect x="240" y="244" width="390" height="34" rx="6" fill="#525252"/>
+<text x="646" y="268" font-size="18" font-weight="600" fill="#0A0A0A">78 ms</text>
+<text x="60" y="324" font-size="18" fill="#525252">bun compile</text>
+<rect x="240" y="300" width="110" height="34" rx="6" fill="#A3E635"/>
+<text x="366" y="324" font-size="18" font-weight="600" fill="#0A0A0A">22 ms — 3.5x faster than JIT</text>
+
+<text x="60" y="404" font-size="20" font-weight="600" fill="#0A0A0A">Peak memory under load</text>
+<text x="60" y="446" font-size="18" fill="#525252">Node.js 26</text>
+<rect x="240" y="422" width="490" height="34" rx="6" fill="#D4D4D8"/>
+<text x="746" y="446" font-size="18" font-weight="600" fill="#0A0A0A">98 MiB</text>
+<text x="60" y="502" font-size="18" fill="#525252">Bun 1.5 (JIT)</text>
+<rect x="240" y="478" width="440" height="34" rx="6" fill="#525252"/>
+<text x="696" y="502" font-size="18" font-weight="600" fill="#0A0A0A">88 MiB</text>
+<text x="60" y="558" font-size="18" fill="#525252">bun compile</text>
+<rect x="240" y="534" width="265" height="34" rx="6" fill="#A3E635"/>
+<text x="521" y="558" font-size="18" font-weight="600" fill="#0A0A0A">53 MiB — 39% less than JIT</text>
+</g>
+<text x="60" y="592" font-family="Geist, Inter, sans-serif" font-size="16" fill="#525252">Source: Bun 1.5 release post, bun.sh/blog/bun-v1.5. Warmed-up JIT still wins steady-state throughput (Express 11%).</text>
+</svg>

@@ -1,7 +1,8 @@
 ---
 title: "Anthropic's Rattle asks for proof, not just tests"
-description: "Anthropic released Rattle, a Rust-like language that proves programs correct down to the executable's bytes. It is not production-ready. The idea behind it still matters for small teams."
+description: "Anthropic released Rattle, a Rust-like language that proves programs correct down to the executable's bytes. It is not production-ready. The idea behind it still matters."
 pubDate: 2026-12-20
+updatedDate: 2026-12-21
 author: "Abdul Rasheed Talal"
 tags: ["ai", "programming-languages", "formal-verification", "rust", "software-development"]
 ---
@@ -30,20 +31,18 @@ The limits go deeper than status. The surface language has no defined semantics 
 
 None of that makes the work small. It makes it research. A team that adopted Rattle for a client product this month would be building on a toolchain its own authors tell them not to use in production.
 
-## What a four-person team in Bhakkar takes from it
+## The usable idea, without adopting the language
 
-We are not going to rewrite [QuickCards](https://quickcards.bytellia.com) or [Web PDF](https://pdf.bytellia.com) in a research language. Those products need to load fast, rank in search, and stay maintainable by four co-founders in Bhakkar. A greeting-card template does not need a proof.
+Most production software does not need a proof. A marketing page or a template gallery gains little from one. The value concentrates where a wrong result is expensive: billing arithmetic, prescription rules, access control, data migrations. Those rules are exactly the kind of statement that should not depend on whether someone remembered to test an edge case.
 
-But we already work on the problem Rattle is aimed at, in a cheaper form. MediCore, the hospital management system we are building as a final-year project, is written specification first: each module's rules are written down and approved before code exists, then built in small pieces with tests attached. A billing rule or a prescription rule in a hospital system is exactly the kind of statement that should not depend on whether someone remembered to test an edge case.
+Rattle sharpens a question teams can use today, without adopting it: for each rule that matters, is it written as a contract precise enough that a machine could check it, or only as a paragraph a person interprets? Most specifications are still paragraphs, and tests then sample the paragraph. Where the rule is arithmetic — totals, quantities, refunds — a contract-style statement plus property-based tests gets part of the way to what Rattle does fully. Where the rule is judgement, no proof will help, and pretending otherwise would be dishonest.
 
-Rattle sharpens a question we can use today, without adopting it: for each rule that matters, have we written it as a contract precise enough that a machine could check it, or only as a paragraph a person interprets? Most of our specs are still paragraphs. Tests then sample the paragraph. Where the rule is arithmetic — totals, quantities, refunds — a contract-style statement plus property-based tests gets part of the way to what Rattle does fully. Where the rule is judgement, no proof will save us, and pretending otherwise would be dishonest.
+That last point is the honest limit of the whole approach. A proof shows the program meets its contract. It cannot show the contract was the right one. Anthropic's own open questions include how to make contracts readable to people who do not know AnTT. If the contract is wrong, or nobody can read it, a verified program is just a very confident mistake.
 
-That last point is the honest limit of the whole approach. A proof shows the program meets its contract. It cannot show the contract was the right one. Anthropic's own open questions include how to make contracts readable to people who do not know AnTT. If the contract is wrong, or nobody on the team can read it, a verified program is just a very confident mistake.
+## Where this leaves the industry
 
-## Where this leaves us
+Rattle will probably not be a language teams ship in next year. It may not be maintained long enough to find out. What it does show is a direction: as generating code gets cheaper, the scarce skill becomes stating exactly what the code must do, in a form something other than the author can check.
 
-Rattle will probably not be the language small teams ship in next year. It may not be maintained long enough to find out. What it does show is a direction: as generating code gets cheaper, the scarce skill becomes stating exactly what the code must do, in a form something other than the author can check.
+That skill can be practised now, in specifications and tests, in any language. The proof checker can wait. The habit cannot.
 
-We can practise that skill now, in specifications and tests, on the tools we already ship. See what we build on our [services page](/services/) or read [who we are](/about/). The proof checker can wait. The habit cannot.
-
-*Sources: [anthropics/rattle on GitHub](https://github.com/anthropics/rattle) — README, threat model and demos, read 20 December 2026. All Rattle figures and status claims are Anthropic's own, from that repository; the interpretation and team experience are ours.*
+*Sources: [anthropics/rattle on GitHub](https://github.com/anthropics/rattle) — README, threat model and demos, read 20 December 2026. All Rattle figures and status claims are Anthropic's own, from that repository; the interpretation is ours.*

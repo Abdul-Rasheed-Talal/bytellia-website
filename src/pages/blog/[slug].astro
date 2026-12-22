@@ -10,11 +10,11 @@ const { Content } = await render(post);
 const fmt = (d: Date) =>
   d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Karachi" });
 ---
-<BaseLayout title={`${post.data.title} | Bytellia`} description={post.data.description} ogType="article" pubDate={post.data.pubDate} author={post.data.author}>
+<BaseLayout title={`${post.data.title} | Bytellia`} description={post.data.description} ogType="article" pubDate={post.data.pubDate} updatedDate={post.data.updatedDate} author={post.data.author}>
   <section><div class="wrap" style="max-width:52rem">
     <p class="eyebrow">Blog</p>
     <h1>{post.data.title}</h1>
-    <p class="muted">{fmt(post.data.pubDate)} · {post.data.author}</p>
+    <p class="muted">{fmt(post.data.pubDate)}{post.data.updatedDate && <> · Updated {fmt(post.data.updatedDate)}</>} · {post.data.author}</p>
     <div class="prose"><Content /></div>
     <p style="margin-top:2.5rem"><a class="card-link" href="/blog/">← All posts</a></p>
   </div></section>

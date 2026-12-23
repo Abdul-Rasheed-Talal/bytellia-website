@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="Timeline of the pymilvus 3.0.6 incident, 22 December 2026 UTC: probe pull request 07:02, direct push to master 07:06, malicious release on PyPI 07:24, source reverted 07:25, package removed 07:50 to 07:59">
+<rect width="1200" height="560" fill="#FAFAF9"/>
+<text x="60" y="66" font-family="Geist, Inter, sans-serif" font-size="33" font-weight="600" fill="#0A0A0A">pymilvus 3.0.6: 57 minutes, start to removal</text>
+<text x="60" y="102" font-family="Geist, Inter, sans-serif" font-size="19" fill="#525252">22 December 2026, all times UTC. The source looked clean for most of the window.</text>
+<line x1="80" y1="300" x2="1120" y2="300" stroke="#0A0A0A" stroke-width="2"/>
+<g font-family="Geist, Inter, sans-serif">
+<circle cx="130" cy="300" r="10" fill="#525252"/>
+<text x="130" y="252" text-anchor="middle" font-size="22" font-weight="600" fill="#0A0A0A">07:02</text>
+<text x="130" y="346" text-anchor="middle" font-size="17" fill="#0A0A0A">probe-inject</text>
+<text x="130" y="370" text-anchor="middle" font-size="17" fill="#525252">PR opened,</text>
+<text x="130" y="394" text-anchor="middle" font-size="17" fill="#525252">closed unmerged</text>
+
+<circle cx="360" cy="300" r="10" fill="#525252"/>
+<text x="360" y="252" text-anchor="middle" font-size="22" font-weight="600" fill="#0A0A0A">07:06</text>
+<text x="360" y="346" text-anchor="middle" font-size="17" fill="#0A0A0A">Direct push</text>
+<text x="360" y="370" text-anchor="middle" font-size="17" fill="#525252">163 lines added to</text>
+<text x="360" y="394" text-anchor="middle" font-size="17" fill="#525252">pymilvus/__init__.py</text>
+
+<circle cx="600" cy="300" r="13" fill="#A3E635" stroke="#0A0A0A" stroke-width="2"/>
+<text x="600" y="246" text-anchor="middle" font-size="24" font-weight="600" fill="#0A0A0A">07:24</text>
+<text x="600" y="350" text-anchor="middle" font-size="17" font-weight="600" fill="#0A0A0A">3.0.6 live on PyPI</text>
+<text x="600" y="374" text-anchor="middle" font-size="17" fill="#525252">via Trusted Publishing,</text>
+<text x="600" y="398" text-anchor="middle" font-size="17" fill="#525252">the project's own workflow</text>
+
+<circle cx="820" cy="300" r="10" fill="#525252"/>
+<text x="820" y="252" text-anchor="middle" font-size="22" font-weight="600" fill="#0A0A0A">07:25</text>
+<text x="820" y="346" text-anchor="middle" font-size="17" fill="#0A0A0A">Commit reverted</text>
+<text x="820" y="370" text-anchor="middle" font-size="17" fill="#525252">source clean,</text>
+<text x="820" y="394" text-anchor="middle" font-size="17" fill="#525252">package still serving</text>
+
+<circle cx="1050" cy="300" r="10" fill="#0A0A0A"/>
+<text x="1050" y="252" text-anchor="middle" font-size="22" font-weight="600" fill="#0A0A0A">07:50–59</text>
+<text x="1050" y="346" text-anchor="middle" font-size="17" fill="#0A0A0A">Removed from PyPI</text>
+<text x="1050" y="370" text-anchor="middle" font-size="17" fill="#525252">copies in caches and</text>
+<text x="1050" y="394" text-anchor="middle" font-size="17" fill="#525252">mirrors not recalled</text>
+</g>
+<text x="60" y="496" font-family="Geist, Inter, sans-serif" font-size="16" fill="#525252">Sources: Socket, Semgrep and Upwind analyses of the incident, 22 Dec 2026. Removal window as</text>
+<text x="60" y="520" font-family="Geist, Inter, sans-serif" font-size="16" fill="#525252">reported by Semgrep; a payload bug appears to have stopped exfiltration before any data was sent.</text>
+</svg>

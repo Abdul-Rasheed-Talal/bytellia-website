@@ -15,6 +15,7 @@ interface Props {
 }
 const { title, description, noindex = false, ogType = "website", pubDate, updatedDate, author, schema } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const gaId = import.meta.env.PUBLIC_GA_ID ?? "G-XZ58MXZB6V";
 const ogImage = new URL("/og-image.png", Astro.site);
 const jsonLd = {
   "@context": "https://schema.org",
@@ -116,6 +117,17 @@ const jsonLd = {
     </script>
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    {gaId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} />
+        <script is:inline define:vars={{ gaId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag("js", new Date());
+          gtag("config", gaId, { anonymize_ip: true });
+        </script>
+      </>
+    )}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

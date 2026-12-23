@@ -1,15 +1,28 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+const bookCall = "mailto:hello@bytellia.com?subject=Book%20a%20free%2045-minute%20video%20consultation&body=Hi%20Bytellia%20team%2C%0A%0AI%20would%20like%20to%20book%20a%20free%2045-minute%20video%20consultation.%0A%0AName%3A%0ABusiness%20%2F%20company%3A%0AWhat%20I%20need%20help%20with%3A%0APreferred%20times%20%28please%20give%202-3%20options%29%3A%0AMy%20timezone%3A%0A%0AThanks";
 ---
-<BaseLayout title="Contact Bytellia \u2014 hello@bytellia.com" description="Contact Bytellia, a four-person software team in Bhakkar, Pakistan. Email hello@bytellia.com about QuickCards, Web PDF, or a project you want built.">
+<BaseLayout title="Contact Bytellia \u2014 hello@bytellia.com" description="Contact Bytellia, a four-person software team in Bhakkar, Pakistan. Book a free 45-minute video consultation or email hello@bytellia.com about a project you want built.">
 <section class="page-hero"><div class="wrap">
   <p class="eyebrow">Contact</p>
   <h1>Talk to the people<br>who build it.</h1>
-  <p class="lead">Questions about QuickCards or Web PDF, a project you want built, or a partnership idea — email is the fastest way to reach us, and a builder will read it.</p>
+  <p class="lead">Book a free 45-minute video consultation to talk through your project, or email us — either way, a builder will read it and reply personally.</p>
 </div></section>
 
 <section class="tight"><div class="wrap"><div class="contact-grid">
   <div>
+    <article class="card" style="margin-bottom:20px">
+      <p class="eyebrow">Free video consultation</p>
+      <h2 style="font-size:1.45rem">Book a free 45-minute video call</h2>
+      <p>Talk directly with the people who would build your project. We will listen to what you need, ask the right questions, and give you an honest view on scope, timeline, and cost — no obligation to hire us afterwards.</p>
+      <ul class="ticks">
+        <li><strong>45 minutes, free</strong> — on a video call at a time that suits your timezone.</li>
+        <li><strong>Bring your idea</strong> — a website, app, redesign, or a problem you want solved.</li>
+        <li><strong>Leave with a next step</strong> — clear scope direction and an honest starting estimate.</li>
+      </ul>
+      <p style="margin-top:18px"><a class="btn" href={bookCall}>Book a free 45-min video call</a></p>
+      <p class="meta" style="margin-top:12px">The button opens an email with the details we need — your name, business, what you need, and preferred times. We reply with a confirmed time and video link.</p>
+    </article>
     <article class="card" style="margin-bottom:20px">
       <p class="eyebrow">Email us</p>
       <p><a class="big-mail" href="mailto:hello@bytellia.com">hello@bytellia.com</a></p>

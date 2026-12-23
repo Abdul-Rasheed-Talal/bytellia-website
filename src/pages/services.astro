@@ -31,6 +31,7 @@ const schema = {
     },
   ],
 };
+const bookCall = "mailto:hello@bytellia.com?subject=Book%20a%20free%2045-minute%20video%20consultation&body=Hi%20Bytellia%20team%2C%0A%0AI%20would%20like%20to%20book%20a%20free%2045-minute%20video%20consultation.%0A%0AName%3A%0ABusiness%20%2F%20company%3A%0AWhat%20I%20need%20help%20with%3A%0APreferred%20times%20%28please%20give%202-3%20options%29%3A%0AMy%20timezone%3A%0A%0AThanks";
 const mail = (plan: string) =>
   `mailto:hello@bytellia.com?subject=${encodeURIComponent(`Quote request: ${plan}`)}`;
 ---
@@ -197,10 +198,10 @@ const mail = (plan: string) =>
   <div class="section-head">
     <p class="eyebrow">How quotes work</p>
     <h2>Starting price, then a fixed quote</h2>
-    <p>The prices above are honest floors. Your final quote comes after a short written scope that we agree together — what will be built, what will not, and what “done” means. If the scope is bigger than the starting tier, the quote says so before any work begins, never after.</p>
+    <p>Not sure where your project fits? <a href={bookCall}>Book a free 45-minute video consultation</a> and we will talk it through before any quote. The prices above are honest floors. Your final quote comes after a short written scope that we agree together — what will be built, what will not, and what “done” means. If the scope is bigger than the starting tier, the quote says so before any work begins, never after.</p>
   </div>
   <div class="steps">
-    <div class="step"><span class="n">01</span><h3>You write</h3><p>What you want built, who it is for, and any deadline. Plain words are fine; see the <a href="/contact/">contact page</a> for what helps.</p></div>
+    <div class="step"><span class="n">01</span><h3>We talk</h3><p>Book a free 45-minute video consultation, or write instead — what you want built, who it is for, and any deadline. Plain words are fine; see the <a href="/contact/">contact page</a> for what helps.</p></div>
     <div class="step"><span class="n">02</span><h3>We scope</h3><p>Questions, an honest view on fit, and a written scope with a fixed quote and timeline.</p></div>
     <div class="step"><span class="n">03</span><h3>Milestones</h3><p>Work is split into milestones you can see. Typically 50% to begin, the rest against agreed milestones — exact terms are written into the quote.</p></div>
     <div class="step"><span class="n">04</span><h3>Launch &amp; care</h3><p>Checked, deployed, handed over with notes. Maintenance afterwards is optional, at the rate above.</p></div>
@@ -225,10 +226,10 @@ const mail = (plan: string) =>
 <section class="tight"><div class="wrap"><div class="cta">
   <p class="eyebrow">Start a project</p>
   <h2>Tell us what you are building</h2>
-  <p>One email with the idea, the audience, and any deadline. We reply with questions and an honest next step.</p>
+  <p>Start with a free 45-minute video consultation, or send one email with the idea, the audience, and any deadline. We reply with questions and an honest next step.</p>
   <div class="hero-cta" style="justify-content:center">
-    <a class="btn" href="mailto:hello@bytellia.com?subject=Quote%20request">hello@bytellia.com</a>
-    <a class="btn ghost" href="/products/">See what we have shipped</a>
+    <a class="btn" href={bookCall}>Book a free 45-min video call</a>
+    <a class="btn ghost" href="mailto:hello@bytellia.com?subject=Quote%20request">hello@bytellia.com</a>
   </div>
 </div></div></section>
 </BaseLayout>

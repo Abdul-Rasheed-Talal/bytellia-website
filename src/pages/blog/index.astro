@@ -7,7 +7,7 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
 const fmt = (d: Date) =>
   d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Karachi" });
 ---
-<BaseLayout title="Blog | Bytellia" description="Notes from Bytellia, a four-person software team in Bhakkar, Pakistan: building QuickCards and Web PDF, design, SEO and small-team lessons.">
+<BaseLayout title="Blog | Bytellia" description="Notes from Bytellia, a four-person software team in Bhakkar, Pakistan: building QuickCards and Bytpaper, design, SEO and small-team lessons.">
   <section><div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Blog</p>

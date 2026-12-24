@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-label="OpenRouter provider tiers from 24 December 2026: Provisional, Safety Retention, Standard ZDR with canary probes on 1,436 endpoints across 88 providers, Verified ZDR with quarterly audits, plus TEE endpoints for 16 models">
+<rect width="1200" height="640" fill="#FAFAF9"/>
+<text x="60" y="66" font-family="Geist, Inter, sans-serif" font-size="33" font-weight="600" fill="#0A0A0A">Four tiers, three different kinds of proof</text>
+<text x="60" y="102" font-family="Geist, Inter, sans-serif" font-size="19" fill="#525252">OpenRouter provider tiers, effective 24 December 2026. Each step answers a harder question.</text>
+<g font-family="Geist, Inter, sans-serif">
+<!-- tier boxes, ascending -->
+<rect x="60" y="430" width="240" height="120" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+<text x="84" y="468" font-size="21" font-weight="600" fill="#0A0A0A">Provisional</text>
+<text x="84" y="496" font-size="16" fill="#525252">New or unverified.</text>
+<text x="84" y="520" font-size="16" fill="#525252">Off unless you opt in.</text>
+
+<rect x="330" y="360" width="240" height="190" rx="12" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+<text x="354" y="398" font-size="21" font-weight="600" fill="#0A0A0A">Safety Retention</text>
+<text x="354" y="426" font-size="16" fill="#525252">May keep prompts only</text>
+<text x="354" y="450" font-size="16" fill="#525252">to prevent abuse.</text>
+<text x="354" y="482" font-size="16" fill="#525252">Never for training.</text>
+
+<rect x="600" y="290" width="240" height="260" rx="12" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="2"/>
+<text x="624" y="328" font-size="21" font-weight="600" fill="#0A0A0A">Standard ZDR</text>
+<text x="624" y="356" font-size="16" fill="#525252">Self-attested deletion,</text>
+<text x="624" y="380" font-size="16" fill="#525252">tested continuously:</text>
+<text x="624" y="420" font-size="30" font-weight="600" fill="#0A0A0A">1,436</text>
+<text x="624" y="446" font-size="16" fill="#525252">endpoints canary-probed</text>
+<text x="624" y="470" font-size="16" fill="#525252">across 88 providers</text>
+<text x="624" y="502" font-size="16" fill="#525252">Catches later use.</text>
+<text x="624" y="526" font-size="16" fill="#525252">Cannot prove deletion.</text>
+
+<rect x="870" y="220" width="270" height="330" rx="12" fill="#A3E635" stroke="#0A0A0A" stroke-width="2"/>
+<text x="894" y="258" font-size="21" font-weight="600" fill="#0A0A0A">Verified ZDR</text>
+<text x="894" y="286" font-size="16" fill="#0A0A0A">Standard ZDR, plus a</text>
+<text x="894" y="310" font-size="16" fill="#0A0A0A">quarterly independent</text>
+<text x="894" y="334" font-size="16" fill="#0A0A0A">audit of logs, caches,</text>
+<text x="894" y="358" font-size="16" fill="#0A0A0A">storage and telemetry —</text>
+<text x="894" y="382" font-size="16" fill="#0A0A0A">or Stripe's vendor</text>
+<text x="894" y="406" font-size="16" fill="#0A0A0A">security assessment.</text>
+<text x="894" y="446" font-size="16" font-weight="600" fill="#0A0A0A">Opt-in: fewer endpoints</text>
+<text x="894" y="470" font-size="16" font-weight="600" fill="#0A0A0A">to route to.</text>
+
+<line x1="60" y1="550" x2="1140" y2="550" stroke="#0A0A0A" stroke-width="2"/>
+<text x="60" y="592" font-size="17" fill="#0A0A0A">Separate from the tiers: <tspan font-weight="600">TEE endpoints for 16 models</tspan> run inside sealed hardware the provider cannot read,</text>
+<text x="60" y="618" font-size="17" fill="#525252">and fail with a 404 rather than fall back. Source: OpenRouter announcement, 21 December 2026.</text>
+</g>
+</svg>

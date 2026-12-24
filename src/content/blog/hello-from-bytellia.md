@@ -1,13 +1,13 @@
 ---
 title: "Hello from Bytellia: small tools, made properly"
-description: "We are a three-person software team in Bhakkar, Pakistan. This is who we are, what we have shipped — QuickCards and Web PDF — and what this blog will be about."
+description: "We are a four-person software team in Bhakkar, Pakistan. This is who we are, what we have shipped — QuickCards and Web PDF — and what this blog will be about."
 pubDate: 2026-12-18
-updatedDate: 2026-12-21
+updatedDate: 2026-12-24
 author: "Abdul Rasheed Talal"
 tags: ["bytellia", "quickcards", "launch"]
 ---
 
-We are Bytellia: a three-person software team in Bhakkar, Pakistan. This site is our home on the web, and this post is a short, honest introduction — who we are, what we have actually shipped, and what we plan to write here.
+We are Bytellia: a four-person software team in Bhakkar, Pakistan. This site is our home on the web, and this post is a short, honest introduction — who we are, what we have actually shipped, and what we plan to write here.
 
 ## Why "small tools, made properly"
 
@@ -23,7 +23,7 @@ We are also building **MediCore**, a hospital management system, as a final-year
 
 ## The team
 
-Three co-founders, named: **Abdul Rasheed Talal**, **Ali Raza**, and **Muhammad Imran**. No invented headcount and no stock-photo team page. When you email [hello@bytellia.com](mailto:hello@bytellia.com), one of us replies — the same people who build the software.
+Four co-founders, named: **Abdul Rasheed Talal**, **Ali Raza**, **Muhammad Imran**, and **Abdul Saboor**. No invented headcount and no stock-photo team page. When you email [hello@bytellia.com](mailto:hello@bytellia.com), one of us replies — the same people who build the software.
 
 ## What this blog will cover
 

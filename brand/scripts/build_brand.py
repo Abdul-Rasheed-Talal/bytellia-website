@@ -131,7 +131,7 @@ def mono_label(x, y, text, size=28, anchor="middle", fill=MUTED_D, spacing=4):
 def tagline(x, y, size=44, anchor="middle", fill=MUTED_D):
     return (f'  <text x="{x}" y="{y}" text-anchor="{anchor}" '
             f'font-family="{SANS}" font-size="{size}" font-weight="400" '
-            f'fill="{fill}">Small tools, made properly.</text>')
+            f'fill="{fill}">Byte by byte, building big.</text>')
 
 
 def signal_rule(x, y, w=72, h=8):
@@ -301,8 +301,8 @@ tracked_text(d, (x0 + 46 * scale, y0 + 35.5 * scale), "bytellia",
 d.rounded_rectangle([W / 2 - 36 * ss, 372 * ss, W / 2 + 36 * ss, 380 * ss],
                     radius=4 * ss, fill=SIGNAL_D)
 tag = font(42 * ss, 400)
-tw = d.textlength("Small tools, made properly.", font=tag)
-d.text(((W - tw) / 2, 452 * ss), "Small tools, made properly.",
+tw = d.textlength("Byte by byte, building big.", font=tag)
+d.text(((W - tw) / 2, 452 * ss), "Byte by byte, building big.",
        font=tag, fill=MUTED_D, anchor="ls")
 mono = font(22 * ss, 400, mono=True)
 tracked_text(d, (W / 2, 548 * ss), "@BYTELLIAHQ", mono, MUTED_D,

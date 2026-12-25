@@ -49,7 +49,7 @@ function ogSvg({ kicker, title, subtitle }) {
 mkdirSync('public/og', { recursive: true });
 
 const pages = {
-  home: { kicker: 'Software company', title: 'Websites, apps and AI products', subtitle: 'A four-person software team in Bhakkar, Pakistan.' },
+  home: { kicker: 'Byte by byte, building big', title: 'Websites, apps and AI products', subtitle: 'A four-person software team in Bhakkar, Pakistan.' },
   services: { kicker: 'Services & pricing', title: 'What we build, and what it costs', subtitle: 'Starting prices in USD. Fixed quote before work begins.' },
   team: { kicker: 'Team', title: 'The four co-founders of Bytellia', subtitle: 'Named people, no invented headcount.' },
   about: { kicker: 'About', title: 'A four-person software team in Bhakkar', subtitle: 'Web, mobile and AI products, built properly.' },

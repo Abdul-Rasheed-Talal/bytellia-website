@@ -71,6 +71,28 @@ After deploy: verify https://bytellia.com, /products/, /about/, /blog/,
 /contact/, /privacy/, /terms/, favicon, dark toggle and mobile nav; submit
 `https://bytellia.com/sitemap-index.xml` in Google Search Console.
 
+## Contact form (cost-free, no backend)
+
+`/contact/` has a project-enquiry form that posts to
+[Web3Forms](https://web3forms.com) (free tier: 250 submissions/month),
+which emails each submission to hello@bytellia.com. No backend, no
+database, nothing stored on this site. Spam protection is a honeypot
+field plus Web3Forms' built-in filter; Cloudflare Turnstile can be added
+later once a Turnstile site key exists.
+
+Activation (one time, ~2 minutes):
+
+1. Go to web3forms.com and enter `hello@bytellia.com`.
+2. Confirm via the verification email in Zoho webmail.
+3. Copy the Access Key (public-by-design, safe to commit).
+4. Set `WEB3FORMS_ACCESS_KEY` in `src/data/site.ts` to that key.
+
+Until the key is set, the form falls back to opening a prefilled email to
+hello@bytellia.com, so enquiries are never lost. On success it redirects
+to `/thank-you/` (noindex, excluded from the sitemap). Note
+`public/_headers` allows `https://api.web3forms.com` in CSP
+`connect-src`/`form-action` for this.
+
 ## AdSense note
 
 `public/_headers` sets a strict Content-Security-Policy that will block

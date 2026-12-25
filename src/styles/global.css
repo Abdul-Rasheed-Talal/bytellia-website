@@ -389,3 +389,32 @@ footer.site ul a:hover{color:var(--text)}
 @media (max-width:680px){.grid-4{grid-template-columns:1fr}
   .nav-links a:not(.btn){min-height:44px;display:flex;align-items:center}
   .icon-btn{width:44px;height:44px}}
+
+/* contact form (Web3Forms, no backend) + thank-you */
+.contact-form{margin-top:20px}
+.field{margin-bottom:18px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:7px}
+.field-optional{color:var(--muted);font-weight:500}
+.field input,.field select,.field textarea{width:100%;min-height:44px;padding:11px 13px;border:1px solid var(--border);
+  border-radius:4px;background:var(--bg);color:var(--text);font:inherit;font-size:1rem}
+.field textarea{min-height:132px;resize:vertical;line-height:1.55}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible,
+.field-check input:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px;border-color:var(--text)}
+.field-hint{font-size:.88rem;color:var(--muted);margin:7px 0 0}
+.field-hint a{color:var(--signal-text);font-weight:600;text-underline-offset:3px}
+.field-check{display:flex;gap:12px;align-items:flex-start;margin:4px 0 20px}
+.field-check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--signal-text)}
+.field-check label{font-weight:550;cursor:pointer;padding:2px 0}
+.hp-field{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.form-status{border:1px solid color-mix(in srgb,var(--signal) 45%,var(--border));background:var(--signal-soft);
+  border-radius:8px;padding:14px 16px;margin:0 0 18px;color:var(--text)}
+.form-status.error{border-color:#B91C1C;background:color-mix(in srgb,#B91C1C 8%,var(--surface))}
+:root[data-theme="dark"] .form-status.error{border-color:#FCA5A5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .form-status.error{border-color:#FCA5A5}}
+.form-status a{color:var(--signal-text);font-weight:650;text-underline-offset:3px}
+.form-submit{min-height:48px;justify-content:center}
+.form-submit:disabled{opacity:.55;cursor:wait}
+.steps-3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.steps-3{grid-template-columns:1fr}}
+@media (max-width:680px){.field-row{grid-template-columns:1fr}}

@@ -1,7 +1,7 @@
 # Bytellia Brand Pack
 
 **Direction 2: Signal Ink** — chosen 2026-12-18.
-Ink + paper, one lime signal. *Small tools, made properly.*
+Ink + paper, one lime signal. *Byte by byte, building big.*
 
 ## Quick start
 

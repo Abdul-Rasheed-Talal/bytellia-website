@@ -1,7 +1,7 @@
 # Bytellia — Brand Guidelines
 
 **Direction 2: Signal Ink**, chosen by Abdul on 2026-12-18.
-Tagline: **Small tools, made properly.**
+Tagline: **Byte by byte, building big.**
 Handle everywhere: **@bytelliahq** · Domain: **bytellia.com** · Email: **hello@bytellia.com**
 
 ---
@@ -161,7 +161,7 @@ Rules:
 
 ## 5. Voice
 
-**Small tools, made properly.** That sentence is the voice: plain, specific,
+**Byte by byte, building big.** That sentence is the voice: plain, specific,
 no inflation.
 
 - **Honest about size.** Bytellia is a three-person team — **Abdul,
@@ -199,7 +199,7 @@ Accounts that exist: Instagram, Threads, X, GitHub, YouTube.
 Not yet: LinkedIn, Facebook, WhatsApp — don't link to them until they exist.
 
 Bio line (adapt per platform, keep it true):
-*"Small tools, made properly. A 3-person team in Bhakkar, Pakistan. bytellia.com"*
+*"Byte by byte, building big. A 3-person team in Bhakkar, Pakistan. bytellia.com"*
 
 Exporting: SVGs contain live text in Geist — install Geist (or outline the
 text) before exporting PNGs for upload, or the platform render will fall

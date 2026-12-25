@@ -4,3 +4,4 @@ dist/
 .wrangler/
 public/icon-*.png
 public/og-image.png
+public/og/

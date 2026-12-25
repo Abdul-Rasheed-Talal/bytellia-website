@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import FaqSection from "../components/FaqSection.astro";
+import { clientFaqs } from "../data/faqs";
 const bookCall = "mailto:hello@bytellia.com?subject=Book%20a%20free%2045-minute%20video%20consultation&body=Hi%20Bytellia%20team%2C%0A%0AI%20would%20like%20to%20book%20a%20free%2045-minute%20video%20consultation.%0A%0AName%3A%0ABusiness%20%2F%20company%3A%0AWhat%20I%20need%20help%20with%3A%0APreferred%20times%20%28please%20give%202-3%20options%29%3A%0AMy%20timezone%3A%0A%0AThanks";
 ---
-<BaseLayout title="Contact Bytellia \u2014 hello@bytellia.com" description="Contact Bytellia, a four-person software team in Bhakkar, Pakistan. Book a free 45-minute video consultation or email hello@bytellia.com about a project you want built.">
+<BaseLayout title="Contact Bytellia \u2014 hello@bytellia.com" description="Contact Bytellia, a four-person software team in Bhakkar, Pakistan. Book a free 45-minute video consultation or email hello@bytellia.com about a project you want built." ogImage="/og/contact.png" ogImageAlt="Contact Bytellia — talk to the people who build it. Free 45-minute video consultation.">
 <section class="page-hero"><div class="wrap">
   <p class="eyebrow">Contact</p>
   <h1>Talk to the people<br>who build it.</h1>
@@ -68,4 +70,5 @@ const bookCall = "mailto:hello@bytellia.com?subject=Book%20a%20free%2045-minute%
     <article class="card"><h3>Everything else</h3><p>Feedback on our products, ideas for new occasions or templates on QuickCards, or questions about MediCore's progress — all welcome at the same address.</p></article>
   </div>
 </div></section>
+<FaqSection faqs={clientFaqs} heading="Before you write: common questions" alt />
 </BaseLayout>

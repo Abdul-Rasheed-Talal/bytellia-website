@@ -10,7 +10,7 @@ const { Content } = await render(post);
 const fmt = (d: Date) =>
   d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Karachi" });
 ---
-<BaseLayout title={`${post.data.title} | Bytellia`} description={post.data.description} ogType="article" pubDate={post.data.pubDate} updatedDate={post.data.updatedDate} author={post.data.author}>
+<BaseLayout title={`${post.data.title} | Bytellia`} description={post.data.description} ogType="article" pubDate={post.data.pubDate} updatedDate={post.data.updatedDate} author={post.data.author} ogImage={`/og/blog-${post.id}.png`} ogImageAlt={`${post.data.title} — Bytellia blog preview image`}>
   <section><div class="wrap" style="max-width:52rem">
     <p class="eyebrow">Blog</p>
     <h1>{post.data.title}</h1>

@@ -1,0 +1,32 @@
+---
+import type { Faq } from "../data/faqs";
+interface Props {
+  faqs: Faq[];
+  eyebrow?: string;
+  heading: string;
+  id?: string;
+  alt?: boolean;
+}
+const { faqs, eyebrow = "Questions", heading, id = "faq", alt = false } = Astro.props;
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+---
+<section class:list={[{ alt }, "anchor"]} id={id}><div class="wrap">
+  <div class="section-head">
+    <p class="eyebrow">{eyebrow}</p>
+    <h2>{heading}</h2>
+  </div>
+  <div style="max-width:52rem">
+    {faqs.map((f) => (
+      <details><summary>{f.q}</summary><div class="body"><p>{f.a}</p></div></details>
+    ))}
+  </div>
+</div></section>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

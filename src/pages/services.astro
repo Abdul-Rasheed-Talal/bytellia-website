@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import FaqSection from "../components/FaqSection.astro";
+import { clientFaqs } from "../data/faqs";
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -35,7 +37,7 @@ const bookCall = "mailto:hello@bytellia.com?subject=Book%20a%20free%2045-minute%
 const mail = (plan: string) =>
   `mailto:hello@bytellia.com?subject=${encodeURIComponent(`Quote request: ${plan}`)}`;
 ---
-<BaseLayout title="Services & pricing — websites, apps, UI/UX, AI | Bytellia" description="Bytellia services with starting prices in USD: landing pages from $299, business websites from $799, web apps from $2,499, mobile apps from $2,999, UI/UX, branding, AI features and maintenance." schema={schema}>
+<BaseLayout title="Services & pricing — websites, apps, UI/UX, AI | Bytellia" description="Bytellia services with starting prices in USD: landing pages from $299, business websites from $799, web apps from $2,499, mobile apps from $2,999, UI/UX, branding, AI features and maintenance." schema={schema} ogImage="/og/services.png" ogImageAlt="Bytellia services and pricing — what we build and what it costs, starting prices in USD.">
 <section class="page-hero"><div class="wrap">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Services</span></nav>
   <p class="eyebrow">Services</p>
@@ -203,25 +205,12 @@ const mail = (plan: string) =>
   <div class="steps">
     <div class="step"><span class="n">01</span><h3>We talk</h3><p>Book a free 45-minute video consultation, or write instead — what you want built, who it is for, and any deadline. Plain words are fine; see the <a href="/contact/">contact page</a> for what helps.</p></div>
     <div class="step"><span class="n">02</span><h3>We scope</h3><p>Questions, an honest view on fit, and a written scope with a fixed quote and timeline.</p></div>
-    <div class="step"><span class="n">03</span><h3>Milestones</h3><p>Work is split into milestones you can see. Typically 50% to begin, the rest against agreed milestones — exact terms are written into the quote.</p></div>
+    <div class="step"><span class="n">03</span><h3>Milestones</h3><p>Work is split into milestones you can see. The payment schedule is agreed in writing before work starts and tied to milestones you can see.</p></div>
     <div class="step"><span class="n">04</span><h3>Launch &amp; care</h3><p>Checked, deployed, handed over with notes. Maintenance afterwards is optional, at the rate above.</p></div>
   </div>
 </div></section>
 
-<section class="alt anchor" id="faq"><div class="wrap">
-  <div class="section-head">
-    <p class="eyebrow">Questions</p>
-    <h2>Before you ask for a quote</h2>
-  </div>
-  <div style="max-width:52rem">
-    <details><summary>Are these prices final?</summary><div class="body"><p>They are starting prices. A landing page with custom illustration and booking built in costs more than $299; a simple one may cost exactly that. You always see the fixed final quote, in writing, before work starts.</p></div></details>
-    <details><summary>How long will my project take?</summary><div class="body"><p>The timelines on each plan are typical for that scope. Your quote includes a timeline for your actual project, and we would rather move a date honestly than ship something half-checked.</p></div></details>
-    <details><summary>How does payment work?</summary><div class="body"><p>Typically 50% to begin and the remainder against agreed milestones, with the exact split written into your quote. Maintenance is monthly and can be cancelled anytime. We confirm the payment method with you before the first invoice.</p></div></details>
-    <details><summary>What if I need changes after launch?</summary><div class="body"><p>Each plan includes the revision rounds shown. After launch, small changes fit the care plan; larger features get their own scoped quote. Nothing is charged without you approving it first.</p></div></details>
-    <details><summary>Who actually does the work?</summary><div class="body"><p>The four co-founders on our <a href="/team/">team page</a>. No subcontractors, no hand-off to people you have never spoken to.</p></div></details>
-    <details><summary>Can you work with our existing site or code?</summary><div class="body"><p>Often, yes. Send us a link and tell us what is wrong with it. If rebuilding is cheaper than repairing, we will show you why before quoting either.</p></div></details>
-  </div>
-</div></section>
+<FaqSection faqs={clientFaqs} heading="Before you ask for a quote" alt />
 
 <section class="tight"><div class="wrap"><div class="cta">
   <p class="eyebrow">Start a project</p>

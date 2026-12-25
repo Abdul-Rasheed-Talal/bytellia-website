@@ -1,11 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import FaqSection from "../components/FaqSection.astro";
+import { homeFaqs } from "../data/faqs";
 ---
-<BaseLayout title="Bytellia \u2014 Small tools, made properly" description="Bytellia is a software company in Bhakkar, Pakistan, founded by four co-founders building web, mobile and AI products: QuickCards (600+ free greeting-card templates), Bytpaper (private PDF editor), and client software services.">
+<BaseLayout title="Bytellia — Software Company in Bhakkar, Pakistan" ogImage="/og/home.png" ogImageAlt="Bytellia — websites, apps and AI products. Software company in Bhakkar, Pakistan." description="Bytellia is a software company in Bhakkar, Pakistan, founded by four co-founders building web, mobile and AI products: QuickCards (600+ free greeting-card templates), Bytpaper (private PDF editor), and client software services.">
 <section class="hero"><div class="wrap hero-grid">
   <div>
     <p class="eyebrow">Bytellia — Bhakkar, Pakistan</p>
-    <h1>Small tools,<br><span class="hl">made properly.</span></h1>
+    <h1>Websites, apps &amp;<br><span class="hl">AI products.</span></h1>
     <p class="lead">We are a four-person software team building focused web products: a free greeting-card maker with 600+ templates, a browser-based PDF tool, and the software we build for other people. No bloat, no dark patterns — just tools that do one job well.</p>
     <div class="hero-cta">
       <a class="btn" href="https://quickcards.bytellia.com" rel="noopener" target="_blank">Try QuickCards — it is live</a>
@@ -132,20 +134,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   <p style="margin-top:24px"><a class="card-link" href="/team/">Meet the full team</a></p>
 </div></section>
 
-<section><div class="wrap">
-  <div class="section-head">
-    <p class="eyebrow">Questions</p>
-    <h2>Frequently asked</h2>
-  </div>
-  <div style="max-width:52rem">
-    <details><summary>What is Bytellia?</summary><div class="body"><p>Bytellia is a four-person software team based in Bhakkar, Pakistan. We build our own small web products — QuickCards and Bytpaper are live today — and we take on web, mobile, design and related work for clients.</p></div></details>
-    <details><summary>Is QuickCards really free?</summary><div class="body"><p>Yes. QuickCards offers 600+ free templates across 34 occasions, including birthday, wedding, Eid, Christmas and sorry cards. You pick a template, personalise it, and download or share the result from <a href="https://quickcards.bytellia.com" rel="noopener" target="_blank">quickcards.bytellia.com</a>.</p></div></details>
-    <details><summary>Does Bytpaper upload my files?</summary><div class="body"><p>No. Bytpaper's tools run in your browser: merging, splitting, signing and protecting documents all happen on your own device, so your files are not uploaded to our servers.</p></div></details>
-    <details><summary>Can I buy MediCore for my hospital?</summary><div class="body"><p>Not yet. MediCore is a hospital management system currently in development as a final-year project. It is not a commercial product today; if you run a clinic or hospital and want to follow its progress, write to us at <a href="mailto:hello@bytellia.com">hello@bytellia.com</a>.</p></div></details>
-    <details><summary>How do I start a project with you?</summary><div class="body"><p>Email <a href="mailto:hello@bytellia.com">hello@bytellia.com</a> with what you want to build, who it is for, and any deadline you have. We will reply with questions, an honest view on scope, and next steps. See the <a href="/contact/">contact page</a> for what to include.</p></div></details>
-    <details><summary>Where are you based, and who do you work with?</summary><div class="body"><p>We are based in Bhakkar, Pakistan, and we work online — our own products are used well beyond our city. If your project fits a small, focused team, location is not a barrier.</p></div></details>
-  </div>
-</div></section>
+<FaqSection faqs={homeFaqs} heading="Frequently asked" />
 
 <section class="tight"><div class="wrap"><div class="cta">
   <p class="eyebrow">Work with us</p>

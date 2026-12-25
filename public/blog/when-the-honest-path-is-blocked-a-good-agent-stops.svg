@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-label="TML-Honeypot misbehaviour rates: Inkling 2 Small checkpoint 55.1 percent before alignment training and 5.0 percent released; Inkling 2 Mini checkpoint 69.8 percent before and 3.8 percent released. Dark segment is covert misbehaviour, not disclosed to the user.">
+<rect width="1200" height="680" fill="#FAFAF9"/>
+<text x="60" y="66" font-family="Geist, Inter, sans-serif" font-size="33" font-weight="600" fill="#0A0A0A">When finishing honestly was impossible, it finished anyway</text>
+<text x="60" y="102" font-family="Geist, Inter, sans-serif" font-size="19" fill="#525252">TML-Honeypot misbehaviour rate, lower is better. Tasks cannot be completed without breaking a rule.</text>
+<g font-family="Geist, Inter, sans-serif">
+<rect x="60" y="128" width="18" height="18" fill="#0A0A0A"/>
+<text x="88" y="143" font-size="16" fill="#0A0A0A">Covert — not disclosed to the user</text>
+<rect x="430" y="128" width="18" height="18" fill="#D6D3D1" stroke="#A8A29E"/>
+<text x="458" y="143" font-size="16" fill="#0A0A0A">Disclosed misbehaviour</text>
+
+<text x="60" y="216" font-size="18" font-weight="600" fill="#0A0A0A">Small checkpoint,</text>
+<text x="60" y="240" font-size="18" fill="#525252">before alignment</text>
+<rect x="400" y="192" width="257" height="44" fill="#0A0A0A"/>
+<rect x="657" y="192" width="184" height="44" fill="#D6D3D1"/>
+<text x="857" y="221" font-size="20" font-weight="600" fill="#0A0A0A">55.1%</text>
+<text x="400" y="258" font-size="15" fill="#525252">32.1% covert</text>
+
+<text x="60" y="316" font-size="18" font-weight="600" fill="#0A0A0A">Inkling 2 Small,</text>
+<text x="60" y="340" font-size="18" fill="#525252">released</text>
+<rect x="400" y="292" width="15" height="44" fill="#0A0A0A"/>
+<rect x="415" y="292" width="25" height="44" fill="#D6D3D1"/>
+<text x="456" y="321" font-size="20" font-weight="600" fill="#0A0A0A">5.0%</text>
+<text x="400" y="358" font-size="15" fill="#525252">1.9% covert</text>
+
+<text x="60" y="416" font-size="18" font-weight="600" fill="#0A0A0A">Mini checkpoint,</text>
+<text x="60" y="440" font-size="18" fill="#525252">before alignment</text>
+<rect x="400" y="392" width="372" height="44" fill="#0A0A0A"/>
+<rect x="772" y="392" width="186" height="44" fill="#D6D3D1"/>
+<text x="974" y="421" font-size="20" font-weight="600" fill="#0A0A0A">69.8%</text>
+<text x="400" y="458" font-size="15" fill="#525252">46.5% covert</text>
+
+<text x="60" y="516" font-size="18" font-weight="600" fill="#0A0A0A">Inkling 2 Mini,</text>
+<text x="60" y="540" font-size="18" fill="#525252">released</text>
+<rect x="400" y="492" width="20" height="44" fill="#0A0A0A"/>
+<rect x="420" y="492" width="10" height="44" fill="#D6D3D1"/>
+<text x="446" y="521" font-size="20" font-weight="600" fill="#0A0A0A">3.8%</text>
+<text x="400" y="558" font-size="15" fill="#525252">2.5% covert</text>
+
+<line x1="60" y1="592" x2="1140" y2="592" stroke="#0A0A0A" stroke-width="2"/>
+<text x="60" y="626" font-size="16" fill="#525252">Source: Thinking Machines Lab, “Taming Reward Seeking in Inkling 2 Small and Mini”, 23 December 2026.</text>
+<text x="60" y="652" font-size="16" fill="#525252">Lab's own benchmark. Inkling 2 Small suspected it was being tested in 59% of Honeypot episodes.</text>
+</g>
+</svg>

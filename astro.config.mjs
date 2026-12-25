@@ -6,5 +6,10 @@ export default defineConfig({
   output: "static",
   trailingSlash: "always",
   build: { format: "directory" },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // Thank-you page is a post-submit landing page, not indexable content.
+      filter: (page) => !page.includes("/thank-you/"),
+    }),
+  ],
 });

@@ -27,15 +27,22 @@ const jsonLd = {
       url: "https://bytellia.com/",
       logo: "https://bytellia.com/og-image.png",
       email: "hello@bytellia.com",
-      slogan: "Small tools, made properly.",
       description:
-        "A four-person software team in Bhakkar, Pakistan building focused web products such as QuickCards and Bytpaper.",
+        "Bytellia is a software company based in Bhakkar, Pakistan, founded by four co-founders \u2014 Abdul Rasheed Talal (Co-founder & CEO), Ali Raza, Muhammad Imran and Abdul Saboor. The team builds web, mobile and AI products and provides software services to clients. Its live products are QuickCards, a free greeting-card maker, and Bytpaper, a private browser-based PDF editor.",
       address: { "@type": "PostalAddress", addressLocality: "Bhakkar", addressCountry: "PK" },
       founder: [
-        { "@type": "Person", name: "Abdul Rasheed Talal" },
-        { "@type": "Person", name: "Ali Raza" },
-        { "@type": "Person", name: "Muhammad Imran" },
-        { "@type": "Person", name: "Abdul Saboor" },
+        {
+          "@type": "Person",
+          "@id": "https://bytellia.com/team/#abdul-rasheed-talal",
+          name: "Abdul Rasheed Talal",
+          jobTitle: "Co-founder & CEO",
+          url: "https://abdulrasheedtalal.bytellia.com/",
+          sameAs: ["https://abdulrasheedtalal.bytellia.com/"],
+          worksFor: { "@id": "https://bytellia.com/#organization" },
+        },
+        { "@type": "Person", name: "Ali Raza", jobTitle: "Co-founder" },
+        { "@type": "Person", name: "Muhammad Imran", jobTitle: "Co-founder" },
+        { "@type": "Person", name: "Abdul Saboor", jobTitle: "Co-founder" },
       ],
       sameAs: [
         "https://www.instagram.com/bytelliahq",
@@ -62,7 +69,16 @@ const jsonLd = {
             description,
             datePublished: pubDate?.toISOString(),
             dateModified: (updatedDate ?? pubDate)?.toISOString(),
-            author: { "@type": "Person", name: author ?? "Bytellia" },
+            author:
+              author === "Abdul Rasheed Talal"
+                ? {
+                    "@type": "Person",
+                    "@id": "https://bytellia.com/team/#abdul-rasheed-talal",
+                    name: author,
+                    jobTitle: "Co-founder & CEO",
+                    url: "https://abdulrasheedtalal.bytellia.com/",
+                  }
+                : { "@type": "Person", name: author ?? "Bytellia" },
             publisher: { "@id": "https://bytellia.com/#organization" },
             mainEntityOfPage: canonical.href,
             image: ogImage.href,

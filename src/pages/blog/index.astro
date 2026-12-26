@@ -1,28 +1,181 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { SITE_URL } from "../../data/site";
+
 const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
+
+const readMins = (body?: string) => {
+  const words = (body ?? "").trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 220));
+};
+
 const fmt = (d: Date) =>
-  d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Karachi" });
+  d.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Karachi",
+  });
+
+// Collect top recurring tags for the topic filter bar
+const tagCounts = new Map<string, number>();
+for (const post of posts) {
+  for (const tag of post.data.tags) {
+    tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+  }
+}
+const topTags = Array.from(tagCounts.entries())
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .filter(([, count]) => count >= 2)
+  .map(([tag]) => tag);
+
+const breadcrumbs = [
+  { name: "Home", href: "/" },
+  { name: "Blog" },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Blog",
+  name: "Bytellia Blog",
+  url: `${SITE_URL}/blog/`,
+  description:
+    "Notes on AI reliability, compilers, software security, design, and building small tools from Bytellia in Bhakkar, Pakistan.",
+  publisher: { "@id": `${SITE_URL}/#organization` },
+  blogPost: posts.map((post) => ({
+    "@type": "BlogPosting",
+    headline: post.data.title,
+    url: `${SITE_URL}/blog/${post.id}/`,
+    datePublished: post.data.pubDate.toISOString(),
+  })),
+};
 ---
-<BaseLayout title="Blog | Bytellia" description="Notes from Bytellia, a four-person software team in Bhakkar, Pakistan: building QuickCards and Bytpaper, design, SEO and small-team lessons." ogImage="/og/blog.png" ogImageAlt="Bytellia blog — notes on AI and building software.">
-  <section><div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Blog</p>
-      <h1>Notes from a small team</h1>
-      <p>Building products from Bhakkar, Pakistan — what we ship, what we learn, and what we would do differently. Also available as <a href="/rss.xml">RSS</a>.</p>
+<BaseLayout
+  title="Blog: AI, Security & Software Engineering Notes | Bytellia"
+  description="Engineering notes from Bytellia in Bhakkar, Pakistan: AI verification, TypeScript compilers, software supply-chain security, and lessons from building tools."
+  ogImage="/og/blog.png"
+  ogImageAlt="Bytellia blog: engineering notes on AI, security, and building software."
+  breadcrumbs={breadcrumbs}
+  schema={schema}
+>
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Blog</span>
+    </nav>
+    <p class="eyebrow">Blog</p>
+    <h1>Notes from a small team</h1>
+    <p class="lead">Building software from Bhakkar, Pakistan: what we ship, what breaks in AI and security pipelines, and what we learn along the way. Subscribe via <a class="inline-link" href="/rss.xml">RSS</a>.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    {topTags.length > 0 && (
+      <div class="filter-bar" role="group" aria-label="Filter posts by topic">
+        <button class="filter-btn" type="button" data-tag="all" aria-pressed="true">
+          All ({posts.length})
+        </button>
+        {topTags.map((tag) => (
+          <button class="filter-btn" type="button" data-tag={tag} aria-pressed="false">
+            #{tag} ({tagCounts.get(tag)})
+          </button>
+        ))}
+      </div>
+    )}
+
+    <p class="filter-status" id="blog-filter-status" aria-live="polite">
+      Showing all {posts.length} posts
+    </p>
+
+    <div class="grid grid-2" id="blog-grid">
+      {posts.map((post) => {
+        const mins = readMins(post.body);
+        return (
+          <article class="card blog-card" data-tags={post.data.tags.join(",")}>
+            <div>
+              <div class="post-meta-bar" style="margin-bottom:0">
+                <time datetime={post.data.pubDate.toISOString()}>{fmt(post.data.pubDate).toUpperCase()}</time>
+                <span>{mins} min read</span>
+              </div>
+              <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+              <p>{post.data.description}</p>
+              {post.data.tags.length > 0 && (
+                <div class="pill-row">
+                  {post.data.tags.slice(0, 4).map((tag) => (
+                    <span class="pill">#{tag}</span>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div class="card-foot">
+              <a class="card-link" href={`/blog/${post.id}/`}>Read post</a>
+            </div>
+          </article>
+        );
+      })}
     </div>
-    <div class="grid grid-2">
-      {posts.map((post) => (
-        <article class="card">
-          <span class="meta">{fmt(post.data.pubDate).toUpperCase()}</span>
-          <h3 style="margin-top:16px"><a href={`/blog/${post.id}/`}>{post.data.title}</a></h3>
-          <p>{post.data.description}</p>
-          <p><a class="card-link" href={`/blog/${post.id}/`}>Read the post →</a></p>
-        </article>
-      ))}
+
+    <div class="empty-state" id="blog-empty" hidden>
+      <h2 style="font-size:1.3rem">No posts match this topic</h2>
+      <p class="muted">We have not published an article tagged with that filter yet.</p>
+      <button class="btn ghost" type="button" id="blog-reset">Show all posts</button>
     </div>
-  </div></section>
+  </div>
+</section>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>(".filter-btn"));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>("#blog-grid .blog-card"));
+  const statusEl = document.getElementById("blog-filter-status");
+  const emptyEl = document.getElementById("blog-empty");
+  const resetBtn = document.getElementById("blog-reset");
+
+  function applyTag(tag: string, updateUrl = true) {
+    const clean = tag.toLowerCase();
+    let visible = 0;
+
+    for (const card of cards) {
+      const tags = (card.dataset.tags ?? "").toLowerCase().split(",").filter(Boolean);
+      const show = clean === "all" || tags.includes(clean);
+      card.hidden = !show;
+      if (show) visible++;
+    }
+
+    for (const btn of buttons) {
+      btn.setAttribute("aria-pressed", String(btn.dataset.tag === clean));
+    }
+
+    if (emptyEl) emptyEl.hidden = visible > 0;
+    if (statusEl) {
+      statusEl.textContent =
+        clean === "all"
+          ? `Showing all ${visible} posts`
+          : `Showing ${visible} ${visible === 1 ? "post" : "posts"} tagged #${clean}`;
+    }
+
+    if (updateUrl) {
+      const url = new URL(window.location.href);
+      if (clean === "all") url.searchParams.delete("tag");
+      else url.searchParams.set("tag", clean);
+      window.history.replaceState({}, "", url.toString());
+    }
+  }
+
+  for (const btn of buttons) {
+    btn.addEventListener("click", () => {
+      applyTag(btn.dataset.tag ?? "all");
+    });
+  }
+
+  resetBtn?.addEventListener("click", () => applyTag("all"));
+
+  const initialTag = new URLSearchParams(window.location.search).get("tag");
+  if (initialTag) {
+    applyTag(initialTag, false);
+  }
+</script>
 </BaseLayout>

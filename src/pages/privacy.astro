@@ -1,51 +1,81 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE_URL, CONTACT_EMAIL } from "../data/site";
+
+const breadcrumbs = [
+  { name: "Home", href: "/" },
+  { name: "Privacy policy" },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "Privacy policy",
+  url: `${SITE_URL}/privacy/`,
+  dateModified: "2026-12-26",
+};
 ---
-<BaseLayout title="Privacy policy | Bytellia" description="Bytellia privacy policy: how bytellia.com, QuickCards and Bytpaper handle information, cookies, local storage and email.">
-<section class="page-hero"><div class="wrap">
-  <p class="eyebrow">Legal</p>
-  <h1>Privacy policy</h1>
-  <p class="lead">How Bytellia handles information on bytellia.com and our products. Written plainly, because a privacy policy nobody can understand protects nobody.</p>
-  <p class="updated">Last updated: 23 December 2026</p>
-</div></section>
-<section class="tight"><div class="wrap"><div class="prose">
-  <h2 style="margin-top:0">Who we are</h2>
-  <p>Bytellia is a four-person software team based in Bhakkar, Pakistan. We operate this website (<strong>bytellia.com</strong>) and products including <strong>QuickCards</strong> (quickcards.bytellia.com) and <strong>Bytpaper</strong> (bytpaper.bytellia.com). For any privacy question, contact us at <a href="mailto:hello@bytellia.com">hello@bytellia.com</a>.</p>
+<BaseLayout
+  title="Privacy Policy | Bytellia"
+  description="Bytellia privacy policy: how bytellia.com, QuickCards, and Bytpaper handle contact enquiries, cookies, local storage, analytics, and email."
+  breadcrumbs={breadcrumbs}
+  schema={schema}
+>
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Privacy policy</span>
+    </nav>
+    <p class="eyebrow">Legal</p>
+    <h1>Privacy policy</h1>
+    <p class="lead">How Bytellia handles information on bytellia.com and our products. Written plainly, because a policy nobody can read protects nobody.</p>
+    <p class="updated">Last updated: 26 December 2026</p>
+  </div>
+</section>
 
-  <h2>What this website collects</h2>
-  <p>This website is a static site. It has no user accounts, no comment system, and no contact form that stores submissions — the contact page simply links to our email address. We do not ask you for personal information to read these pages.</p>
-  <p>Like most websites, our hosting and network providers may process standard technical information needed to serve pages securely, such as your IP address, browser type, and the pages requested, in server logs. We use such information only to operate, secure and troubleshoot the site.</p>
+<section class="tight">
+  <div class="wrap">
+    <div class="prose">
+      <h2 style="margin-top:0">Who we are</h2>
+      <p>Bytellia is a four-person software team based in Bhakkar, Pakistan. We operate this website (<strong>bytellia.com</strong>) and products including <strong>QuickCards</strong> (quickcards.bytellia.com) and <strong>Bytpaper</strong> (bytpaper.bytellia.com). For any privacy question, contact us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
 
-  <h2>Cookies and local storage</h2>
-  <p>This website uses <strong>Google Analytics 4</strong> to understand how many people visit and which pages they read, so we can improve the site. Google Analytics sets cookies and processes usage information such as pages visited, approximate location, device and browser type, with IP anonymisation enabled. We do not use it to identify you personally, and we do not sell this information. You can block analytics cookies in your browser settings or use Google's Analytics opt-out add-on.</p>
-  <p>The site also uses your browser's <strong>local storage</strong> to remember whether you chose the light or dark theme. That preference stays on your device, is not sent to us, and you can clear it at any time through your browser settings.</p>
-  <p>Pages load fonts from Google Fonts, which means your browser requests font files from Google's servers and Google may receive your IP address as part of that request, under Google's own privacy policy.</p>
+      <h2>What this website collects</h2>
+      <p>This website is a static site with no user accounts and no comment system. We do not ask you for personal information to browse or read our pages.</p>
+      <p>If you submit the project enquiry form on our <a href="/contact/">contact page</a>, the form sends the details you enter (such as your name, email address, project type, budget range, and message) through <strong>Web3Forms</strong> so they are delivered to our inbox at {CONTACT_EMAIL}. We do not store form submissions in a database on this website. If you choose to contact us via WhatsApp, your message is handled under WhatsApp's own privacy policy.</p>
+      <p>Like most websites, our hosting and network providers (Cloudflare) may process standard technical logs needed to serve pages securely, such as IP address, browser type, and requested URLs. We use that data solely to operate, secure, and troubleshoot the site.</p>
 
-  <h2>Our products</h2>
-  <h3>QuickCards</h3>
-  <p>QuickCards lets you personalise greeting-card templates and download or share the result. Text you type into a card is used to render your card. If advertising is shown on QuickCards in future, ads may be served by third-party vendors such as Google, which may use cookies to serve ads based on your visits to this and other websites. You can opt out of personalised advertising through Google's Ads Settings. We will update this policy before any such change takes effect.</p>
-  <h3>Bytpaper</h3>
-  <p>Bytpaper processes your PDF files <strong>entirely in your browser</strong>. Files you open in Bytpaper are not uploaded to our servers, and we cannot see their contents.</p>
-  <h3>MediCore</h3>
-  <p>MediCore is a hospital management system in development as a final-year project. It is not a public product, and this website collects no patient or health information of any kind.</p>
+      <h2>Cookies and local storage</h2>
+      <p>This website uses <strong>Google Analytics 4</strong> to understand overall traffic and which pages readers find useful. Google Analytics sets cookies and processes usage data such as pages visited, approximate region, device, and browser type, with IP anonymisation enabled. We do not use it to identify you personally and we never sell analytics data. You can block analytics cookies in your browser settings or use Google's Analytics opt-out browser add-on.</p>
+      <p>The site also uses your browser's <strong>local storage</strong> to remember whether you selected the light or dark theme. That preference stays on your device, is never transmitted to our servers, and can be cleared anytime through your browser settings.</p>
+      <p>Pages load Geist and Geist Mono from Google Fonts, which means your browser fetches font files from Google's servers under Google's privacy policy.</p>
 
-  <h2>Email</h2>
-  <p>If you email us at hello@bytellia.com, we receive your email address and whatever you include in your message. We use it only to reply and to carry on the conversation you started — for example, discussing a project or a support question. We do not sell email addresses or add correspondents to marketing lists without permission.</p>
+      <h2>Our products</h2>
+      <h3>QuickCards</h3>
+      <p>QuickCards lets you personalise greeting-card templates and download or share the result. Text you type into a card is used to render your card. If advertising is shown on QuickCards in future, ads may be served by third-party vendors such as Google, which may use cookies to serve ads based on visits to this and other websites. You can opt out of personalised advertising through Google's Ads Settings. We will update this policy before any such change takes effect.</p>
+      <h3>Bytpaper</h3>
+      <p>Bytpaper processes your PDF files <strong>entirely in your browser</strong>. Files you open in Bytpaper are not uploaded to our servers, and we cannot see their contents.</p>
+      <h3>MediCore</h3>
+      <p>MediCore is a hospital management system in development as a final-year project. It is not a public product, and this website collects no patient or health information of any kind.</p>
 
-  <h2>Third-party links and services</h2>
-  <p>Our pages link to our social profiles and to third-party websites. Those services have their own privacy policies, which we do not control. Our site is hosted on cloud infrastructure; providers process data as described above solely to deliver and protect the service.</p>
+      <h2>Email</h2>
+      <p>If you email us at {CONTACT_EMAIL} or submit the contact form, we receive your email address and the contents of your message. We use them only to reply and continue the conversation you started, such as scoping a project or answering a support question. We never sell email addresses or add correspondents to marketing lists without permission.</p>
 
-  <h2>Children</h2>
-  <p>Our website and products are general-audience tools and are not directed at children under 13. We do not knowingly collect personal information from children.</p>
+      <h2>Third-party links and services</h2>
+      <p>Our pages link to our social profiles and external websites. Those services operate under their own privacy policies, which we do not control. Our site runs on cloud infrastructure whose providers process technical data only to deliver and protect the service.</p>
 
-  <h2>Your choices</h2>
-  <ul>
-    <li>Clear the theme preference at any time by clearing site data in your browser.</li>
-    <li>Ask us what information we hold about you — in practice, this means emails you have sent us — and ask us to delete it, by writing to <a href="mailto:hello@bytellia.com">hello@bytellia.com</a>.</li>
-    <li>Control cookies and personalised ads through your browser settings and Google's Ads Settings.</li>
-  </ul>
+      <h2>Children</h2>
+      <p>Our website and products are general-audience tools and are not directed at children under 13. We do not knowingly collect personal information from children.</p>
 
-  <h2>Changes to this policy</h2>
-  <p>If our practices change — for example, if we add advertising or change analytics — we will update this page and change the date at the top before the change applies. Questions about this policy are welcome at <a href="mailto:hello@bytellia.com">hello@bytellia.com</a>.</p>
-</div></div></section>
+      <h2>Your choices</h2>
+      <ul>
+        <li>Clear the theme preference at any time by clearing site data in your browser.</li>
+        <li>Ask what information we hold about you (in practice, emails or enquiries you sent us) and request deletion by writing to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</li>
+        <li>Control cookies and personalised ads through your browser settings and Google's Ads Settings.</li>
+      </ul>
+
+      <h2>Changes to this policy</h2>
+      <p>If our practices change, for example if we add advertising or change analytics, we will update this page and the date at the top before the change applies. Questions are always welcome at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    </div>
+  </div>
+</section>
 </BaseLayout>

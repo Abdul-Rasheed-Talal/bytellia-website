@@ -1,21 +1,174 @@
 ---
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { contactHref } from "../../data/site";
+
 export async function getStaticPaths() {
-  const posts = await getCollection("blog", ({ data }) => !data.draft);
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+  );
+
+  return posts.map((post, idx) => {
+    const newer = idx > 0 ? posts[idx - 1] : null;
+    const older = idx < posts.length - 1 ? posts[idx + 1] : null;
+
+    const postTags = new Set(post.data.tags);
+    const related = posts
+      .filter((other) => other.id !== post.id)
+      .map((other) => ({
+        post: other,
+        overlap: other.data.tags.filter((t) => postTags.has(t)).length,
+      }))
+      .sort(
+        (a, b) =>
+          b.overlap - a.overlap ||
+          b.post.data.pubDate.valueOf() - a.post.data.pubDate.valueOf(),
+      )
+      .slice(0, 2)
+      .map((entry) => entry.post);
+
+    return {
+      params: { slug: post.id },
+      props: { post, newer, older, related },
+    };
+  });
 }
-const { post } = Astro.props;
+
+const { post, newer, older, related } = Astro.props;
 const { Content } = await render(post);
+
+const words = (post.body ?? "").trim().split(/\s+/).filter(Boolean).length;
+const readingMinutes = Math.max(1, Math.round(words / 220));
+
 const fmt = (d: Date) =>
-  d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Karachi" });
+  d.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Karachi",
+  });
+
+const breadcrumbs = [
+  { name: "Home", href: "/" },
+  { name: "Blog", href: "/blog/" },
+  { name: post.data.title },
+];
 ---
-<BaseLayout title={`${post.data.title} | Bytellia`} description={post.data.description} ogType="article" pubDate={post.data.pubDate} updatedDate={post.data.updatedDate} author={post.data.author} ogImage={`/og/blog-${post.id}.png`} ogImageAlt={`${post.data.title} — Bytellia blog preview image`}>
-  <section><div class="wrap" style="max-width:52rem">
-    <p class="eyebrow">Blog</p>
-    <h1>{post.data.title}</h1>
-    <p class="muted">{fmt(post.data.pubDate)}{post.data.updatedDate && <> · Updated {fmt(post.data.updatedDate)}</>} · {post.data.author}</p>
-    <div class="prose"><Content /></div>
-    <p style="margin-top:2.5rem"><a class="card-link" href="/blog/">← All posts</a></p>
-  </div></section>
+<BaseLayout
+  title={`${post.data.title} | Bytellia`}
+  description={post.data.description}
+  ogType="article"
+  pubDate={post.data.pubDate}
+  updatedDate={post.data.updatedDate}
+  author={post.data.author}
+  tags={post.data.tags}
+  wordCount={words}
+  readingMinutes={readingMinutes}
+  breadcrumbs={breadcrumbs}
+  ogImage={`/og/blog-${post.id}.png`}
+  ogImageAlt={`${post.data.title} | Bytellia blog preview image`}
+>
+<article>
+  <section class="page-hero">
+    <div class="wrap" style="max-width:52rem">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span>
+        <a href="/blog/">Blog</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Article</span>
+      </nav>
+      <p class="eyebrow">Bytellia blog</p>
+      <h1>{post.data.title}</h1>
+      <div class="post-meta-bar">
+        <time datetime={post.data.pubDate.toISOString()}>{fmt(post.data.pubDate)}</time>
+        {post.data.updatedDate && (
+          <span>Updated {fmt(post.data.updatedDate)}</span>
+        )}
+        <span>{readingMinutes} min read</span>
+        {post.data.author === "Abdul Rasheed Talal" ? (
+          <a href="/team/#abdul-rasheed-talal">{post.data.author}</a>
+        ) : (
+          <span>{post.data.author}</span>
+        )}
+      </div>
+      {post.data.tags.length > 0 && (
+        <div class="pill-row" style="margin-top:0">
+          {post.data.tags.map((tag) => (
+            <a class="tag-link" href={`/blog/?tag=${encodeURIComponent(tag)}`}>#{tag}</a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="tight" style="padding-top:16px">
+    <div class="wrap" style="max-width:52rem">
+      <div class="prose">
+        <Content />
+      </div>
+
+      {(newer || older) && (
+        <nav class="post-nav" aria-label="Adjacent posts">
+          {older ? (
+            <a class="post-nav-link" href={`/blog/${older.id}/`}>
+              <span class="post-nav-label">Previous post</span>
+              <span class="post-nav-title">{older.data.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+          {newer && (
+            <a class="post-nav-link next" href={`/blog/${newer.id}/`}>
+              <span class="post-nav-label">Next post</span>
+              <span class="post-nav-title">{newer.data.title}</span>
+            </a>
+          )}
+        </nav>
+      )}
+    </div>
+  </section>
+</article>
+
+{related.length > 0 && (
+  <section class="alt tight">
+    <div class="wrap" style="max-width:52rem">
+      <div class="section-head-row" style="margin-bottom:24px">
+        <div class="section-head">
+          <p class="eyebrow">Keep reading</p>
+          <h2 style="font-size:1.45rem">Related notes</h2>
+        </div>
+        <a class="card-link" href="/blog/">All blog posts</a>
+      </div>
+      <div class="grid grid-2">
+        {related.map((item) => (
+          <article class="card blog-card">
+            <div>
+              <time class="meta" datetime={item.data.pubDate.toISOString()}>
+                {fmt(item.data.pubDate).toUpperCase()}
+              </time>
+              <h3 style="margin-top:12px"><a href={`/blog/${item.id}/`}>{item.data.title}</a></h3>
+              <p>{item.data.description}</p>
+            </div>
+            <div class="card-foot">
+              <a class="card-link" href={`/blog/${item.id}/`}>Read post</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<section class="tight">
+  <div class="wrap" style="max-width:52rem">
+    <div class="cta">
+      <p class="eyebrow">Work with Bytellia</p>
+      <h2>Need a focused website, app, or AI feature?</h2>
+      <p>We are four co-founders in Bhakkar, Pakistan building our own tools and scoped client software. Book a free 45-minute call to talk through your project.</p>
+      <div class="hero-cta" style="justify-content:center">
+        <a class="btn" href={contactHref({ call: true })}>Book a free 45-min video call</a>
+        <a class="btn ghost" href="/services/">See services &amp; prices</a>
+      </div>
+    </div>
+  </div>
+</section>
 </BaseLayout>

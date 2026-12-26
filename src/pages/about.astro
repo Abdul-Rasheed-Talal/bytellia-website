@@ -1,125 +1,197 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE_URL, CONTACT_EMAIL, contactHref } from "../data/site";
+
+const breadcrumbs = [
+  { name: "Home", href: "/" },
+  { name: "About" },
+];
+
 const schema = {
   "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://bytellia.com/" },
-    { "@type": "ListItem", position: 2, name: "About", item: "https://bytellia.com/about/" },
-  ],
+  "@type": "AboutPage",
+  name: "About Bytellia",
+  url: `${SITE_URL}/about/`,
+  mainEntity: { "@id": `${SITE_URL}/#organization` },
 };
 ---
-<BaseLayout title="About Bytellia — a four-person software team in Bhakkar" description="Bytellia is a software company in Bhakkar, Pakistan, founded by four co-founders building web, mobile and AI products — including QuickCards and Bytpaper — and client software services." ogImage="/og/about.png" ogImageAlt="About Bytellia — a four-person software team in Bhakkar, Pakistan." schema={schema}>
-<section class="page-hero"><div class="wrap">
-  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">About</span></nav>
-  <p class="eyebrow">About Bytellia — Byte by byte, building big.</p>
-  <h1>Built in Bhakkar.<br>Used everywhere.</h1>
-  <p class="lead">Bytellia is a software company based in Bhakkar, Pakistan. We build focused web, mobile and AI products of our own — and the same kind of software for clients who want a team they can actually talk to.</p>
-  <nav class="jump-nav" aria-label="On this page">
-    <a href="#company-bio">Company bio</a><a href="#story">Our story</a><a href="#principles">Principles</a><a href="#proof">Proof</a><a href="#team">Team</a><a href="#services">Services</a>
-  </nav>
-</div></section>
-
-<section class="tight anchor" id="company-bio"><div class="wrap"><div class="prose">
-  <p class="eyebrow">Company bio</p>
-  <h2 style="margin-top:0">Bytellia, in one paragraph</h2>
-  <p>Bytellia is a software company based in Bhakkar, Pakistan, founded by four co-founders — <a href="/team/#abdul-rasheed-talal">Abdul Rasheed Talal</a> (Co-founder &amp; CEO), Ali Raza, Muhammad Imran and Abdul Saboor. The team builds web, mobile and AI products and provides software services to clients, from websites and web applications to UI/UX, cloud setup and practical AI features. Its live products are <a href="https://quickcards.bytellia.com" rel="noopener" target="_blank">QuickCards</a>, a free greeting-card maker with 600+ templates, and <a href="https://bytpaper.bytellia.com" rel="noopener" target="_blank">Bytpaper</a>, a private browser-based PDF editor. Abdul's own work and background are on his <a href="https://abdulrasheedtalal.bytellia.com" rel="noopener" target="_blank">portfolio</a>.</p>
-</div></div></section>
-
-<section class="anchor" id="story"><div class="wrap"><div class="prose">
-  <h2 style="margin-top:0">Why we exist</h2>
-  <p>Most software people use every day is bigger than it needs to be. Tools accumulate features, accounts, subscriptions and settings until the simple job they were bought for takes longer than it should. We started Bytellia to build the opposite: <strong>focused software with one clear job</strong> — a fast and honest interface, and nothing in the way.</p>
-  <h2>An honest small team</h2>
-  <p>We are four people, and we say so plainly. There is no sales department, no account-management layer, and no hand-off to an unseen subcontractor. When you email Bytellia, a builder reads it. When we scope a project, the people in the conversation are the people who will write the code, check it on a phone, and fix it if something breaks.</p>
-  <p>Being small also shapes what we accept. We take on work a four-person team can finish properly — websites, web applications, focused mobile products, UI/UX, cloud setup, practical AI features and compact branding — and we are upfront when a project needs something bigger than us. That honesty protects your budget and our name at the same time.</p>
-  <h2>How we work</h2>
-  <p>Our process is deliberately unglamorous. We understand the problem first, write the scope down before code, build in small verifiable slices, and check the result — links, forms, mobile layouts, edge cases — before calling it launched. MediCore is built specification-first in modules; QuickCards is maintained category by category; client work gets the same treatment at whatever scale fits.</p>
-  <h2>Where we are</h2>
-  <p>Bhakkar is a city in Punjab, Pakistan — not a traditional tech hub, and we see that as a reason to be deliberate rather than a limitation. The internet does not care which city a well-built tool ships from, and neither do the people using QuickCards. What matters is that the work is careful, the communication is clear, and the product keeps running after launch day.</p>
-</div></div></section>
-
-<section class="alt anchor" id="principles"><div class="wrap">
-  <div class="section-head">
-    <p class="eyebrow">What we value</p>
-    <h2>Working principles</h2>
+<BaseLayout
+  title="About Bytellia: Four-Person Software Studio in Bhakkar"
+  description="Bytellia is a software company in Bhakkar, Pakistan founded by four co-founders building QuickCards, Bytpaper, and focused client software."
+  ogImage="/og/about.png"
+  ogImageAlt="About Bytellia: a four-person software team in Bhakkar, Pakistan."
+  breadcrumbs={breadcrumbs}
+  schema={schema}
+>
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">About</span>
+    </nav>
+    <p class="eyebrow">About Bytellia / Byte by byte, building big.</p>
+    <h1>Built in Bhakkar.<br>Used everywhere.</h1>
+    <p class="lead">Bytellia is a software company based in Bhakkar, Pakistan. We build focused web, mobile, and AI products of our own, and the same kind of software for clients who want a team they can talk to directly.</p>
+    <nav class="jump-nav" aria-label="On this page">
+      <a href="#company-bio">Company bio</a>
+      <a href="#story">Our story</a>
+      <a href="#principles">Principles</a>
+      <a href="#proof">Proof</a>
+      <a href="#team">Team</a>
+      <a href="#services">Services</a>
+    </nav>
   </div>
-  <div class="grid grid-3">
-    <article class="card"><h3>Say what is true</h3><p>Live, demo, or in development — every product and every project status is labelled as it actually is. No invented clients or numbers.</p></article>
-    <article class="card"><h3>Finish small things</h3><p>A shipped tool that does one job well beats an ambitious platform that never launches. We scope to finish, then improve from real use.</p></article>
-    <article class="card"><h3>Respect the user</h3><p>Fast pages, clear words, files that stay on your device, and interfaces checked on real phones. The person using the software is the point.</p></article>
-  </div>
-</div></section>
+</section>
 
-<section class="anchor" id="proof"><div class="wrap">
-  <div class="section-head">
-    <p class="eyebrow">Proof, not promises</p>
-    <h2>What we have shipped</h2>
-    <p>Our own products are where the idea is tested in public, with their real status stated.</p>
-  </div>
-  <div class="grid grid-3">
-    <article class="card">
-      <span class="status">Live now</span>
-      <h3 style="margin-top:16px">QuickCards</h3>
-      <p>A free greeting-card maker with 600+ templates across 34 occasions, ready to personalise, download and share.</p>
-      <p><a class="card-link" href="https://quickcards.bytellia.com" rel="noopener" target="_blank">quickcards.bytellia.com</a></p>
-    </article>
-    <article class="card">
-      <span class="status">Live now</span>
-      <h3 style="margin-top:16px">Bytpaper</h3>
-      <p>Merge, split, sign and protect PDFs entirely inside your browser, so documents never leave your device.</p>
-      <p><a class="card-link" href="https://bytpaper.bytellia.com" rel="noopener" target="_blank">bytpaper.bytellia.com</a></p>
-    </article>
-    <article class="card">
-      <span class="meta">IN DEVELOPMENT</span>
-      <h3 style="margin-top:16px">MediCore</h3>
-      <p>A hospital management system built specification-first, module by module — where we practise the heavier engineering.</p>
-      <p><a class="card-link" href="/products/#medicore">Read about MediCore</a></p>
-    </article>
-  </div>
-</div></section>
-
-<section class="alt anchor" id="team"><div class="wrap">
-  <div class="grid grid-2" style="align-items:start">
-    <div>
-      <p class="eyebrow">The team</p>
-      <h2>Four co-founders, named</h2>
-      <p class="muted">Abdul Rasheed Talal, Ali Raza, Muhammad Imran and Abdul Saboor. No stock photos, no invented headcount — this is the whole company, and the people you would work with.</p>
-      <p><a class="card-link" href="/team/">Meet the team</a></p>
-    </div>
-    <div class="card">
-      <h3>What that means for you</h3>
-      <ul class="ticks">
-        <li><strong>Direct access.</strong> You talk to the builders, not a sales layer.</li>
-        <li><strong>Fast decisions.</strong> Four people can agree in a day, not a quarter.</li>
-        <li><strong>Names on the result.</strong> Our reputation rides on every release.</li>
-      </ul>
+<section class="tight anchor" id="company-bio">
+  <div class="wrap">
+    <div class="prose">
+      <p class="eyebrow">Company bio</p>
+      <h2 style="margin-top:0">Bytellia, in one paragraph</h2>
+      <p>Bytellia is a software company based in Bhakkar, Pakistan, founded by four co-founders: <a href="/team/#abdul-rasheed-talal">Abdul Rasheed Talal</a> (Co-founder &amp; CEO), <a href="/team/#ali-raza">Ali Raza</a>, <a href="/team/#muhammad-imran">Muhammad Imran</a>, and <a href="/team/#abdul-saboor">Abdul Saboor</a>. The team builds web, mobile, and AI products and provides software services to clients, from websites and web applications to UI/UX, cloud setup, and practical AI features. Its live products are <a href="https://quickcards.bytellia.com" rel="noopener" target="_blank">QuickCards</a>, a free greeting-card maker with 600+ templates, and <a href="https://bytpaper.bytellia.com" rel="noopener" target="_blank">Bytpaper</a>, a private browser-based PDF editor. Abdul's individual work and background are on his <a href="https://abdulrasheedtalal.bytellia.com" rel="noopener" target="_blank">portfolio</a>.</p>
     </div>
   </div>
-</div></section>
+</section>
 
-<section class="anchor" id="services"><div class="wrap">
-  <div class="grid grid-2" style="align-items:start">
-    <div>
-      <p class="eyebrow">Services</p>
-      <h2>Work with us</h2>
-      <p class="muted">Websites from $299, business sites from $799, web applications from $2,499 — starting prices in USD, with a fixed quote after a written scope. UI/UX, branding, AI features and maintenance are priced the same plain way.</p>
-      <p><a class="card-link" href="/services/">Services and pricing</a></p>
-    </div>
-    <div class="card">
-      <h3>Not sure what you need?</h3>
-      <p>Describe the problem, not the solution. We will tell you honestly whether a landing page, a full site, or an application fits — including when the answer is “you do not need us yet”.</p>
-      <p><a class="card-link" href="/contact/">Start the conversation</a></p>
+<section class="anchor" id="story" style="padding-top:24px">
+  <div class="wrap">
+    <div class="prose">
+      <h2 style="margin-top:0">Why we exist</h2>
+      <p>Most software people use every day is bigger than it needs to be. Tools accumulate features, accounts, subscriptions, and settings until the simple job they were chosen for takes longer than it should. We started Bytellia to build the opposite: <strong>focused software with one clear job</strong>, a fast interface, and nothing getting in the way.</p>
+
+      <h2>An honest small team</h2>
+      <p>We are four co-founders, and we say so plainly. There is no sales department, no account-management layer, and no hand-off to unseen subcontractors. When you email Bytellia, a builder reads it. When we scope a project, the people on the call are the people who write the code, verify it on real phones, and fix it if something breaks.</p>
+      <p>Being small also shapes what we accept. We take on work a four-person team can finish properly: websites, web applications, focused mobile products, UI/UX, cloud setup, practical AI features, and compact branding. When a project needs a larger agency, we say so early. That honesty protects your budget and our reputation at the same time.</p>
+
+      <h2>How we work</h2>
+      <p>Our process is deliberately straightforward. We understand the problem first, write the scope down before writing code, build in small verifiable slices, and check links, forms, mobile layouts, and edge cases before calling anything launched. MediCore is built specification-first in modules; QuickCards is maintained category by category; client work gets the same treatment at the scale that fits.</p>
+
+      <h2>Where we are</h2>
+      <p>Bhakkar is a city in Punjab, Pakistan. It is not a traditional tech hub, and we see that as a reason to be deliberate rather than a limitation. The web does not care which city a well-built tool ships from, and neither do the people using QuickCards or Bytpaper. What matters is careful engineering, clear communication, and software that stays reliable after launch day.</p>
     </div>
   </div>
-</div></section>
+</section>
 
-<section class="tight"><div class="wrap"><div class="cta">
-  <p class="eyebrow">Work with us</p>
-  <h2>Have a small tool in mind?</h2>
-  <p>Tell us what you are trying to build, who it is for, and what “done” looks like. We reply personally — the same people who would build it.</p>
-  <div class="hero-cta" style="justify-content:center">
-    <a class="btn" href="mailto:hello@bytellia.com">hello@bytellia.com</a>
-    <a class="btn ghost" href="/services/">See services and pricing</a>
+<section class="alt anchor" id="principles">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What we value</p>
+      <h2>Working principles</h2>
+    </div>
+    <div class="steps steps-3">
+      <div class="step">
+        <span class="n">01 / TRUTH</span>
+        <h3>Say what is true</h3>
+        <p>Live or in development, every product and project status is labelled as it actually is. No invented clients, fake testimonials, or padded numbers.</p>
+      </div>
+      <div class="step">
+        <span class="n">02 / FINISH</span>
+        <h3>Finish small things</h3>
+        <p>A shipped tool that does one job well beats an ambitious platform that never launches. We scope to finish, then improve from real use.</p>
+      </div>
+      <div class="step">
+        <span class="n">03 / RESPECT</span>
+        <h3>Respect the user</h3>
+        <p>Fast pages, clear words, files that stay on your device, and interfaces checked on real phones. The person using the software comes first.</p>
+      </div>
+    </div>
   </div>
-</div></div></section>
+</section>
+
+<section class="anchor" id="proof">
+  <div class="wrap">
+    <div class="section-head-row">
+      <div class="section-head">
+        <p class="eyebrow">Proof, not promises</p>
+        <h2>What we have shipped</h2>
+        <p>Our own products are where our standards are tested in public, with their real status stated.</p>
+      </div>
+      <a class="card-link" href="/products/">Full product details</a>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <div>
+          <span class="status">Live now</span>
+          <h3 style="margin-top:16px">QuickCards</h3>
+          <p>A free greeting-card maker with 600+ templates across 34 occasions, ready to personalise, download, and share.</p>
+        </div>
+        <div class="card-foot">
+          <a class="card-link" href="https://quickcards.bytellia.com" rel="noopener" target="_blank">quickcards.bytellia.com</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <span class="status">Live now</span>
+          <h3 style="margin-top:16px">Bytpaper</h3>
+          <p>Merge, split, sign, and protect PDFs entirely inside your browser so documents never leave your device.</p>
+        </div>
+        <div class="card-foot">
+          <a class="card-link" href="https://bytpaper.bytellia.com" rel="noopener" target="_blank">bytpaper.bytellia.com</a>
+        </div>
+      </article>
+      <article class="card">
+        <div>
+          <span class="status-wip">In development</span>
+          <h3 style="margin-top:16px">MediCore</h3>
+          <p>A hospital management system built specification-first, module by module, where we practise heavier engineering.</p>
+        </div>
+        <div class="card-foot">
+          <a class="card-link" href="/products/#medicore">Read about MediCore</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt anchor" id="team">
+  <div class="wrap">
+    <div class="grid grid-2" style="align-items:start">
+      <div>
+        <p class="eyebrow">The team</p>
+        <h2>Four co-founders, named</h2>
+        <p class="muted">Abdul Rasheed Talal, Ali Raza, Muhammad Imran, and Abdul Saboor. No stock photos and no invented headcount: this is the whole company and the exact team you work with.</p>
+        <p><a class="card-link" href="/team/">Meet the team</a></p>
+      </div>
+      <div class="card">
+        <h3>What that means for you</h3>
+        <ul class="ticks">
+          <li><strong>Direct access.</strong> You talk to the builders, not a sales layer.</li>
+          <li><strong>Fast decisions.</strong> Four people can align in a day, not a quarter.</li>
+          <li><strong>Names on the result.</strong> Our reputation rides on every release.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="anchor" id="services">
+  <div class="wrap">
+    <div class="grid grid-2" style="align-items:start">
+      <div>
+        <p class="eyebrow">Services</p>
+        <h2>Work with us</h2>
+        <p class="muted">Landing pages from $299, business sites from $799, web applications from $2,499: starting prices in USD with a fixed quote after written scope. UI/UX, branding, AI features, and maintenance follow the same transparent model.</p>
+        <p><a class="card-link" href="/services/">Services and pricing</a></p>
+      </div>
+      <div class="card">
+        <h3>Not sure what you need?</h3>
+        <p>Describe the problem, not the solution. We will tell you plainly whether a landing page, a full site, or an application fits, including when the honest answer is that you do not need us yet.</p>
+        <p><a class="card-link" href="/contact/">Start a conversation</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="cta">
+      <p class="eyebrow">Work with us</p>
+      <h2>Have a tool or website in mind?</h2>
+      <p>Tell us what you are trying to build, who it is for, and what finished looks like. A co-founder replies personally within one business day.</p>
+      <div class="hero-cta" style="justify-content:center">
+        <a class="btn" href={contactHref({ call: true })}>Book a free 45-min video call</a>
+        <a class="btn ghost" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      </div>
+    </div>
+  </div>
+</section>
 </BaseLayout>

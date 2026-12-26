@@ -2,162 +2,299 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FaqSection from "../components/FaqSection.astro";
 import { clientFaqs } from "../data/faqs";
-import { WEB3FORMS_ACCESS_KEY, CONTACT_EMAIL, WHATSAPP_URL } from "../data/site";
-const bookCall = "mailto:hello@bytellia.com?subject=Book%20a%20free%2045-minute%20video%20consultation&body=Hi%20Bytellia%20team%2C%0A%0AI%20would%20like%20to%20book%20a%20free%2045-minute%20video%20consultation.%0A%0AName%3A%0ABusiness%20%2F%20company%3A%0AWhat%20I%20need%20help%20with%3A%0APreferred%20times%20%28please%20give%202-3%20options%29%3A%0AMy%20timezone%3A%0A%0AThanks";
+import {
+  WEB3FORMS_ACCESS_KEY,
+  SITE_URL,
+  CONTACT_EMAIL,
+  WHATSAPP_URL,
+  BOOK_CALL_MAILTO,
+  SOCIAL_LINKS,
+} from "../data/site";
+
+const breadcrumbs = [
+  { name: "Home", href: "/" },
+  { name: "Contact" },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  name: "Contact Bytellia",
+  url: `${SITE_URL}/contact/`,
+  mainEntity: { "@id": `${SITE_URL}/#organization` },
+};
 ---
-<BaseLayout title="Contact Bytellia — hello@bytellia.com" description="Contact Bytellia, a four-person software team in Bhakkar, Pakistan. Send a project enquiry, book a free 45-minute video consultation, or email hello@bytellia.com." ogImage="/og/contact.png" ogImageAlt="Contact Bytellia — talk to the people who build it. Free 45-minute video consultation.">
-<section class="page-hero"><div class="wrap">
-  <p class="eyebrow">Contact</p>
-  <h1>Talk to the people<br>who build it.</h1>
-  <p class="lead">Send the form, book a free 45-minute video consultation, or email us — either way, a builder will read it and reply personally.</p>
-</div></section>
+<BaseLayout
+  title="Contact Bytellia: Free 45-Min Call or Project Enquiry"
+  description="Contact Bytellia in Bhakkar, Pakistan. Send a project enquiry, book a free 45-minute video consultation, message on WhatsApp, or email hello@bytellia.com."
+  ogImage="/og/contact.png"
+  ogImageAlt="Contact Bytellia: talk to the people who build it. Free 45-minute video consultation."
+  breadcrumbs={breadcrumbs}
+  schema={schema}
+>
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span>
+    </nav>
+    <p class="eyebrow">Contact</p>
+    <h1>Talk to the people<br>who build it.</h1>
+    <p class="lead">Send the form below, book a free 45-minute video consultation, or write directly to hello@bytellia.com. A co-founder reads every message and replies personally.</p>
+    <nav class="jump-nav" aria-label="On this page">
+      <a href="#enquiry">Project form</a>
+      <a href="#consultation">Free 45-min call</a>
+      <a href="#direct">Email &amp; WhatsApp</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</section>
 
-<section class="tight"><div class="wrap"><div class="contact-grid">
-  <div>
-    <article class="card" style="margin-bottom:20px">
-      <p class="eyebrow">Project enquiry</p>
-      <h2 style="font-size:1.45rem">Tell us what you want built</h2>
-      <p>A few details up front save a week of back-and-forth. Plain answers are plenty — no formal brief needed.</p>
-      <form id="contact-form" class="contact-form" method="post" action="https://api.web3forms.com/submit" novalidate>
-        <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
-        <input type="hidden" name="subject" value="New project enquiry — bytellia.com contact form" />
-        <input type="hidden" name="from_name" value="Bytellia website" />
-        <!-- Honeypot: hidden from people, bots fill it. Web3Forms drops those. -->
-        <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <div class="field-row">
-          <div class="field">
-            <label for="cf-name">Your name <span aria-hidden="true">*</span></label>
-            <input id="cf-name" name="name" type="text" required autocomplete="name" aria-describedby="cf-name-hint" />
-            <p class="field-hint" id="cf-name-hint">Who we should reply to.</p>
-          </div>
-          <div class="field">
-            <label for="cf-email">Email <span aria-hidden="true">*</span></label>
-            <input id="cf-email" name="email" type="email" required autocomplete="email" aria-describedby="cf-email-hint" />
-            <p class="field-hint" id="cf-email-hint">We reply to this address.</p>
-          </div>
-        </div>
-        <div class="field">
-          <label for="cf-company">Company or business <span class="field-optional">(optional)</span></label>
-          <input id="cf-company" name="company" type="text" autocomplete="organization" />
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="cf-type">Project type <span aria-hidden="true">*</span></label>
-            <select id="cf-type" name="project_type" required>
-              <option value="">Choose one…</option>
-              <option>Website</option>
-              <option>Web app</option>
-              <option>Mobile app</option>
-              <option>UI/UX</option>
-              <option>Branding</option>
-              <option>AI product</option>
-              <option>Maintenance</option>
-              <option>Other</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="cf-budget">Budget range (USD) <span aria-hidden="true">*</span></label>
-            <select id="cf-budget" name="budget" required aria-describedby="cf-budget-hint">
-              <option value="">Choose one…</option>
-              <option>Under $500</option>
-              <option>$500–$1,000</option>
-              <option>$1,000–$2,500</option>
-              <option>$2,500–$5,000</option>
-              <option>$5,000+</option>
-              <option>Not sure yet</option>
-            </select>
-            <p class="field-hint" id="cf-budget-hint">Starting prices are on the <a href="/services/">services page</a>.</p>
-          </div>
-        </div>
-        <div class="field">
-          <label for="cf-timeline">Timeline <span class="field-optional">(optional)</span></label>
-          <select id="cf-timeline" name="timeline">
-            <option value="">No fixed timeline</option>
-            <option>As soon as possible</option>
-            <option>Within 1 month</option>
-            <option>1–3 months</option>
-            <option>3+ months / planning ahead</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="cf-message">What do you want built? <span aria-hidden="true">*</span></label>
-          <textarea id="cf-message" name="message" rows="6" required aria-describedby="cf-message-hint"></textarea>
-          <p class="field-hint" id="cf-message-hint">What it is, who it is for, what “done” looks like, and any links or examples you like.</p>
-        </div>
-        <div class="field-check">
-          <input id="cf-call" name="book_free_call" type="checkbox" value="Yes — book a free 45-minute video consultation" />
-          <label for="cf-call">Book a free 45-minute video consultation about this</label>
-        </div>
-        <p class="form-status" id="cf-status" role="alert" aria-live="polite" hidden></p>
-        <button class="btn form-submit" type="submit" id="cf-submit">Send enquiry</button>
-        <p class="field-hint" style="margin-top:14px">Your message is emailed to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Nothing is stored in a database on this site. See our <a href="/privacy/">privacy policy</a>.</p>
-      </form>
-    </article>
-    <article class="card">
-      <h2 style="font-size:1.45rem">Starting a project? Include this</h2>
-      <ul class="ticks">
-        <li><strong>What you want built</strong> — a website, web app, mobile product, redesign, or something else.</li>
-        <li><strong>Who it is for</strong> — your customers, your team, or the public.</li>
-        <li><strong>What “done” looks like</strong> — the one or two things it must do well at launch.</li>
-        <li><strong>Any deadline</strong> — and what drives it, if it is fixed.</li>
-        <li><strong>Links or examples</strong> — anything similar you like, or an existing site we would be replacing.</li>
-      </ul>
-      <p>From there we reply with questions, an honest view on scope, and a proposed next step. If your project is not a fit for a four-person team, we will say so plainly rather than take it on and struggle.</p>
-    </article>
-  </div>
-  <div>
-    <article class="card" style="margin-bottom:20px">
-      <p class="eyebrow">Free video consultation</p>
-      <h2 style="font-size:1.45rem">Book a free 45-minute video call</h2>
-      <p>Talk directly with the people who would build your project. We will listen to what you need, ask the right questions, and give you an honest view on scope, timeline, and cost — no obligation to hire us afterwards.</p>
-      <ul class="ticks">
-        <li><strong>45 minutes, free</strong> — on a video call at a time that suits your timezone.</li>
-        <li><strong>Bring your idea</strong> — a website, app, redesign, or a problem you want solved.</li>
-        <li><strong>Leave with a next step</strong> — clear scope direction and an honest starting estimate.</li>
-      </ul>
-      <p style="margin-top:18px"><a class="btn" href={bookCall}>Book a free 45-min video call</a></p>
-      <p class="meta" style="margin-top:12px">Or tick the consultation box on the form and we will reply with a confirmed time and video link.</p>
-    </article>
-    <article class="card" style="margin-bottom:20px">
-      <p class="eyebrow">Email or WhatsApp</p>
-      <p><a class="big-mail" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-      <p>We are a small team, so replies are personal rather than instant — but every genuine message gets an answer from one of the four of us.</p>
-      <p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn" href={`mailto:${CONTACT_EMAIL}?subject=Project%20enquiry%20for%20Bytellia`}>Write an email</a>
-        <a class="btn ghost" href={WHATSAPP_URL} rel="noopener" target="_blank">WhatsApp us</a>
-      </p>
-    </article>
-    <article class="card" style="margin-bottom:20px">
-      <h2 style="font-size:1.45rem">Find us online</h2>
-      <p>We post product updates and build notes as <strong>@bytelliahq</strong>.</p>
-      <ul class="social-list"><li><a href="https://www.instagram.com/bytelliahq" rel="noopener" target="_blank">Instagram <span>@bytelliahq ↗</span></a></li><li><a href="https://www.threads.net/@bytelliahq" rel="noopener" target="_blank">Threads <span>@bytelliahq ↗</span></a></li><li><a href="https://x.com/bytelliahq" rel="noopener" target="_blank">X <span>@bytelliahq ↗</span></a></li><li><a href="https://github.com/bytelliahq" rel="noopener" target="_blank">GitHub <span>bytelliahq ↗</span></a></li><li><a href="https://www.youtube.com/@bytelliahq" rel="noopener" target="_blank">YouTube <span>@bytelliahq ↗</span></a></li></ul>
-    </article>
-    <article class="card">
-      <h2 style="font-size:1.45rem">Where we are</h2>
-      <p><strong>Bytellia</strong><br>Bhakkar, Punjab, Pakistan</p>
-      <p>We work online with people wherever they are. Our own products — <a class="card-link" href="https://quickcards.bytellia.com" rel="noopener" target="_blank">QuickCards</a> and <a class="card-link" href="https://bytpaper.bytellia.com" rel="noopener" target="_blank">Bytpaper</a> — are used well beyond our city, and client work runs the same way: clear written scope, working software shown early, and direct communication throughout.</p>
-      <p class="meta">TIMEZONE — ASIA/KARACHI (PKT, UTC+5)</p>
-    </article>
-  </div>
-</div></div></section>
+<section class="tight anchor" id="enquiry">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-stack">
+        <article class="card">
+          <p class="eyebrow">Project enquiry</p>
+          <h2 style="font-size:1.45rem">Tell us what you want built</h2>
+          <p>A few concrete details up front save a week of back-and-forth. Plain answers are plenty; no formal brief needed.</p>
 
-<section class="alt"><div class="wrap">
-  <div class="section-head">
-    <p class="eyebrow">Before you write</p>
-    <h2>Common reasons people email us</h2>
+          <form id="contact-form" class="contact-form" method="post" action="https://api.web3forms.com/submit" novalidate>
+            <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+            <input type="hidden" name="subject" value="New project enquiry (bytellia.com)" />
+            <input type="hidden" name="from_name" value="Bytellia website" />
+            <input type="hidden" name="selected_plan" id="cf-plan" value="" />
+            <!-- Honeypot field filtered by Web3Forms -->
+            <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cf-name">Your name <span aria-hidden="true">*</span></label>
+                <input id="cf-name" name="name" type="text" required autocomplete="name" placeholder="Your name" aria-describedby="cf-name-hint cf-name-err" />
+                <p class="field-hint" id="cf-name-hint">Who we should reply to.</p>
+                <p class="field-error" id="cf-name-err" hidden></p>
+              </div>
+              <div class="field">
+                <label for="cf-email">Email <span aria-hidden="true">*</span></label>
+                <input id="cf-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" aria-describedby="cf-email-hint cf-email-err" />
+                <p class="field-hint" id="cf-email-hint">We reply to this address.</p>
+                <p class="field-error" id="cf-email-err" hidden></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cf-company">Company or business <span class="field-optional">(optional)</span></label>
+              <input id="cf-company" name="company" type="text" autocomplete="organization" placeholder="Company or project name" />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="cf-type">Project type <span aria-hidden="true">*</span></label>
+                <select id="cf-type" name="project_type" required aria-describedby="cf-type-err">
+                  <option value="">Choose one...</option>
+                  <option value="Website">Website</option>
+                  <option value="Web app">Web app</option>
+                  <option value="Mobile app">Mobile app</option>
+                  <option value="UI/UX">UI/UX</option>
+                  <option value="Branding">Branding</option>
+                  <option value="AI product">AI product</option>
+                  <option value="Maintenance">Maintenance</option>
+                  <option value="Other">Other</option>
+                </select>
+                <p class="field-error" id="cf-type-err" hidden></p>
+              </div>
+
+              <div class="field">
+                <label for="cf-budget">Budget range (USD) <span aria-hidden="true">*</span></label>
+                <select id="cf-budget" name="budget" required aria-describedby="cf-budget-hint cf-budget-err">
+                  <option value="">Choose one...</option>
+                  <option value="Under $500">Under $500</option>
+                  <option value="$500 to $1,000">$500 to $1,000</option>
+                  <option value="$1,000 to $2,500">$1,000 to $2,500</option>
+                  <option value="$2,500 to $5,000">$2,500 to $5,000</option>
+                  <option value="$5,000+">$5,000+</option>
+                  <option value="Not sure yet">Not sure yet</option>
+                </select>
+                <p class="field-hint" id="cf-budget-hint">Starting prices are on the <a href="/services/">services page</a>.</p>
+                <p class="field-error" id="cf-budget-err" hidden></p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cf-timeline">Timeline <span class="field-optional">(optional)</span></label>
+              <select id="cf-timeline" name="timeline">
+                <option value="">No fixed timeline</option>
+                <option value="As soon as possible">As soon as possible</option>
+                <option value="Within 1 month">Within 1 month</option>
+                <option value="1 to 3 months">1 to 3 months</option>
+                <option value="3+ months / planning ahead">3+ months / planning ahead</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="cf-message">What do you want built? <span aria-hidden="true">*</span></label>
+              <textarea id="cf-message" name="message" rows="6" required placeholder="Describe what it does, who it is for, and any deadline or reference links..." aria-describedby="cf-message-hint cf-message-err"></textarea>
+              <p class="field-hint" id="cf-message-hint">What it is, who uses it, what finished looks like, and any links you want us to see.</p>
+              <p class="field-error" id="cf-message-err" hidden></p>
+            </div>
+
+            <div class="field-check">
+              <input id="cf-call" name="book_free_call" type="checkbox" value="Yes, book a free 45-minute video consultation" />
+              <label for="cf-call">Book a free 45-minute video consultation about this</label>
+            </div>
+
+            <div class="form-status" id="cf-status" role="status" aria-live="polite" hidden></div>
+
+            <button class="btn form-submit" type="submit" id="cf-submit">Send enquiry</button>
+            <p class="field-hint" style="margin-top:14px">Your message is delivered via Web3Forms to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Nothing is stored in a database on this site. See our <a href="/privacy/">privacy policy</a>.</p>
+          </form>
+        </article>
+
+        <article class="card">
+          <h2 style="font-size:1.35rem">What helps us give an accurate quote</h2>
+          <ul class="ticks">
+            <li><strong>What you want built:</strong> a website, web app, mobile product, redesign, or maintenance plan.</li>
+            <li><strong>Who it is for:</strong> your customers, your internal team, or the public.</li>
+            <li><strong>What finished looks like:</strong> the one or two jobs it must handle well at launch.</li>
+            <li><strong>Any real deadline:</strong> and what drives that date, if it is fixed.</li>
+            <li><strong>Reference links:</strong> an existing site we would replace, or examples you want us to study.</li>
+          </ul>
+          <p>We reply with clarifying questions, an honest view on scope, and a concrete next step. If a project is not a fit for a four-person team, we say so plainly.</p>
+        </article>
+      </div>
+
+      <div class="contact-stack">
+        <article class="card anchor" id="consultation">
+          <p class="eyebrow">Free video consultation</p>
+          <h2 style="font-size:1.4rem">Book a free 45-minute video call</h2>
+          <p>Talk directly with the co-founders who would build your project. We listen, ask questions, and give an honest view on scope, timeline, and cost, with no obligation to hire us afterwards.</p>
+          <ul class="ticks">
+            <li><strong>45 minutes, free:</strong> scheduled at a time that fits your timezone.</li>
+            <li><strong>Bring your idea:</strong> a new site, app, redesign, or technical question.</li>
+            <li><strong>Leave with clarity:</strong> scope direction and an honest starting estimate.</li>
+          </ul>
+          <p style="margin-top:18px">
+            <a class="btn" href={BOOK_CALL_MAILTO}>Request a call by email</a>
+          </p>
+          <p class="meta" style="margin-top:12px">Or tick the consultation box in the form and we will send a confirmed time and video link.</p>
+        </article>
+
+        <article class="card anchor" id="direct">
+          <p class="eyebrow">Email or WhatsApp</p>
+          <p style="margin-bottom:8px"><a class="big-mail" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+          <p>We are a four-person team, so replies are personal rather than automated. Every genuine message gets an answer within one business day.</p>
+          <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+            <a class="btn" href={`mailto:${CONTACT_EMAIL}?subject=Project%20enquiry%20for%20Bytellia`}>Write an email</a>
+            <a class="btn ghost" href={WHATSAPP_URL} rel="noopener" target="_blank">Message on WhatsApp</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2 style="font-size:1.35rem">Find us online</h2>
+          <p>We share product updates and build notes as <strong>@bytelliahq</strong>.</p>
+          <ul class="social-list">
+            {SOCIAL_LINKS.map((s) => (
+              <li>
+                <a href={s.href} rel="noopener" target="_blank">
+                  {s.name} <span>{s.handle}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </article>
+
+        <article class="card">
+          <h2 style="font-size:1.35rem">Where we are</h2>
+          <p><strong>Bytellia</strong><br>Bhakkar, Punjab, Pakistan</p>
+          <p>We work online with clients worldwide. Our own products, <a class="inline-link" href="https://quickcards.bytellia.com" rel="noopener" target="_blank">QuickCards</a> and <a class="inline-link" href="https://bytpaper.bytellia.com" rel="noopener" target="_blank">Bytpaper</a>, serve users well beyond our city, and client projects follow the same rhythm: written scope, early links, and direct communication.</p>
+          <p class="meta">TIMEZONE: ASIA/KARACHI (PKT, UTC+5)</p>
+        </article>
+      </div>
+    </div>
   </div>
-  <div class="grid grid-3">
-    <article class="card"><h3>Product support</h3><p>Something on QuickCards or Bytpaper not working as expected? Tell us the page, your device and browser, and what happened — that is usually enough for us to reproduce and fix it.</p></article>
-    <article class="card"><h3>New projects</h3><p>Websites, web applications, mobile products, UI/UX, cloud setup, AI features and branding. See <a class="card-link" href="/services/">services and starting prices</a>, then send the form above.</p></article>
-    <article class="card"><h3>Everything else</h3><p>Feedback on our products, ideas for new occasions or templates on QuickCards, or questions about MediCore's progress — all welcome at the same address.</p></article>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Before you write</p>
+      <h2>Common reasons people contact us</h2>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <h3>Product support</h3>
+        <p>Something on QuickCards or Bytpaper not working as expected? Share the page, your device and browser, and what happened so we can reproduce and fix it.</p>
+      </article>
+      <article class="card">
+        <h3>New projects</h3>
+        <p>Websites, web applications, mobile apps, UI/UX, cloud setup, AI features, and branding. Review <a class="inline-link" href="/services/">services and starting prices</a>, then submit the form above.</p>
+      </article>
+      <article class="card">
+        <h3>Product feedback &amp; ideas</h3>
+        <p>Suggestions for new QuickCards occasions or templates, Bytpaper features, or updates on MediCore are all welcome at {CONTACT_EMAIL}.</p>
+      </article>
+    </div>
   </div>
-</div></section>
-<FaqSection faqs={clientFaqs} heading="Before you write: common questions" alt />
+</section>
+
+<FaqSection faqs={clientFaqs} heading="Common questions before starting" />
 
 <script define:vars={{ accessKey: WEB3FORMS_ACCESS_KEY, contactEmail: CONTACT_EMAIL }}>
   const form = document.getElementById("contact-form");
-  const status = document.getElementById("cf-status");
+  const statusEl = document.getElementById("cf-status");
   const submitBtn = document.getElementById("cf-submit");
+
+  // Prefill form fields when arriving from /services/ or a consultation CTA
+  const params = new URLSearchParams(window.location.search);
+  const typeParam = params.get("type");
+  const planParam = params.get("plan");
+  const callParam = params.get("call");
+
+  const typeSelect = document.getElementById("cf-type");
+  const planInput = document.getElementById("cf-plan");
+  const callCheckbox = document.getElementById("cf-call");
+  const messageInput = document.getElementById("cf-message");
+
+  if (typeParam && typeSelect) {
+    const match = Array.from(typeSelect.options).find(
+      (o) => o.value.toLowerCase() === typeParam.toLowerCase()
+    );
+    if (match) typeSelect.value = match.value;
+  }
+  if (planParam && planInput) {
+    planInput.value = planParam;
+    if (messageInput && !messageInput.value) {
+      messageInput.value = "Interested in: " + planParam + "\n\n";
+    }
+  }
+  if (callParam === "1" && callCheckbox) {
+    callCheckbox.checked = true;
+  }
+
+  const requiredFields = [
+    { id: "cf-name", errId: "cf-name-err", label: "Please enter your name." },
+    { id: "cf-email", errId: "cf-email-err", label: "Please enter a valid email address." },
+    { id: "cf-type", errId: "cf-type-err", label: "Please select a project type." },
+    { id: "cf-budget", errId: "cf-budget-err", label: "Please select a budget range." },
+    { id: "cf-message", errId: "cf-message-err", label: "Please describe what you want built." },
+  ];
+
+  function clearFieldError(input, errEl) {
+    input.removeAttribute("aria-invalid");
+    if (errEl) {
+      errEl.textContent = "";
+      errEl.hidden = true;
+    }
+  }
+
+  for (const field of requiredFields) {
+    const input = document.getElementById(field.id);
+    const errEl = document.getElementById(field.errId);
+    if (!input) continue;
+    const evt = input.tagName === "SELECT" ? "change" : "input";
+    input.addEventListener(evt, () => {
+      if (input.checkValidity()) clearFieldError(input, errEl);
+    });
+  }
 
   function fieldValue(name) {
     const el = form.elements.namedItem(name);
@@ -168,8 +305,9 @@ const bookCall = "mailto:hello@bytellia.com?subject=Book%20a%20free%2045-minute%
     const lines = [
       "Name: " + fieldValue("name"),
       "Email: " + fieldValue("email"),
-      "Company: " + (fieldValue("company") || "—"),
+      "Company: " + (fieldValue("company") || "Not provided"),
       "Project type: " + fieldValue("project_type"),
+      "Selected plan: " + (fieldValue("selected_plan") || "Not specified"),
       "Budget: " + fieldValue("budget"),
       "Timeline: " + (fieldValue("timeline") || "No fixed timeline"),
       "Free 45-minute consultation: " + (form.elements.namedItem("book_free_call").checked ? "Yes" : "No"),
@@ -178,52 +316,86 @@ const bookCall = "mailto:hello@bytellia.com?subject=Book%20a%20free%2045-minute%
     ];
     return (
       "mailto:" + contactEmail +
-      "?subject=" + encodeURIComponent("Project enquiry for Bytellia — " + fieldValue("project_type")) +
+      "?subject=" + encodeURIComponent("Project enquiry for Bytellia: " + (fieldValue("project_type") || "General")) +
       "&body=" + encodeURIComponent(lines.join("\n"))
     );
   }
 
-  function showStatus(html, isError) {
-    status.innerHTML = html;
-    status.classList.toggle("error", Boolean(isError));
-    status.hidden = false;
+  function renderStatus(text, isError, fallbackHref) {
+    statusEl.textContent = "";
+    statusEl.setAttribute("role", isError ? "alert" : "status");
+    statusEl.classList.toggle("error", Boolean(isError));
+    statusEl.appendChild(document.createTextNode(text));
+
+    if (fallbackHref) {
+      statusEl.appendChild(document.createTextNode(" "));
+      const fallbackLink = document.createElement("a");
+      fallbackLink.href = fallbackHref;
+      fallbackLink.textContent = "Open prefilled email";
+      statusEl.appendChild(fallbackLink);
+      statusEl.appendChild(document.createTextNode(" or write to "));
+      const mailLink = document.createElement("a");
+      mailLink.href = "mailto:" + contactEmail;
+      mailLink.textContent = contactEmail;
+      statusEl.appendChild(mailLink);
+      statusEl.appendChild(document.createTextNode("."));
+    }
+
+    statusEl.hidden = false;
   }
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    status.hidden = true;
+    statusEl.hidden = true;
 
-    // Honeypot filled = bot. Pretend success, send nothing.
     if (form.elements.namedItem("botcheck").checked) {
       window.location.href = "/thank-you/";
       return;
     }
 
-    if (!form.checkValidity()) {
-      form.reportValidity();
-      showStatus("Please fill the required fields marked * — name, email, project type, budget and message.", true);
+    let firstInvalid = null;
+    for (const field of requiredFields) {
+      const input = document.getElementById(field.id);
+      const errEl = document.getElementById(field.errId);
+      if (!input) continue;
+      if (!input.checkValidity()) {
+        input.setAttribute("aria-invalid", "true");
+        if (errEl) {
+          errEl.textContent = field.label;
+          errEl.hidden = false;
+        }
+        if (!firstInvalid) firstInvalid = input;
+      } else {
+        clearFieldError(input, errEl);
+      }
+    }
+
+    if (firstInvalid) {
+      renderStatus("Please complete the highlighted required fields before sending.", true);
+      firstInvalid.focus();
       return;
     }
 
-    // Access key not inserted yet: never fail silently, hand off to email.
     if (!accessKey || accessKey === "REPLACE_WITH_ACCESS_KEY") {
       const link = mailtoFallback();
-      showStatus(
-        'Our form inbox is being connected, so your email app will open with everything prefilled — just press send there. ' +
-        'If nothing opens, <a href="' + link + '">tap here to open the prefilled email</a> or write to ' +
-        '<a href="mailto:' + contactEmail + '">' + contactEmail + "</a>.",
-        false
+      renderStatus(
+        "Our form inbox is being connected, so your email app will open with your details filled in.",
+        false,
+        link
       );
       window.location.href = link;
       return;
     }
 
     submitBtn.disabled = true;
-    submitBtn.textContent = "Sending…";
+    submitBtn.setAttribute("aria-busy", "true");
+    submitBtn.textContent = "Sending enquiry...";
+
     try {
       const data = Object.fromEntries(new FormData(form).entries());
       data.access_key = accessKey;
       if (!data.book_free_call) data.book_free_call = "No";
+
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -235,15 +407,15 @@ const bookCall = "mailto:hello@bytellia.com?subject=Book%20a%20free%2045-minute%
         return;
       }
       throw new Error(result.message || "Submission failed");
-    } catch (err) {
+    } catch {
       const link = mailtoFallback();
-      showStatus(
-        'Sending failed just now. Your details are safe in the form — ' +
-        '<a href="' + link + '">send them as a prefilled email instead</a>, or write to ' +
-        '<a href="mailto:' + contactEmail + '">' + contactEmail + "</a>.",
-        true
+      renderStatus(
+        "Sending failed just now, and your details are still in the form.",
+        true,
+        link
       );
       submitBtn.disabled = false;
+      submitBtn.removeAttribute("aria-busy");
       submitBtn.textContent = "Send enquiry";
     }
   });

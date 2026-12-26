@@ -8,8 +8,12 @@ export default defineConfig({
   build: { format: "directory" },
   integrations: [
     sitemap({
-      // Thank-you page is a post-submit landing page, not indexable content.
-      filter: (page) => !page.includes("/thank-you/"),
+      // Exclude post-submit confirmation and error routes from the XML sitemap.
+      filter: (page) => !page.includes("/thank-you/") && !page.includes("/404"),
+      serialize(item) {
+        item.lastmod = new Date().toISOString();
+        return item;
+      },
     }),
   ],
 });

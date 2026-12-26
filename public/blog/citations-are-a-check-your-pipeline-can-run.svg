@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-label="Excess share of hallucinated references in the second half of 2025, each database against its own pre-2023 baseline: SSRN 1.71 percent, arXiv 0.39 percent, PubMed Central 0.30 percent, bioRxiv 0.16 percent.">
+<rect width="1200" height="620" fill="#FAFAF9"/>
+<text x="60" y="66" font-family="Geist, Inter, sans-serif" font-size="33" font-weight="600" fill="#0A0A0A">Fake references, measured against each database's own past</text>
+<text x="60" y="102" font-family="Geist, Inter, sans-serif" font-size="19" fill="#525252">Excess share of references citing papers that do not exist, second half of 2025.</text>
+<text x="60" y="130" font-family="Geist, Inter, sans-serif" font-size="19" fill="#525252">Each bar uses that database's pre-2023 baseline, so this is not a quality ranking.</text>
+<g font-family="Geist, Inter, sans-serif">
+<text x="60" y="208" font-size="20" font-weight="600" fill="#0A0A0A">SSRN</text>
+<rect x="300" y="182" width="640" height="42" fill="#0A0A0A"/>
+<rect x="300" y="182" width="640" height="10" fill="#A3E635"/>
+<text x="956" y="211" font-size="21" font-weight="600" fill="#0A0A0A">1.71%</text>
+
+<text x="60" y="288" font-size="20" font-weight="600" fill="#0A0A0A">arXiv</text>
+<rect x="300" y="262" width="146" height="42" fill="#0A0A0A"/>
+<text x="462" y="291" font-size="21" font-weight="600" fill="#0A0A0A">0.39%</text>
+
+<text x="60" y="368" font-size="20" font-weight="600" fill="#0A0A0A">PubMed Central</text>
+<rect x="300" y="342" width="112" height="42" fill="#0A0A0A"/>
+<text x="428" y="371" font-size="21" font-weight="600" fill="#0A0A0A">0.30%</text>
+
+<text x="60" y="448" font-size="20" font-weight="600" fill="#0A0A0A">bioRxiv</text>
+<rect x="300" y="422" width="60" height="42" fill="#0A0A0A"/>
+<text x="376" y="451" font-size="21" font-weight="600" fill="#0A0A0A">0.16%</text>
+</g>
+<line x1="60" y1="508" x2="1140" y2="508" stroke="#0A0A0A" stroke-width="2"/>
+<text x="60" y="544" font-family="Geist, Inter, sans-serif" font-size="18" fill="#0A0A0A">128,193 hallucinated citations estimated across the four databases in 2025.</text>
+<text x="60" y="574" font-family="Geist, Inter, sans-serif" font-size="16" fill="#525252">Source: Zhao et al., Nature, 23 December 2026, via UC Berkeley Haas. Authors call the estimate conservative.</text>
+</svg>

@@ -1,7 +1,8 @@
 # Bytellia — root site (Astro)
 
-Signal Ink brand, static Astro build for https://bytellia.com. Chosen 2026-12-18
-for SEO and content scale: pages and blog posts are files, shared layout/components,
+Signal Ink brand, static Astro build for https://bytellia.com.
+Repository: `Bytellia/bytellia-website` (Bytellia GitHub organization).
+Astro chosen 2026-12-18 for SEO and content scale: pages and blog posts are files, shared layout/components,
 near-zero JavaScript shipped.
 
 ## Develop

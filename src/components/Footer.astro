@@ -1,44 +1,57 @@
 ---
+import { CONTACT_EMAIL, SOCIAL_LINKS } from "../data/site";
 ---
 <footer class="site">
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="/" aria-label="Bytellia home"><svg viewBox="0 0 48 48" role="img" aria-label="Bytellia logo"><rect class="logo-ink" x="8" y="7" width="7" height="34" rx="2"/><rect class="logo-lime" x="19" y="7" width="17" height="13" rx="3"/><rect class="logo-ink" x="17" y="24" width="20" height="17" rx="3"/></svg><span>bytellia</span></a>
-        <p class="muted" style="max-width:20rem"><strong>Byte by byte, building big.</strong></p>
-        <p class="muted" style="max-width:20rem">Bytellia is a software company in Bhakkar, Pakistan, founded by four co-founders building web, mobile and AI products — and software for clients.</p>
-        <p><a class="card-link" href="mailto:hello@bytellia.com">hello@bytellia.com</a></p>
+        <a class="brand" href="/" aria-label="Bytellia home">
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <rect class="logo-ink" x="8" y="7" width="7" height="34" rx="2" />
+            <rect class="logo-lime" x="19" y="7" width="17" height="13" rx="3" />
+            <rect class="logo-ink" x="17" y="24" width="20" height="17" rx="3" />
+          </svg>
+          <span>bytellia</span>
+        </a>
+        <p class="muted" style="max-width:20rem;margin:12px 0 8px"><strong>Byte by byte, building big.</strong></p>
+        <p class="muted" style="max-width:21rem;margin:0 0 12px">A four-person software company in Bhakkar, Pakistan building web, mobile, and AI products, alongside client software.</p>
+        <p style="margin:0"><a class="card-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
       </div>
       <nav aria-label="Products">
         <h3>Products</h3>
         <ul>
-          <li><a href="/products/#quickcards">QuickCards</a></li>
-          <li><a href="/products/#bytpaper">Bytpaper</a></li>
-          <li><a href="/products/#medicore">MediCore</a></li>
+          <li><a href="https://quickcards.bytellia.com" rel="noopener" target="_blank">QuickCards</a></li>
+          <li><a href="https://bytpaper.bytellia.com" rel="noopener" target="_blank">Bytpaper</a></li>
+          <li><a href="/products/#medicore">MediCore (in development)</a></li>
           <li><a href="/products/">All products</a></li>
         </ul>
       </nav>
       <nav aria-label="Company">
         <h3>Company</h3>
         <ul>
-          <li><a href="/services/">Services &amp; pricing</a></li>
+          <li><a href="/services/">Services and pricing</a></li>
           <li><a href="/team/">Team</a></li>
-          <li><a href="https://abdulrasheedtalal.bytellia.com" rel="noopener" target="_blank">Abdul's portfolio</a></li>
-          <li><a href="/about/">About</a></li>
+          <li><a href="/about/">About Bytellia</a></li>
           <li><a href="/blog/">Blog</a></li>
           <li><a href="/contact/">Contact</a></li>
-          <li><a href="/privacy/">Privacy policy</a></li>
-          <li><a href="/terms/">Terms of use</a></li>
+          <li><a href="/rss.xml">RSS feed</a></li>
         </ul>
       </nav>
       <nav aria-label="Social">
         <h3>Follow</h3>
-        <ul><li><a href="https://www.instagram.com/bytelliahq" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://www.threads.net/@bytelliahq" rel="noopener" target="_blank">Threads</a></li><li><a href="https://x.com/bytelliahq" rel="noopener" target="_blank">X</a></li><li><a href="https://github.com/bytelliahq" rel="noopener" target="_blank">GitHub</a></li><li><a href="https://www.youtube.com/@bytelliahq" rel="noopener" target="_blank">YouTube</a></li></ul>
+        <ul>
+          {SOCIAL_LINKS.map((s) => (
+            <li><a href={s.href} rel="noopener" target="_blank">{s.name}</a></li>
+          ))}
+        </ul>
       </nav>
     </div>
     <div class="foot-bottom">
-      <span>© {new Date().getFullYear()} Bytellia. All rights reserved.</span>
-      <span>Built in Bhakkar, Pakistan.</span>
+      <span>© {new Date().getFullYear()} Bytellia. Built in Bhakkar, Pakistan.</span>
+      <nav class="foot-legal" aria-label="Legal">
+        <a href="/privacy/">Privacy policy</a>
+        <a href="/terms/">Terms of use</a>
+      </nav>
     </div>
   </div>
 </footer>

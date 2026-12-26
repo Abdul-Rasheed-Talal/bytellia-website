@@ -2,223 +2,334 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FaqSection from "../components/FaqSection.astro";
 import { clientFaqs } from "../data/faqs";
+import { SITE_URL, CONTACT_EMAIL, contactHref } from "../data/site";
+
+const breadcrumbs = [
+  { name: "Home", href: "/" },
+  { name: "Services" },
+];
+
 const schema = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://bytellia.com/" },
-        { "@type": "ListItem", position: 2, name: "Services", item: "https://bytellia.com/services/" },
-      ],
-    },
-    {
-      "@type": "Service",
-      name: "Software development services",
-      provider: { "@id": "https://bytellia.com/#organization" },
-      areaServed: "Worldwide",
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Bytellia services",
-        itemListElement: [
-          ["Landing page", "299"], ["Business website", "799"], ["Web application / MVP", "2499"],
-          ["Mobile app", "2999"], ["UI/UX design", "499"], ["Branding pack", "399"],
-          ["AI feature add-on", "999"], ["Care and maintenance (monthly)", "149"],
-        ].map(([name, price]) => ({
-          "@type": "Offer",
-          itemOffered: { "@type": "Service", name },
-          priceSpecification: { "@type": "PriceSpecification", priceCurrency: "USD", minPrice: price },
-        })),
+  "@type": "Service",
+  name: "Software development services",
+  provider: { "@id": `${SITE_URL}/#organization` },
+  areaServed: "Worldwide",
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Bytellia services",
+    itemListElement: [
+      ["Landing page", "299"],
+      ["Business website", "799"],
+      ["Web application / MVP", "2499"],
+      ["Mobile app", "2999"],
+      ["UI/UX design", "499"],
+      ["Branding pack", "399"],
+      ["AI feature add-on", "999"],
+      ["Care and maintenance (monthly)", "149"],
+    ].map(([name, price]) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name },
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        priceCurrency: "USD",
+        minPrice: price,
       },
-    },
-  ],
+    })),
+  },
 };
-const bookCall = "mailto:hello@bytellia.com?subject=Book%20a%20free%2045-minute%20video%20consultation&body=Hi%20Bytellia%20team%2C%0A%0AI%20would%20like%20to%20book%20a%20free%2045-minute%20video%20consultation.%0A%0AName%3A%0ABusiness%20%2F%20company%3A%0AWhat%20I%20need%20help%20with%3A%0APreferred%20times%20%28please%20give%202-3%20options%29%3A%0AMy%20timezone%3A%0A%0AThanks";
-const mail = (plan: string) =>
-  `mailto:hello@bytellia.com?subject=${encodeURIComponent(`Quote request: ${plan}`)}`;
 ---
-<BaseLayout title="Services & pricing — websites, apps, UI/UX, AI | Bytellia" description="Bytellia services with starting prices in USD: landing pages from $299, business websites from $799, web apps from $2,499, mobile apps from $2,999, UI/UX, branding, AI features and maintenance." schema={schema} ogImage="/og/services.png" ogImageAlt="Bytellia services and pricing — what we build and what it costs, starting prices in USD.">
-<section class="page-hero"><div class="wrap">
-  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Services</span></nav>
-  <p class="eyebrow">Services</p>
-  <h1>What we build,<br>and what it costs.</h1>
-  <p class="lead">Starting prices in USD, stated plainly. Every project gets a written scope first and a fixed final quote before work begins — the figures below are the floor for each kind of project, not a teaser.</p>
-  <nav class="jump-nav" aria-label="On this page">
-    <a href="#websites">Websites</a><a href="#apps">Apps</a><a href="#design">Design &amp; branding</a><a href="#addons">AI &amp; care</a><a href="#how-quotes-work">How quotes work</a><a href="#faq">FAQ</a>
-  </nav>
-</div></section>
+<BaseLayout
+  title="Services & Pricing: Websites, Apps, UI/UX & AI | Bytellia"
+  description="Transparent starting prices in USD: landing pages from $299, business websites from $799, web apps from $2,499, mobile apps from $2,999, UI/UX, branding, and AI."
+  breadcrumbs={breadcrumbs}
+  schema={schema}
+  ogImage="/og/services.png"
+  ogImageAlt="Bytellia services and pricing: what we build and starting prices in USD."
+>
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Services</span>
+    </nav>
+    <p class="eyebrow">Services &amp; pricing</p>
+    <h1>What we build,<br>and what it costs.</h1>
+    <p class="lead">Starting prices in USD, stated plainly. Every project starts with a written scope and a fixed final quote before code begins. The figures below are honest starting floors, not teasers.</p>
+    <nav class="jump-nav" aria-label="On this page">
+      <a href="#websites">Websites</a>
+      <a href="#apps">Apps</a>
+      <a href="#design">Design &amp; branding</a>
+      <a href="#addons">AI &amp; care</a>
+      <a href="#how-quotes-work">How quotes work</a>
+      <a href="#faq">FAQ</a>
+    </nav>
 
-<section class="tight anchor" id="websites"><div class="wrap">
-  <div class="section-head">
-    <h2>Websites</h2>
-    <p>Web development for businesses that need to be found, understood, and contacted — fast pages, clear words, checked on real phones.</p>
+    <div class="price-strip" aria-label="Starting prices at a glance">
+      <a class="price-strip-item" href="#websites">
+        <span class="price-strip-name">Landing page / Business site</span>
+        <span class="price-strip-val">$299 / $799</span>
+      </a>
+      <a class="price-strip-item" href="#apps">
+        <span class="price-strip-name">Web app / Mobile app</span>
+        <span class="price-strip-val">$2,499 / $2,999</span>
+      </a>
+      <a class="price-strip-item" href="#design">
+        <span class="price-strip-name">Branding / UI &amp; UX</span>
+        <span class="price-strip-val">$399 / $499</span>
+      </a>
+      <a class="price-strip-item" href="#addons">
+        <span class="price-strip-name">AI add-on / Monthly care</span>
+        <span class="price-strip-val">$999 / $149/mo</span>
+      </a>
+    </div>
   </div>
-  <div class="grid grid-2">
-    <article class="card">
-      <p class="price-note">Starting at</p>
-      <p class="price">$299</p>
-      <h3>Landing page</h3>
-      <p><strong>Who it is for:</strong> one offer, one audience, one action — a product launch, a service, an event, or an ad campaign that needs somewhere honest to land.</p>
-      <ul class="ticks">
-        <li>One focused page, written and designed around a single call to action</li>
-        <li>Mobile-first layout, fast load, basic SEO and social-share tags</li>
-        <li>Contact form or WhatsApp/email link wired up</li>
-        <li>Deployed on your domain with HTTPS</li>
-      </ul>
-      <div class="plan-meta"><span>Typical timeline <strong>1–2 weeks</strong></span><span>Revisions <strong>2 rounds</strong></span></div>
-      <p class="plan-cta"><a class="btn" href={mail("Landing page")}>Request a quote</a></p>
-    </article>
-    <article class="card">
-      <p class="price-note">Starting at</p>
-      <p class="price">$799</p>
-      <h3>Business website</h3>
-      <p><strong>Who it is for:</strong> a company that needs its full story online — services, team, proof, and a way to enquire — without a page builder's bloat.</p>
-      <ul class="ticks">
-        <li>Up to 8 pages: home, services, about, team, blog, contact and similar</li>
-        <li>Custom design in your brand, light and dark themes where useful</li>
-        <li>Blog or news section you can update, sitemap and search setup</li>
-        <li>Business email and domain setup guidance</li>
-      </ul>
-      <div class="plan-meta"><span>Typical timeline <strong>2–4 weeks</strong></span><span>Revisions <strong>2 rounds</strong></span></div>
-      <p class="plan-cta"><a class="btn" href={mail("Business website")}>Request a quote</a></p>
-    </article>
-  </div>
-</div></section>
+</section>
 
-<section class="alt anchor" id="apps"><div class="wrap">
-  <div class="section-head">
-    <h2>Apps</h2>
-    <p>Web applications and mobile products built spec-first: written scope, small verified slices, working software shown early.</p>
-  </div>
-  <div class="grid grid-2">
-    <article class="card">
-      <p class="price-note">Starting at</p>
-      <p class="price">$2,499</p>
-      <h3>Web application / MVP</h3>
-      <p><strong>Who it is for:</strong> a tool with real users and data — dashboards, booking, records, internal systems — that needs to launch as a focused first version, not a platform.</p>
-      <ul class="ticks">
-        <li>Written specification and screen plan before code</li>
-        <li>Accounts and roles, database, and the core workflows in scope</li>
-        <li>Automated tests on the critical paths, deployed to cloud hosting</li>
-        <li>Handover notes so another developer can pick it up</li>
-      </ul>
-      <div class="plan-meta"><span>Typical timeline <strong>6–12 weeks</strong></span><span>Revisions <strong>per milestone</strong></span></div>
-      <p class="plan-cta"><a class="btn" href={mail("Web application / MVP")}>Request a quote</a></p>
-    </article>
-    <article class="card">
-      <p class="price-note">Starting at</p>
-      <p class="price">$2,999</p>
-      <h3>Mobile app</h3>
-      <p><strong>Who it is for:</strong> a focused mobile product with one clear job, sharing its backend and design language with your web presence.</p>
-      <ul class="ticks">
-        <li>Android and iOS from one codebase, designed phone-first</li>
-        <li>Backend API and database included where the scope needs them</li>
-        <li>Store listing assets and submission guidance</li>
-        <li>Tested on real device sizes, not only an emulator</li>
-      </ul>
-      <div class="plan-meta"><span>Typical timeline <strong>8–14 weeks</strong></span><span>Revisions <strong>per milestone</strong></span></div>
-      <p class="plan-cta"><a class="btn" href={mail("Mobile app")}>Request a quote</a></p>
-    </article>
-  </div>
-</div></section>
+<section class="tight anchor" id="websites">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Websites</h2>
+      <p>Web development for businesses that need to be found, understood, and contacted: fast pages, plain copy, checked on real phones.</p>
+    </div>
+    <div class="grid grid-2">
+      <article class="card">
+        <p class="price-note">Starting at</p>
+        <p class="price">$299</p>
+        <h3>Landing page</h3>
+        <p><strong>Best for:</strong> one offer, one audience, one action. A product launch, service page, event, or campaign that needs a clear, fast destination.</p>
+        <ul class="ticks">
+          <li>One focused page written and designed around a single call to action</li>
+          <li>Mobile-first layout, fast load, on-page SEO, and social share tags</li>
+          <li>Working contact form, email, or WhatsApp link wired up</li>
+          <li>Deployed on your domain with HTTPS</li>
+        </ul>
+        <div class="plan-meta">
+          <span>Typical timeline <strong>1 to 2 weeks</strong></span>
+          <span>Revisions <strong>2 rounds</strong></span>
+        </div>
+        <div class="plan-cta">
+          <a class="btn" href={contactHref({ type: "Website", plan: "Landing page ($299+)" })}>Request a quote</a>
+        </div>
+      </article>
 
-<section class="anchor" id="design"><div class="wrap">
-  <div class="section-head">
-    <h2>Design &amp; branding</h2>
-    <p>UI/UX and identity work for teams that already have developers, or before a build begins.</p>
+      <article class="card">
+        <p class="price-note">Starting at</p>
+        <p class="price">$799</p>
+        <h3>Business website</h3>
+        <p><strong>Best for:</strong> a company that needs its full story online (services, team, proof, blog, and enquiries) without a page builder's bloat.</p>
+        <ul class="ticks">
+          <li>Up to 8 pages: home, services, about, team, blog, contact, and legal</li>
+          <li>Custom design in your brand, with light and dark themes where useful</li>
+          <li>Blog or updates section, XML sitemap, structured data, and search setup</li>
+          <li>Business email and custom domain setup guidance</li>
+        </ul>
+        <div class="plan-meta">
+          <span>Typical timeline <strong>2 to 4 weeks</strong></span>
+          <span>Revisions <strong>2 rounds</strong></span>
+        </div>
+        <div class="plan-cta">
+          <a class="btn" href={contactHref({ type: "Website", plan: "Business website ($799+)" })}>Request a quote</a>
+        </div>
+      </article>
+    </div>
   </div>
-  <div class="grid grid-2">
-    <article class="card">
-      <p class="price-note">Starting at</p>
-      <p class="price">$499</p>
-      <h3>UI/UX design</h3>
-      <p><strong>Who it is for:</strong> a product whose screens need to become clear — or a new product that should be designed properly before anyone writes code.</p>
-      <ul class="ticks">
-        <li>Information architecture and user flows for the core tasks</li>
-        <li>Screen designs for mobile and desktop, light and dark</li>
-        <li>Colour, type and spacing tokens your developers can implement</li>
-        <li>Contrast and tap-target checks built into the design</li>
-      </ul>
-      <div class="plan-meta"><span>Typical timeline <strong>2–3 weeks</strong></span><span>Revisions <strong>2 rounds</strong></span></div>
-      <p class="plan-cta"><a class="btn" href={mail("UI/UX design")}>Request a quote</a></p>
-    </article>
-    <article class="card">
-      <p class="price-note">Starting at</p>
-      <p class="price">$399</p>
-      <h3>Branding pack</h3>
-      <p><strong>Who it is for:</strong> a new company or product that needs one consistent identity everywhere it appears, maintained by a small team.</p>
-      <ul class="ticks">
-        <li>Logo in light, dark and mono versions, plus favicon and avatar</li>
-        <li>Colour and typography system with usage tokens</li>
-        <li>Social banners and an email signature</li>
-        <li>Short written guidelines: what to do, what never to do</li>
-      </ul>
-      <div class="plan-meta"><span>Typical timeline <strong>1–2 weeks</strong></span><span>Revisions <strong>2 rounds</strong></span></div>
-      <p class="plan-cta"><a class="btn" href={mail("Branding pack")}>Request a quote</a></p>
-    </article>
-  </div>
-</div></section>
+</section>
 
-<section class="alt anchor" id="addons"><div class="wrap">
-  <div class="section-head">
-    <h2>AI features &amp; ongoing care</h2>
-    <p>Cloud and DevOps setup is included in build projects where it is needed; standalone setup is quoted after scope. These two are the common add-ons.</p>
-  </div>
-  <div class="grid grid-2">
-    <article class="card">
-      <p class="price-note">Starting at</p>
-      <p class="price">$999</p>
-      <h3>AI feature add-on</h3>
-      <p><strong>Who it is for:</strong> an existing product where one practical AI capability — search, summarising, drafting, classification — would genuinely help users.</p>
-      <ul class="ticks">
-        <li>Feasibility check first: if AI is the wrong tool, we say so</li>
-        <li>Integration into your current product and data</li>
-        <li>Clear limits and fallbacks when the model is unsure</li>
-        <li>Cost and usage notes so bills do not surprise you</li>
-      </ul>
-      <div class="plan-meta"><span>Typical timeline <strong>3–6 weeks</strong></span><span>Revisions <strong>per milestone</strong></span></div>
-      <p class="plan-cta"><a class="btn" href={mail("AI feature add-on")}>Request a quote</a></p>
-    </article>
-    <article class="card">
-      <p class="price-note">Starting at</p>
-      <p class="price">$149<span class="per"> / month</span></p>
-      <h3>Care &amp; maintenance</h3>
-      <p><strong>Who it is for:</strong> a live site or app that should stay updated, backed up, and fixable without hiring anyone.</p>
-      <ul class="ticks">
-        <li>Dependency and security updates, checked before release</li>
-        <li>Uptime checks and small content or copy changes</li>
-        <li>Priority fixes when something breaks</li>
-        <li>A short monthly note on what changed</li>
-      </ul>
-      <div class="plan-meta"><span>Term <strong>monthly, cancel anytime</strong></span><span>Response <strong>next business day</strong></span></div>
-      <p class="plan-cta"><a class="btn" href={mail("Care and maintenance")}>Request a quote</a></p>
-    </article>
-  </div>
-</div></section>
+<section class="alt anchor" id="apps">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Apps</h2>
+      <p>Web applications and mobile products built specification-first: written scope, verifiable milestones, and working software shown early.</p>
+    </div>
+    <div class="grid grid-2">
+      <article class="card">
+        <p class="price-note">Starting at</p>
+        <p class="price">$2,499</p>
+        <h3>Web application / MVP</h3>
+        <p><strong>Best for:</strong> software with real users and data (dashboards, booking tools, records, internal systems) launching as a focused first version.</p>
+        <ul class="ticks">
+          <li>Written specification and screen plan approved before code</li>
+          <li>Accounts, roles, SQL database, and core workflows in scope</li>
+          <li>Automated tests on critical paths, deployed to cloud hosting</li>
+          <li>Handover documentation so another developer can maintain it</li>
+        </ul>
+        <div class="plan-meta">
+          <span>Typical timeline <strong>6 to 12 weeks</strong></span>
+          <span>Revisions <strong>per milestone</strong></span>
+        </div>
+        <div class="plan-cta">
+          <a class="btn" href={contactHref({ type: "Web app", plan: "Web application / MVP ($2,499+)" })}>Request a quote</a>
+        </div>
+      </article>
 
-<section class="anchor" id="how-quotes-work"><div class="wrap">
-  <div class="section-head">
-    <p class="eyebrow">How quotes work</p>
-    <h2>Starting price, then a fixed quote</h2>
-    <p>Not sure where your project fits? <a href={bookCall}>Book a free 45-minute video consultation</a> and we will talk it through before any quote. The prices above are honest floors. Your final quote comes after a short written scope that we agree together — what will be built, what will not, and what “done” means. If the scope is bigger than the starting tier, the quote says so before any work begins, never after.</p>
+      <article class="card">
+        <p class="price-note">Starting at</p>
+        <p class="price">$2,999</p>
+        <h3>Mobile app</h3>
+        <p><strong>Best for:</strong> a focused mobile product with one clear job, sharing its backend and design language with your web presence.</p>
+        <ul class="ticks">
+          <li>Android and iOS from one codebase, designed phone-first</li>
+          <li>Backend API and database included where the scope needs them</li>
+          <li>App store listing assets and submission guidance</li>
+          <li>Tested on real device screen sizes, not only an emulator</li>
+        </ul>
+        <div class="plan-meta">
+          <span>Typical timeline <strong>8 to 14 weeks</strong></span>
+          <span>Revisions <strong>per milestone</strong></span>
+        </div>
+        <div class="plan-cta">
+          <a class="btn" href={contactHref({ type: "Mobile app", plan: "Mobile app ($2,999+)" })}>Request a quote</a>
+        </div>
+      </article>
+    </div>
   </div>
-  <div class="steps">
-    <div class="step"><span class="n">01</span><h3>We talk</h3><p>Book a free 45-minute video consultation, or write instead — what you want built, who it is for, and any deadline. Plain words are fine; see the <a href="/contact/">contact page</a> for what helps.</p></div>
-    <div class="step"><span class="n">02</span><h3>We scope</h3><p>Questions, an honest view on fit, and a written scope with a fixed quote and timeline.</p></div>
-    <div class="step"><span class="n">03</span><h3>Milestones</h3><p>Work is split into milestones you can see. The payment schedule is agreed in writing before work starts and tied to milestones you can see.</p></div>
-    <div class="step"><span class="n">04</span><h3>Launch &amp; care</h3><p>Checked, deployed, handed over with notes. Maintenance afterwards is optional, at the rate above.</p></div>
+</section>
+
+<section class="anchor" id="design">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Design &amp; branding</h2>
+      <p>UI/UX and brand identity work for teams that already have developers, or as a clear foundation before a build starts.</p>
+    </div>
+    <div class="grid grid-2">
+      <article class="card">
+        <p class="price-note">Starting at</p>
+        <p class="price">$499</p>
+        <h3>UI/UX design</h3>
+        <p><strong>Best for:</strong> a product whose screens need clarity, or a new product designed properly before anyone writes code.</p>
+        <ul class="ticks">
+          <li>Information architecture and user flows for core tasks</li>
+          <li>Screen designs for phone, tablet, and desktop in light and dark modes</li>
+          <li>Colour, typography, and spacing tokens ready for engineering</li>
+          <li>WCAG contrast and tap-target checks built into the system</li>
+        </ul>
+        <div class="plan-meta">
+          <span>Typical timeline <strong>2 to 3 weeks</strong></span>
+          <span>Revisions <strong>2 rounds</strong></span>
+        </div>
+        <div class="plan-cta">
+          <a class="btn" href={contactHref({ type: "UI/UX", plan: "UI/UX design ($499+)" })}>Request a quote</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <p class="price-note">Starting at</p>
+        <p class="price">$399</p>
+        <h3>Branding pack</h3>
+        <p><strong>Best for:</strong> a new company or product that needs one consistent visual identity a small team can actually maintain.</p>
+        <ul class="ticks">
+          <li>Logo in light, dark, and monochrome versions, plus favicon and avatar</li>
+          <li>Colour palette and typography system with CSS usage tokens</li>
+          <li>Social profile banners and a clean email signature</li>
+          <li>Short written guidelines: what to do, and what to avoid</li>
+        </ul>
+        <div class="plan-meta">
+          <span>Typical timeline <strong>1 to 2 weeks</strong></span>
+          <span>Revisions <strong>2 rounds</strong></span>
+        </div>
+        <div class="plan-cta">
+          <a class="btn" href={contactHref({ type: "Branding", plan: "Branding pack ($399+)" })}>Request a quote</a>
+        </div>
+      </article>
+    </div>
   </div>
-</div></section>
+</section>
+
+<section class="alt anchor" id="addons">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>AI features &amp; ongoing care</h2>
+      <p>Cloud and deployment setup is included in build projects where needed; standalone setup is quoted after scope. These two are our standard add-ons.</p>
+    </div>
+    <div class="grid grid-2">
+      <article class="card">
+        <p class="price-note">Starting at</p>
+        <p class="price">$999</p>
+        <h3>AI feature add-on</h3>
+        <p><strong>Best for:</strong> an existing product where one practical AI capability (search, summarising, drafting, classification) genuinely helps users.</p>
+        <ul class="ticks">
+          <li>Feasibility check first: if AI is the wrong tool, we say so</li>
+          <li>Integration into your current product and data workflows</li>
+          <li>Clear limits and fallbacks when model output is uncertain</li>
+          <li>API cost and usage estimates so bills do not surprise you</li>
+        </ul>
+        <div class="plan-meta">
+          <span>Typical timeline <strong>3 to 6 weeks</strong></span>
+          <span>Revisions <strong>per milestone</strong></span>
+        </div>
+        <div class="plan-cta">
+          <a class="btn" href={contactHref({ type: "AI product", plan: "AI feature add-on ($999+)" })}>Request a quote</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <p class="price-note">Starting at</p>
+        <p class="price">$149<span class="per"> / month</span></p>
+        <h3>Care &amp; maintenance</h3>
+        <p><strong>Best for:</strong> a live website or application that should stay updated, backed up, and fixable without hiring a full-time engineer.</p>
+        <ul class="ticks">
+          <li>Dependency and security updates verified before release</li>
+          <li>Uptime checks and small content or copy updates</li>
+          <li>Priority fixes when something breaks</li>
+          <li>Short monthly note summarising every change</li>
+        </ul>
+        <div class="plan-meta">
+          <span>Term <strong>monthly, cancel anytime</strong></span>
+          <span>Response <strong>next business day</strong></span>
+        </div>
+        <div class="plan-cta">
+          <a class="btn" href={contactHref({ type: "Maintenance", plan: "Care & maintenance ($149/mo)" })}>Request a quote</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="anchor" id="how-quotes-work">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How quotes work</p>
+      <h2>Starting price, then a fixed quote</h2>
+      <p>Not sure where your project fits? <a class="inline-link" href={contactHref({ call: true })}>Book a free 45-minute video consultation</a> and we will talk it through before quoting. Your final quote comes after a short written scope that we agree together: what will be built, what stays out, and what finished means.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="n">01 / TALK</span>
+        <h3>Share the problem</h3>
+        <p>Book a free 45-minute video call or fill out the <a class="inline-link" href="/contact/#enquiry">project form</a> with what you want built, who it serves, and any deadline.</p>
+      </div>
+      <div class="step">
+        <span class="n">02 / SCOPE</span>
+        <h3>Written quote &amp; timeline</h3>
+        <p>We ask clarifying questions, give an honest view on fit, and send a written scope with a fixed price and timeline.</p>
+      </div>
+      <div class="step">
+        <span class="n">03 / MILESTONES</span>
+        <h3>Visible progress</h3>
+        <p>Work is broken into milestones you can click and review. Payments follow the milestone schedule agreed before work starts.</p>
+      </div>
+      <div class="step">
+        <span class="n">04 / LAUNCH</span>
+        <h3>Handover &amp; optional care</h3>
+        <p>Checked across devices, deployed, and handed over with documentation. Monthly care afterwards is completely optional.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
 <FaqSection faqs={clientFaqs} heading="Before you ask for a quote" alt />
 
-<section class="tight"><div class="wrap"><div class="cta">
-  <p class="eyebrow">Start a project</p>
-  <h2>Tell us what you are building</h2>
-  <p>Start with a free 45-minute video consultation, or send one email with the idea, the audience, and any deadline. We reply with questions and an honest next step.</p>
-  <div class="hero-cta" style="justify-content:center">
-    <a class="btn" href={bookCall}>Book a free 45-min video call</a>
-    <a class="btn ghost" href="mailto:hello@bytellia.com?subject=Quote%20request">hello@bytellia.com</a>
+<section class="tight">
+  <div class="wrap">
+    <div class="cta">
+      <p class="eyebrow">Start a project</p>
+      <h2>Tell us what you are building</h2>
+      <p>Start with a free 45-minute video consultation or send your project details directly. We reply with questions and a clear next step.</p>
+      <div class="hero-cta" style="justify-content:center">
+        <a class="btn" href={contactHref({ call: true })}>Book a free 45-min video call</a>
+        <a class="btn ghost" href={`mailto:${CONTACT_EMAIL}?subject=Quote%20request`}>{CONTACT_EMAIL}</a>
+      </div>
+    </div>
   </div>
-</div></div></section>
+</section>
 </BaseLayout>

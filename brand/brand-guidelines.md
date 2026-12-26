@@ -164,9 +164,10 @@ Rules:
 **Byte by byte, building big.** That sentence is the voice: plain, specific,
 no inflation.
 
-- **Honest about size.** Bytellia is a three-person team — **Abdul,
-  Ali Raza, and Muhammad Imran** — building in **Bhakkar, Pakistan**, for
-  users everywhere. Say "we're a small team" proudly; never imply a big
+- **Honest about size.** Bytellia is a four-person team — **Abdul Rasheed
+  Talal, Ali Raza, Muhammad Imran, and Abdul Saboor** (all four are
+  co-founders; there is no solo founder) — building in **Bhakkar, Pakistan**,
+  for users everywhere. Say "we're a small team" proudly; never imply a big
   company, fake offices, or invented headcount.
 - **No fake claims.** No made-up user counts, testimonials, awards,
   "trusted by" logos, or download numbers. If a number is on the site, it's
@@ -199,7 +200,7 @@ Accounts that exist: Instagram, Threads, X, GitHub, YouTube.
 Not yet: LinkedIn, Facebook, WhatsApp — don't link to them until they exist.
 
 Bio line (adapt per platform, keep it true):
-*"Byte by byte, building big. A 3-person team in Bhakkar, Pakistan. bytellia.com"*
+*"Byte by byte, building big. A four-person team in Bhakkar, Pakistan. bytellia.com"*
 
 Exporting: SVGs contain live text in Geist — install Geist (or outline the
 text) before exporting PNGs for upload, or the platform render will fall

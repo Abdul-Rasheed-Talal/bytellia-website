@@ -8,12 +8,16 @@ export async function GET(context: APIContext) {
   );
   return rss({
     title: "Bytellia Blog",
-    description: "Notes from a four-person software team in Bhakkar, Pakistan.",
+    description:
+      "Notes on AI reliability, compilers, software security, and building small tools from a four-person software studio in Bhakkar, Pakistan.",
     site: context.site!,
+    customData: "<language>en-us</language>",
     items: posts.map((post) => ({
       title: post.data.title,
       description: post.data.description,
       pubDate: post.data.pubDate,
+      author: post.data.author,
+      categories: post.data.tags,
       link: `/blog/${post.id}/`,
     })),
   });

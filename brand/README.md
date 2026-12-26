@@ -43,5 +43,5 @@ the script. PNG text uses Geist if present at `/tmp/geist`, else Inter.
 
 - Handle: **@bytelliahq** (Instagram, Threads, X, GitHub, YouTube)
 - Domain: **bytellia.com** · Email: **hello@bytellia.com**
-- Team: Abdul, Ali Raza, Muhammad Imran — Bhakkar, Pakistan
+- Team: Abdul, Ali Raza, Muhammad Imran — Pakistan
 - Products: **[Name] by Bytellia** on subdomains (e.g. QuickCards)

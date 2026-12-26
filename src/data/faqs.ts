@@ -18,7 +18,7 @@ export const clientFaqs: Faq[] = [
   },
   {
     q: "Where are you based, and can we work across timezones?",
-    a: "We are based in Bhakkar, Pakistan (Asia/Karachi, UTC+5) and work online. That timezone overlaps well with UK and European mornings and afternoons, and we schedule calls at times that suit your timezone, including US clients. Most communication is written, so progress does not depend on being online at the same moment.",
+    a: "We are based in Pakistan (Asia/Karachi, UTC+5) and work online. That timezone overlaps well with UK and European mornings and afternoons, and we schedule calls at times that suit your timezone, including US clients. Most communication is written, so progress does not depend on being online at the same moment.",
   },
   {
     q: "How does payment work?",
@@ -38,14 +38,14 @@ export const clientFaqs: Faq[] = [
   },
   {
     q: "Who actually does the work?",
-    a: "The four co-founders named on our team page: Abdul Rasheed Talal, Ali Raza, Muhammad Imran, and Abdul Saboor. No subcontractors and no hand-off to people you have never spoken to.",
+    a: "The small team named on our team page: Abdul Rasheed Talal, Ali Raza, Muhammad Imran, and Abdul Saboor. No subcontractors and no hand-off to people you have never spoken to.",
   },
 ];
 
 export const homeFaqs: Faq[] = [
   {
     q: "What is Bytellia?",
-    a: "Bytellia is a software company based in Bhakkar, Pakistan, founded by four co-founders. We build web, mobile, and AI products (QuickCards and Bytpaper are live today) and provide software services to clients.",
+    a: "Bytellia is a software company based in Pakistan, founded by a small team. We build web, mobile, and AI products (QuickCards and Bytpaper are live today) and provide software services to clients.",
   },
   {
     q: "What do your services cost?",
@@ -69,6 +69,6 @@ export const homeFaqs: Faq[] = [
   },
   {
     q: "Where are you based, and who do you work with?",
-    a: "We are based in Bhakkar, Pakistan (UTC+5) and work online, with good overlap for UK and European hours and scheduled calls for US clients. If your project fits a small, focused team, location is not a barrier.",
+    a: "We are based in Pakistan (UTC+5) and work online, with good overlap for UK and European hours and scheduled calls for US clients. If your project fits a small, focused team, location is not a barrier.",
   },
 ];

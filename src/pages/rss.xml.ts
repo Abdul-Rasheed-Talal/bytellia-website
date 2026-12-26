@@ -9,7 +9,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: "Bytellia Blog",
     description:
-      "Notes on AI reliability, compilers, software security, and building small tools from a four-person software studio in Bhakkar, Pakistan.",
+      "Notes on AI reliability, compilers, software security, and building small tools from a small software studio in Pakistan.",
     site: context.site!,
     customData: "<language>en-us</language>",
     items: posts.map((post) => ({

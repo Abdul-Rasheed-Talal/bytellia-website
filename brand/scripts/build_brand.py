@@ -77,11 +77,11 @@ def write(path, content):
 # ---------------------------------------------------------------- logo SVGs
 # Primary lockups (transparent background)
 write(f"{LOGO}/logo-primary-light.svg",
-      svg(306, 96, lockup(INK, SIGNAL_L, scale=2),
-          "Bytellia logo (light)", "0 0 153 48"))
+      svg(320, 96, lockup(INK, SIGNAL_L, scale=2),
+          "Bytellia logo (light)", "0 0 320 96"))
 write(f"{LOGO}/logo-primary-dark.svg",
-      svg(306, 96, lockup(PAPER, SIGNAL_D, scale=2),
-          "Bytellia logo (dark)", "0 0 153 48"))
+      svg(320, 96, lockup(PAPER, SIGNAL_D, scale=2),
+          "Bytellia logo (dark)", "0 0 320 96"))
 
 # Icon only (transparent)
 write(f"{LOGO}/icon.svg",
@@ -91,11 +91,11 @@ write(f"{LOGO}/icon-dark.svg",
 
 # Mono lockups (single colour, for print / stamps / watermarks)
 write(f"{LOGO}/logo-mono-black.svg",
-      svg(306, 96, lockup("#000000", "#000000", scale=2),
-          "Bytellia logo (mono black)", "0 0 153 48"))
+      svg(320, 96, lockup("#000000", "#000000", scale=2),
+          "Bytellia logo (mono black)", "0 0 320 96"))
 write(f"{LOGO}/logo-mono-white.svg",
-      svg(306, 96, lockup("#FFFFFF", "#FFFFFF", scale=2),
-          "Bytellia logo (mono white)", "0 0 153 48"))
+      svg(320, 96, lockup("#FFFFFF", "#FFFFFF", scale=2),
+          "Bytellia logo (mono white)", "0 0 320 96"))
 
 # Favicon: dark rounded square, icon padded so it survives 16px.
 # Icon unit scaled 0.82 and centred: translate = (48 - 48*0.82)/2 = 4.32

@@ -1,7 +1,13 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { SITE_URL, CONTACT_EMAIL, SOCIAL_LINKS } from "../data/site";
 import "../styles/global.css";
+
+interface BreadcrumbItem {
+  name: string;
+  href?: string;
+}
 
 interface Props {
   title: string;
@@ -11,86 +17,158 @@ interface Props {
   pubDate?: Date;
   updatedDate?: Date;
   author?: string;
+  tags?: string[];
+  wordCount?: number;
+  readingMinutes?: number;
+  breadcrumbs?: BreadcrumbItem[];
   schema?: Record<string, unknown>;
   ogImage?: string;
   ogImageAlt?: string;
 }
-const { title, description, noindex = false, ogType = "website", pubDate, updatedDate, author, schema, ogImage: ogImagePath = "/og-image.png", ogImageAlt } = Astro.props;
+
+const {
+  title,
+  description,
+  noindex = false,
+  ogType = "website",
+  pubDate,
+  updatedDate,
+  author,
+  tags = [],
+  wordCount,
+  readingMinutes,
+  breadcrumbs,
+  schema,
+  ogImage: ogImagePath = "/og-image.png",
+  ogImageAlt,
+} = Astro.props;
+
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const gaId = import.meta.env.PUBLIC_GA_ID ?? "G-XZ58MXZB6V";
 const ogImage = new URL(ogImagePath, Astro.site);
-const ogAlt = ogImageAlt ?? `${title} — Bytellia preview image`;
+const ogAlt = ogImageAlt ?? `${title} | Bytellia preview image`;
+
+const graph: Record<string, unknown>[] = [
+  {
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: "Bytellia",
+    slogan: "Byte by byte, building big.",
+    url: `${SITE_URL}/`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_URL}/icon-512.png`,
+      width: 512,
+      height: 512,
+    },
+    image: `${SITE_URL}/og-image.png`,
+    email: CONTACT_EMAIL,
+    description:
+      "Bytellia is a software company based in Pakistan, founded by a small team: Abdul Rasheed Talal (Co-founder & CEO), Ali Raza, Muhammad Imran, and Abdul Saboor. The team builds web, mobile, and AI products and provides software services to clients. Its live products are QuickCards, a free greeting-card maker, and Bytpaper, a private browser-based PDF editor.",
+    address: {
+      "@type": "PostalAddress",
+      addressCountry: "PK",
+    },
+    areaServed: "Worldwide",
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: CONTACT_EMAIL,
+      contactType: "customer service",
+      availableLanguage: ["English", "Urdu"],
+    },
+    founder: [
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/team/#abdul-rasheed-talal`,
+        name: "Abdul Rasheed Talal",
+        jobTitle: "Co-founder & CEO",
+        url: "https://abdulrasheedtalal.bytellia.com/",
+        sameAs: ["https://abdulrasheedtalal.bytellia.com/"],
+        worksFor: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/team/#ali-raza`,
+        name: "Ali Raza",
+        jobTitle: "Co-founder",
+        worksFor: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/team/#muhammad-imran`,
+        name: "Muhammad Imran",
+        jobTitle: "Co-founder",
+        worksFor: { "@id": `${SITE_URL}/#organization` },
+      },
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/team/#abdul-saboor`,
+        name: "Abdul Saboor",
+        jobTitle: "Co-founder",
+        worksFor: { "@id": `${SITE_URL}/#organization` },
+      },
+    ],
+    sameAs: SOCIAL_LINKS.map((s) => s.href),
+  },
+  {
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    url: `${SITE_URL}/`,
+    name: "Bytellia",
+    alternateName: "bytellia.com",
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    inLanguage: "en",
+  },
+];
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  graph.push({
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbs.map((crumb, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: crumb.name,
+      item: crumb.href ? new URL(crumb.href, Astro.site).href : canonical.href,
+    })),
+  });
+}
+
+if (ogType === "article") {
+  graph.push({
+    "@type": "BlogPosting",
+    headline: title.replace(/\s*\|\s*Bytellia$/, ""),
+    description,
+    datePublished: pubDate?.toISOString(),
+    dateModified: (updatedDate ?? pubDate)?.toISOString(),
+    inLanguage: "en",
+    ...(tags.length > 0 ? { keywords: tags.join(", "), articleSection: tags[0] } : {}),
+    ...(wordCount ? { wordCount } : {}),
+    ...(readingMinutes ? { timeRequired: `PT${readingMinutes}M` } : {}),
+    author:
+      author === "Abdul Rasheed Talal"
+        ? {
+            "@type": "Person",
+            "@id": `${SITE_URL}/team/#abdul-rasheed-talal`,
+            name: author,
+            jobTitle: "Co-founder & CEO",
+            url: "https://abdulrasheedtalal.bytellia.com/",
+          }
+        : { "@type": "Person", name: author ?? "Bytellia" },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    mainEntityOfPage: canonical.href,
+    image: ogImage.href,
+  });
+}
+
 const jsonLd = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://bytellia.com/#organization",
-      name: "Bytellia",
-      slogan: "Byte by byte, building big.",
-      url: "https://bytellia.com/",
-      logo: "https://bytellia.com/og-image.png",
-      email: "hello@bytellia.com",
-      description:
-        "Bytellia is a software company based in Bhakkar, Pakistan, founded by four co-founders \u2014 Abdul Rasheed Talal (Co-founder & CEO), Ali Raza, Muhammad Imran and Abdul Saboor. The team builds web, mobile and AI products and provides software services to clients. Its live products are QuickCards, a free greeting-card maker, and Bytpaper, a private browser-based PDF editor.",
-      address: { "@type": "PostalAddress", addressLocality: "Bhakkar", addressCountry: "PK" },
-      founder: [
-        {
-          "@type": "Person",
-          "@id": "https://bytellia.com/team/#abdul-rasheed-talal",
-          name: "Abdul Rasheed Talal",
-          jobTitle: "Co-founder & CEO",
-          url: "https://abdulrasheedtalal.bytellia.com/",
-          sameAs: ["https://abdulrasheedtalal.bytellia.com/"],
-          worksFor: { "@id": "https://bytellia.com/#organization" },
-        },
-        { "@type": "Person", name: "Ali Raza", jobTitle: "Co-founder" },
-        { "@type": "Person", name: "Muhammad Imran", jobTitle: "Co-founder" },
-        { "@type": "Person", name: "Abdul Saboor", jobTitle: "Co-founder" },
-      ],
-      sameAs: [
-        "https://www.instagram.com/bytelliahq",
-        "https://www.threads.net/@bytelliahq",
-        "https://x.com/bytelliahq",
-        "https://github.com/bytelliahq",
-        "https://www.youtube.com/@bytelliahq",
-      ],
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://bytellia.com/#website",
-      url: "https://bytellia.com/",
-      name: "Bytellia",
-      alternateName: "bytellia.com",
-      publisher: { "@id": "https://bytellia.com/#organization" },
-      inLanguage: "en",
-    },
-    ...(ogType === "article"
-      ? [
-          {
-            "@type": "BlogPosting",
-            headline: title,
-            description,
-            datePublished: pubDate?.toISOString(),
-            dateModified: (updatedDate ?? pubDate)?.toISOString(),
-            author:
-              author === "Abdul Rasheed Talal"
-                ? {
-                    "@type": "Person",
-                    "@id": "https://bytellia.com/team/#abdul-rasheed-talal",
-                    name: author,
-                    jobTitle: "Co-founder & CEO",
-                    url: "https://abdulrasheedtalal.bytellia.com/",
-                  }
-                : { "@type": "Person", name: author ?? "Bytellia" },
-            publisher: { "@id": "https://bytellia.com/#organization" },
-            mainEntityOfPage: canonical.href,
-            image: ogImage.href,
-          },
-        ]
-      : []),
-  ],
+  "@graph": graph,
 };
+
+const robotsContent = noindex
+  ? "noindex, follow"
+  : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1";
 ---
 
 <!doctype html>
@@ -101,7 +179,8 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
+    <meta name="robots" content={robotsContent} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Bytellia" />
     <meta name="application-name" content="Bytellia" />
@@ -114,12 +193,18 @@ const jsonLd = {
     <meta property="og:image:alt" content={ogAlt} />
     {pubDate && <meta property="article:published_time" content={pubDate.toISOString()} />}
     {updatedDate && <meta property="article:modified_time" content={updatedDate.toISOString()} />}
+    {ogType === "article" && author && <meta property="article:author" content={author} />}
+    {ogType === "article" && tags.map((tag) => <meta property="article:tag" content={tag} />)}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@bytelliahq" />
+    <meta name="twitter:creator" content="@bytelliahq" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogAlt} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/icon-180.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" title="Bytellia Blog" href="/rss.xml" />
@@ -128,7 +213,7 @@ const jsonLd = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <script is:inline>
@@ -160,35 +245,74 @@ const jsonLd = {
     <Footer />
     <script>
       const root = document.documentElement;
-      const toggle = document.querySelector(".theme-toggle");
+      const toggle = document.querySelector<HTMLButtonElement>(".theme-toggle");
       const currentTheme = () =>
         root.dataset.theme ||
         (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
       const syncToggle = () => {
         if (!toggle) return;
         const dark = currentTheme() === "dark";
         toggle.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
         toggle.setAttribute("aria-pressed", String(dark));
       };
+
       syncToggle();
       toggle?.addEventListener("click", () => {
         const next = currentTheme() === "dark" ? "light" : "dark";
         root.dataset.theme = next;
         try {
           localStorage.setItem("bytellia-theme", next);
-        } catch (e) {}
+        } catch {
+          // Ignore storage restrictions in private browsing modes.
+        }
         syncToggle();
       });
-      const menuBtn = document.querySelector(".menu-btn");
-      const links = document.querySelector(".nav-links");
+
+      const menuBtn = document.querySelector<HTMLButtonElement>(".menu-btn");
+      const menuLabel = menuBtn?.querySelector<HTMLElement>(".menu-label");
+      const navPanel = document.querySelector<HTMLElement>("#nav-panel");
+      const header = document.querySelector<HTMLElement>("header.site");
+
+      const setMenuOpen = (open: boolean, returnFocus = false) => {
+        if (!menuBtn || !navPanel) return;
+        navPanel.classList.toggle("open", open);
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+        if (menuLabel) menuLabel.textContent = open ? "Close" : "Menu";
+        if (!open && returnFocus) menuBtn.focus();
+      };
+
       menuBtn?.addEventListener("click", () => {
-        const open = links?.classList.toggle("open");
-        menuBtn.setAttribute("aria-expanded", String(Boolean(open)));
+        const isOpen = navPanel?.classList.contains("open") ?? false;
+        setMenuOpen(!isOpen);
       });
-      links?.addEventListener("click", (e) => {
+
+      navPanel?.addEventListener("click", (e) => {
         if ((e.target as HTMLElement).closest("a")) {
-          links.classList.remove("open");
-          menuBtn?.setAttribute("aria-expanded", "false");
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && navPanel?.classList.contains("open")) {
+          setMenuOpen(false, true);
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        if (
+          navPanel?.classList.contains("open") &&
+          header &&
+          !header.contains(e.target as Node)
+        ) {
+          setMenuOpen(false);
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 960 && navPanel?.classList.contains("open")) {
+          setMenuOpen(false);
         }
       });
     </script>

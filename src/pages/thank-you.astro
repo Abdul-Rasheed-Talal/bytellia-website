@@ -1,50 +1,68 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { CONTACT_EMAIL, WHATSAPP_URL } from "../data/site";
+
+const breadcrumbs = [
+  { name: "Home", href: "/" },
+  { name: "Contact", href: "/contact/" },
+  { name: "Thank you" },
+];
 ---
 <BaseLayout
-  title="Thank you — Bytellia"
-  description="Thanks for contacting Bytellia. What happens next: a personal reply within one business day, free consultation scheduling, and a written quote."
+  title="Thank You | Bytellia"
+  description="Thanks for contacting Bytellia. Next steps: a personal reply within one business day, free consultation scheduling, and a written quote."
+  breadcrumbs={breadcrumbs}
   noindex
 >
-<section class="page-hero"><div class="wrap">
-  <p class="eyebrow">Message received</p>
-  <h1>Thanks — we have<br>your enquiry.</h1>
-  <p class="lead">A builder will read it and reply personally. No ticket queue, no auto-responder pretending to be a person.</p>
-</div></section>
-
-<section class="tight"><div class="wrap">
-  <div class="section-head">
-    <p class="eyebrow">What happens next</p>
-    <h2>Three steps, in order</h2>
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span>
+      <a href="/contact/">Contact</a><span aria-hidden="true">/</span>
+      <span aria-current="page">Thank you</span>
+    </nav>
+    <p class="eyebrow">Message received</p>
+    <h1>Thanks. We have<br>your enquiry.</h1>
+    <p class="lead">A co-founder will read it and reply personally. No ticket queue, and no auto-responder pretending to be a person.</p>
   </div>
-  <div class="steps steps-3">
-    <div class="step">
-      <p class="n">01 — REPLY</p>
-      <h3>Personal reply within 1 business day</h3>
-      <p>We reply from {CONTACT_EMAIL} during Pakistan business hours (Asia/Karachi, UTC+5), usually with a few clarifying questions about scope.</p>
-    </div>
-    <div class="step">
-      <p class="n">02 — FREE CALL</p>
-      <h3>Free 45-minute consultation</h3>
-      <p>If you ticked the consultation box — or want one now — we agree a time that suits your timezone and send a video link. No obligation to hire us afterwards.</p>
-    </div>
-    <div class="step">
-      <p class="n">03 — WRITTEN QUOTE</p>
-      <h3>Scope and price in writing</h3>
-      <p>You get clear scope, timeline, and price in writing before any work starts. If the project is not a fit for a four-person team, we say so plainly.</p>
-    </div>
-  </div>
+</section>
 
-  <article class="card" style="margin-top:36px">
-    <h2 style="font-size:1.45rem">Need us sooner?</h2>
-    <p>If it is urgent, or you sent the enquiry by email instead of the form, reach us directly:</p>
-    <p style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
-      <a class="btn" href={WHATSAPP_URL} rel="noopener" target="_blank">WhatsApp us</a>
-      <a class="btn ghost" href={`mailto:${CONTACT_EMAIL}`}>Email {CONTACT_EMAIL}</a>
+<section class="tight">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What happens next</p>
+      <h2>How we follow up</h2>
+    </div>
+    <div class="steps steps-3">
+      <div class="step">
+        <span class="n">01 / REPLY</span>
+        <h3>Personal reply within 1 business day</h3>
+        <p>We reply from {CONTACT_EMAIL} during Pakistan business hours (Asia/Karachi, UTC+5), usually with a few clarifying questions about scope.</p>
+      </div>
+      <div class="step">
+        <span class="n">02 / FREE CALL</span>
+        <h3>Free 45-minute consultation</h3>
+        <p>If you requested a call, or want one now, we agree on a time that suits your timezone and send a video link with no obligation to hire us afterwards.</p>
+      </div>
+      <div class="step">
+        <span class="n">03 / WRITTEN QUOTE</span>
+        <h3>Scope and price in writing</h3>
+        <p>You receive clear scope, timeline, and fixed pricing in writing before any work starts. If the project is not a fit for a small team, we say so plainly.</p>
+      </div>
+    </div>
+
+    <article class="card" style="margin-top:32px">
+      <h2 style="font-size:1.35rem">Need us sooner?</h2>
+      <p>If it is urgent, or you sent your note by email instead of the form, reach us directly:</p>
+      <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn" href={WHATSAPP_URL} rel="noopener" target="_blank">Message on WhatsApp</a>
+        <a class="btn ghost" href={`mailto:${CONTACT_EMAIL}`}>Email {CONTACT_EMAIL}</a>
+      </div>
+    </article>
+
+    <p style="margin-top:24px" class="muted">
+      While you wait, review <a class="inline-link" href="/services/">services and starting prices</a> or read <a class="inline-link" href="/blog/">recent notes on the blog</a>.
     </p>
-  </article>
-
-  <p style="margin-top:28px">While you wait: see <a class="card-link" href="/services/">services and starting prices</a>, or read the <a class="card-link" href="/blog/">blog</a> — AI and software notes from the team, byte by byte.</p>
-</div></section>
+  </div>
+</section>
 </BaseLayout>

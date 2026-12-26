@@ -8,7 +8,7 @@ Handle everywhere: **@bytelliahq** · Domain: **bytellia.com** · Email: **hello
 
 ## 1. The idea
 
-Bytellia is a small team in Bhakkar building small, useful software tools.
+Bytellia is a small team in Pakistan building small, useful software tools.
 The identity says exactly that and nothing more:
 
 - **Ink and paper first.** Near-black on warm off-white (and the reverse in
@@ -154,7 +154,7 @@ Rules:
 - Headings: Geist 600, tight tracking (−0.03em at display sizes), sentence case.
 - Body: Geist 400, 16 px minimum, line-height 1.6.
 - Labels/eyebrows: Geist Mono, uppercase, letter-spacing 0.12em, 12 px —
-  e.g. `BYTELLIA — BHAKKAR, PAKISTAN`. Numbers in tables/data: Geist Mono.
+  e.g. `BYTELLIA — PAKISTAN`. Numbers in tables/data: Geist Mono.
 - Urdu text: Noto Nastaliq Urdu with line-height ≈ 2.2 (Nastaliq is tall;
   cramped leading clips it). Never fake Urdu with a Latin font.
 - Bold (700) is sparing. If everything is bold, nothing is.
@@ -164,9 +164,10 @@ Rules:
 **Byte by byte, building big.** That sentence is the voice: plain, specific,
 no inflation.
 
-- **Honest about size.** Bytellia is a three-person team — **Abdul,
-  Ali Raza, and Muhammad Imran** — building in **Bhakkar, Pakistan**, for
-  users everywhere. Say "we're a small team" proudly; never imply a big
+- **Honest about size.** Bytellia is a small team — **Abdul Rasheed
+  Talal, Ali Raza, Muhammad Imran, and Abdul Saboor** (all four are
+  co-founders; there is no solo founder) — building in **Pakistan**,
+  for users everywhere. Say "we're a small team" proudly; never imply a big
   company, fake offices, or invented headcount.
 - **No fake claims.** No made-up user counts, testimonials, awards,
   "trusted by" logos, or download numbers. If a number is on the site, it's
@@ -199,7 +200,7 @@ Accounts that exist: Instagram, Threads, X, GitHub, YouTube.
 Not yet: LinkedIn, Facebook, WhatsApp — don't link to them until they exist.
 
 Bio line (adapt per platform, keep it true):
-*"Byte by byte, building big. A 3-person team in Bhakkar, Pakistan. bytellia.com"*
+*"Byte by byte, building big. A small team in Pakistan. bytellia.com"*
 
 Exporting: SVGs contain live text in Geist — install Geist (or outline the
 text) before exporting PNGs for upload, or the platform render will fall

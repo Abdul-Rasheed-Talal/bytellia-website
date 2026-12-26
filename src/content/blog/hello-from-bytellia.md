@@ -1,13 +1,13 @@
 ---
 title: "Hello from Bytellia: small tools, made properly"
-description: "We are a four-person software team in Bhakkar, Pakistan. This is who we are, what we have shipped — QuickCards and Web PDF — and what this blog will be about."
+description: "We are a small software team in Pakistan. This is who we are, what we have shipped — QuickCards and Web PDF — and what this blog will be about."
 pubDate: 2026-12-18
 updatedDate: 2026-12-24
 author: "Abdul Rasheed Talal"
 tags: ["bytellia", "quickcards", "launch"]
 ---
 
-We are Bytellia: a four-person software team in Bhakkar, Pakistan. This site is our home on the web, and this post is a short, honest introduction — who we are, what we have actually shipped, and what we plan to write here.
+We are Bytellia: a small software team in Pakistan. This site is our home on the web, and this post is a short, honest introduction — who we are, what we have actually shipped, and what we plan to write here.
 
 ## Why "small tools, made properly"
 
@@ -23,7 +23,7 @@ We are also building **MediCore**, a hospital management system, as a final-year
 
 ## The team
 
-Four co-founders, named: **Abdul Rasheed Talal**, **Ali Raza**, **Muhammad Imran**, and **Abdul Saboor**. No invented headcount and no stock-photo team page. When you email [hello@bytellia.com](mailto:hello@bytellia.com), one of us replies — the same people who build the software.
+The small team, named: **Abdul Rasheed Talal**, **Ali Raza**, **Muhammad Imran**, and **Abdul Saboor**. No invented headcount and no stock-photo team page. When you email [hello@bytellia.com](mailto:hello@bytellia.com), one of us replies — the same people who build the software.
 
 ## What this blog will cover
 
@@ -31,4 +31,4 @@ We will write about building products from a small city in Pakistan: what QuickC
 
 If you want to follow along, we are **@bytelliahq** on [Instagram](https://www.instagram.com/bytelliahq), [Threads](https://www.threads.net/@bytelliahq), [X](https://x.com/bytelliahq), [GitHub](https://github.com/bytelliahq) and [YouTube](https://www.youtube.com/@bytelliahq).
 
-Built in Bhakkar. Used everywhere.
+Built in Pakistan. Used everywhere.

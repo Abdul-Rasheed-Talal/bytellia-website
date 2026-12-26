@@ -1,148 +1,397 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import FaqSection from "../components/FaqSection.astro";
 import { homeFaqs } from "../data/faqs";
+import { SITE_URL, CONTACT_EMAIL, contactHref } from "../data/site";
+
+const latestPosts = (await getCollection("blog", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const fmtShort = (d: Date) =>
+  d.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Karachi",
+  });
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Bytellia software products",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      item: {
+        "@type": "WebApplication",
+        name: "QuickCards",
+        url: "https://quickcards.bytellia.com/",
+        applicationCategory: "DesignApplication",
+        operatingSystem: "Any",
+        description:
+          "Free online greeting-card maker with 600+ templates across 34 occasions.",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        creator: { "@id": `${SITE_URL}/#organization` },
+      },
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      item: {
+        "@type": "WebApplication",
+        name: "Bytpaper",
+        url: "https://bytpaper.bytellia.com/",
+        applicationCategory: "UtilitiesApplication",
+        operatingSystem: "Any",
+        description:
+          "Free browser-based PDF editor to merge, split, sign, annotate, and password-protect documents locally.",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        creator: { "@id": `${SITE_URL}/#organization` },
+      },
+    },
+  ],
+};
 ---
-<BaseLayout title="Bytellia — Byte by byte, building big." ogImage="/og/home.png" ogImageAlt="Bytellia — Byte by byte, building big. Websites, apps and AI products from Bhakkar, Pakistan." description="Bytellia is a software company in Bhakkar, Pakistan, founded by four co-founders building web, mobile and AI products: QuickCards (600+ free greeting-card templates), Bytpaper (private PDF editor), and client software services.">
-<section class="hero"><div class="wrap hero-grid">
-  <div>
-    <p class="eyebrow">Byte by byte, building big.</p>
-    <h1>Websites, apps &amp;<br><span class="hl">AI products.</span></h1>
-    <p class="lead">We are a four-person software team building focused web products: a free greeting-card maker with 600+ templates, a browser-based PDF tool, and the software we build for other people. No bloat, no dark patterns — just tools that do one job well.</p>
-    <div class="hero-cta">
-      <a class="btn" href="https://quickcards.bytellia.com" rel="noopener" target="_blank">Try QuickCards — it is live</a>
-      <a class="btn ghost" href="/products/">Explore our products</a>
-    </div>
-    <p class="hero-note">Built in Bhakkar. Used everywhere.</p>
-  </div>
-  <div class="mock" aria-hidden="true">
-    <span class="chip">600+ templates</span>
-    <div class="mock-card mock-a"><span class="tag">Birthday</span><p class="big">Happy<br>Birthday!</p><div class="lines"><i></i><i></i><i></i></div></div>
-    <div class="mock-card mock-b"><span class="tag">Eid Mubarak</span><p class="big">Eid<br>Mubarak</p><div class="lines"><i></i><i></i><i></i></div></div>
-    <div class="mock-card mock-c"><span class="tag">Sorry</span><p class="big">I am really sorry.</p><div class="lines"><i></i><i></i></div></div>
-  </div>
-</div></section>
-
-<section class="alt"><div class="wrap">
-  <div class="section-head">
-    <p class="eyebrow">Live products</p>
-    <h2>What we have shipped</h2>
-    <p>We would rather show you working software than a slide deck. These are real products, running today, built and maintained by the four of us.</p>
-  </div>
-  <div class="grid grid-3">
-    <article class="card featured" id="quickcards">
-      <span class="status">Live now</span>
-      <h3 style="margin-top:16px">QuickCards</h3>
-      <p>A free online greeting-card maker with <strong>600+ templates across 34 occasions</strong> — birthdays, weddings, Eid, Christmas, thank-you and sorry cards, and more. Pick a design, add your words, then download or share it.</p>
-      <ul class="ticks">
-        <li><strong>600+ free templates</strong> organised by occasion</li>
-        <li><strong>34 occasions</strong>, from Eid to anniversaries</li>
-        <li>Download and share your finished card</li>
-      </ul>
-      <p><a class="card-link" href="https://quickcards.bytellia.com" rel="noopener" target="_blank">Make a card at quickcards.bytellia.com →</a></p>
-    </article>
-    <article class="card" id="bytpaper">
-      <span class="status">Live now</span>
-      <h3 style="margin-top:16px">Bytpaper</h3>
-      <p>Free PDF tools that run entirely in your browser. Merge, split, sign, annotate and password-protect documents — without uploading them to a server.</p>
-      <ul class="ticks">
-        <li><strong>Merge, split, sign, protect</strong> and more</li>
-        <li><strong>Files stay in your browser</strong> — nothing is uploaded</li>
-        <li>Free to use, nothing to install</li>
-      </ul>
-      <p><a class="card-link" href="https://bytpaper.bytellia.com" rel="noopener" target="_blank">Open Bytpaper →</a></p>
-    </article>
-    <article class="card" id="medicore">
-      <span class="meta">IN DEVELOPMENT</span>
-      <h3 style="margin-top:16px">MediCore</h3>
-      <p>A hospital management system we are building as a final-year project: patient records, appointments, laboratory and prescription workflows, and billing — designed module by module, specification first.</p>
-      <ul class="ticks">
-        <li>Built <strong>spec-first</strong>, one verified module at a time</li>
-        <li>Covers core hospital workflows end to end</li>
-        <li>Not a commercial product — a serious build in progress</li>
-      </ul>
-      <p><a class="card-link" href="/products/#medicore">Read about MediCore →</a></p>
-    </article>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="section-head">
-    <p class="eyebrow">How we work</p>
-    <h2>Small team, short loop</h2>
-    <p>With four people there is nowhere for a project to get lost. The person who scopes your work is the person who builds it, tests it, and answers your email about it.</p>
-  </div>
-  <div class="steps">
-    <div class="step"><span class="n">01</span><h3>Understand first</h3><p>We start with the problem, not the tech stack: who uses this, what does success look like, and what can we leave out?</p></div>
-    <div class="step"><span class="n">02</span><h3>Write it down</h3><p>Scope, screens and rules go into a short written spec before code, so surprises surface on paper — where they are cheap.</p></div>
-    <div class="step"><span class="n">03</span><h3>Build in slices</h3><p>We ship in small, verifiable pieces and show you working software early, not a big reveal at the end.</p></div>
-    <div class="step"><span class="n">04</span><h3>Verify, then launch</h3><p>Links, forms, mobile layouts and edge cases get checked before anything is called done — then we stay reachable after launch.</p></div>
-  </div>
-</div></section>
-
-<section class="alt"><div class="wrap">
-  <div class="section-head">
-    <p class="eyebrow">Services</p>
-    <h2>What we can build for you</h2>
-    <p>Our own products keep us honest about quality. The same skills are available for your project — scoped plainly, priced plainly, and built by the people you talk to.</p>
-    <p style="margin-top:14px"><a class="card-link" href="/services/">See services and starting prices</a></p>
-  </div>
-  <div class="grid grid-3">
-    <article class="card"><span class="num">/ 01</span><h3>Web development</h3><p>Fast, accessible websites and web applications with React, TypeScript, Node.js and Express — from marketing sites that load instantly to dashboards and internal tools backed by SQL databases.</p></article>
-    <article class="card"><span class="num">/ 02</span><h3>Mobile apps</h3><p>Focused mobile experiences designed around one clear job, sharing the same backend and design language as your web product so everything stays consistent.</p></article>
-    <article class="card"><span class="num">/ 03</span><h3>UI / UX design</h3><p>Interfaces that respect the person using them: clear hierarchy, honest copy, proper contrast, and layouts checked on real phone screens — not just in a design file.</p></article>
-    <article class="card"><span class="num">/ 04</span><h3>Cloud &amp; deployment</h3><p>Sensible hosting on modern cloud platforms, custom domains, business email, and deployment pipelines — set up so updates are routine, not risky.</p></article>
-    <article class="card"><span class="num">/ 05</span><h3>AI features</h3><p>Practical AI where it genuinely helps — search, summarising, drafting, classification — integrated into your product with clear limits, not bolted on for show.</p></article>
-    <article class="card"><span class="num">/ 06</span><h3>Branding</h3><p>Names, logos, colour and type systems that a small team can actually maintain — a compact identity that looks consistent everywhere it appears.</p></article>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="grid grid-2" style="align-items:start">
+<BaseLayout
+  title="Bytellia | Web, Mobile & AI Software Studio in Pakistan"
+  ogImage="/og/home.png"
+  ogImageAlt="Bytellia: Byte by byte, building big. Websites, apps, and AI products from Pakistan."
+  description="Bytellia is a small software company in Pakistan building web, mobile, and AI products: QuickCards, Bytpaper, and fixed-quote client software."
+  schema={schema}
+>
+<section class="hero">
+  <div class="wrap hero-grid">
     <div>
-      <p class="eyebrow">Why a small team</p>
-      <h2>Honest size, serious standards</h2>
-      <p class="muted">We are four people in Bhakkar, Pakistan. We will not pretend to be a 200-person agency, and we will not take on work we cannot do properly. What you get instead is direct access, fast decisions, and people whose names are on the result.</p>
-      <p class="muted">Our own products are the proof of process: QuickCards runs with 600+ templates and 34 occasions, maintained without a big team behind it. That discipline — small scope, finished properly, kept running — is exactly what we bring to client work.</p>
-      <p><a class="card-link" href="/about/">More about Bytellia →</a></p>
+      <p class="eyebrow">Byte by byte, building big.</p>
+      <h1>Websites, apps &amp;<br><span class="hl">focused products.</span></h1>
+      <p class="lead">Bytellia is a small software studio in Pakistan. We build our own live web tools (QuickCards and Bytpaper) and take on scoped websites, web apps, mobile apps, and practical AI work for clients.</p>
+      <div class="hero-cta">
+        <a class="btn" href={contactHref({ call: true })}>Book a free 45-min call</a>
+        <a class="btn ghost" href="/services/">See services &amp; prices</a>
+      </div>
+      <div class="hero-meta">
+        <span>Small team, no hand-offs</span>
+        <span>Written scope before code</span>
+        <span>Pakistan (UTC+5)</span>
+      </div>
     </div>
-    <div class="card">
-      <h3>What working with us looks like</h3>
-      <ul class="ticks">
-        <li><strong>You talk to the builders.</strong> No account-manager telephone game.</li>
-        <li><strong>Written scope before code.</strong> You approve what will be built.</li>
-        <li><strong>Working software early.</strong> Progress you can click, not promises.</li>
-        <li><strong>Plain language.</strong> Trade-offs explained without jargon.</li>
-        <li><strong>We say no when needed.</strong> If a feature or timeline is wrong, you will hear it from us first.</li>
+
+    <aside class="hero-panel" aria-label="Bytellia product index">
+      <div class="hero-panel-head">
+        <p class="hero-panel-title">Shipped by Bytellia</p>
+        <span class="meta">3 products</span>
+      </div>
+      <ul class="hero-panel-list">
+        <li class="hero-panel-item">
+          <a class="hero-panel-link" href="https://quickcards.bytellia.com" rel="noopener" target="_blank">
+            <div class="hero-panel-row">
+              <span class="hero-panel-name">QuickCards</span>
+              <span class="status">Live</span>
+            </div>
+            <p class="hero-panel-desc">Free greeting-card maker with 600+ templates across 34 occasions. No sign-up required.</p>
+          </a>
+        </li>
+        <li class="hero-panel-item">
+          <a class="hero-panel-link" href="https://bytpaper.bytellia.com" rel="noopener" target="_blank">
+            <div class="hero-panel-row">
+              <span class="hero-panel-name">Bytpaper</span>
+              <span class="status">Live</span>
+            </div>
+            <p class="hero-panel-desc">Browser-based PDF editor: merge, split, sign, and encrypt with AES-256 without uploading files.</p>
+          </a>
+        </li>
+        <li class="hero-panel-item">
+          <a class="hero-panel-link" href="/products/#medicore">
+            <div class="hero-panel-row">
+              <span class="hero-panel-name">MediCore</span>
+              <span class="status-wip">In development</span>
+            </div>
+            <p class="hero-panel-desc">Hospital management system built specification-first as a final-year project.</p>
+          </a>
+        </li>
       </ul>
+      <div class="hero-panel-foot">
+        <span class="muted">All live tools are free to open.</span>
+        <a class="card-link" href="/products/">All products</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="alt anchor" id="products">
+  <div class="wrap">
+    <div class="section-head-row">
+      <div class="section-head">
+        <p class="eyebrow">Live products</p>
+        <h2>Working software, not a slide deck</h2>
+        <p>Two free tools are live and maintained today; a third is an active specification-first engineering build. Every status is stated plainly.</p>
+      </div>
+      <a class="card-link" href="/products/">Read full product notes</a>
+    </div>
+
+    <article class="product-feature" id="quickcards">
+      <div>
+        <span class="status">Live now</span>
+        <h3 style="margin-top:16px;font-size:1.5rem">QuickCards</h3>
+        <p class="muted">A free online greeting-card maker for birthdays, weddings, Eid, Christmas, thank-you notes, and sorry cards. Pick a template, write your message, and download or share the finished card in minutes.</p>
+        <div class="pill-row">
+          <span class="pill">No sign-up</span>
+          <span class="pill">Free downloads</span>
+          <span class="pill">Birthday, Eid, Wedding &amp; more</span>
+        </div>
+        <p style="margin:18px 0 0">
+          <a class="btn" href="https://quickcards.bytellia.com" rel="noopener" target="_blank">Open QuickCards</a>
+        </p>
+      </div>
+      <div class="product-feature-side">
+        <div class="stat-pair">
+          <div class="stat-box">
+            <p class="stat-val">600+</p>
+            <p class="stat-lbl">Free templates</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-val">34</p>
+            <p class="stat-lbl">Occasions</p>
+          </div>
+        </div>
+        <ul class="ticks">
+          <li><strong>Organised by occasion</strong> so each card is easy to find</li>
+          <li><strong>Personalise in your browser</strong> with no design software</li>
+          <li><strong>Download or share</strong> directly with the recipient</li>
+        </ul>
+      </div>
+    </article>
+
+    <div class="grid grid-2">
+      <article class="card" id="bytpaper">
+        <div>
+          <span class="status">Live now</span>
+          <h3 style="margin-top:16px">Bytpaper</h3>
+          <p>Free PDF tools that run entirely inside your browser. Merge, split, reorder pages, annotate, sign, and password-protect documents with AES-256 encryption.</p>
+          <ul class="ticks">
+            <li><strong>Files stay on your device:</strong> nothing is uploaded to our servers</li>
+            <li><strong>Urdu and Arabic shaping</strong> handled accurately</li>
+            <li><strong>No account and nothing to install</strong></li>
+          </ul>
+        </div>
+        <div class="card-foot">
+          <a class="card-link" href="https://bytpaper.bytellia.com" rel="noopener" target="_blank">Open bytpaper.bytellia.com</a>
+        </div>
+      </article>
+
+      <article class="card" id="medicore">
+        <div>
+          <span class="status-wip">In development</span>
+          <h3 style="margin-top:16px">MediCore</h3>
+          <p>A hospital management system built as a final-year project: patient records, appointments, laboratory orders, prescriptions, and billing, constructed module by module.</p>
+          <ul class="ticks">
+            <li><strong>Specification-first:</strong> every module verified before moving on</li>
+            <li><strong>End-to-end clinical workflows</strong> from intake to billing</li>
+            <li><strong>Not sold commercially today:</strong> an honest engineering build in progress</li>
+          </ul>
+        </div>
+        <div class="card-foot">
+          <a class="card-link" href="/products/#medicore">Read about MediCore</a>
+        </div>
+      </article>
     </div>
   </div>
-</div></section>
+</section>
 
-<section class="alt"><div class="wrap">
-  <div class="section-head">
-    <p class="eyebrow">The team</p>
-    <h2>Four people, named</h2>
-    <p>No stock photos, no invented headcount. This is the whole company.</p>
-  </div>
-  <div class="grid grid-2">
-    <article class="card"><div class="avatar lime" aria-hidden="true">AR</div><h3>Abdul Rasheed Talal</h3><p class="role">Co-founder &amp; CEO</p><p>Leads product and engineering. Builds across the stack with React, Node.js, Python and TypeScript, and owns the spec-first process behind MediCore.</p><div class="pill-row"><span class="pill">React</span><span class="pill">Node.js</span><span class="pill">Python</span><span class="pill">TypeScript</span></div></article>
-    <article class="card"><div class="avatar" aria-hidden="true">AR</div><h3>Ali Raza</h3><p class="role">Co-founder</p><p>Builds interfaces and the services behind them, working with React on the front end and Express with SQL databases on the back end.</p><div class="pill-row"><span class="pill">React</span><span class="pill">Express</span><span class="pill">SQL</span></div></article>
-    <article class="card"><div class="avatar" aria-hidden="true">MI</div><h3>Muhammad Imran</h3><p class="role">Co-founder</p><p>Focuses on back-end systems and deployment: SQL, Node.js and Express services, packaged and run with Docker.</p><div class="pill-row"><span class="pill">SQL</span><span class="pill">Node.js</span><span class="pill">Express</span><span class="pill">Docker</span></div></article>
-    <article class="card"><div class="avatar" aria-hidden="true">AS</div><h3>Abdul Saboor</h3><p class="role">Co-founder</p><p>Works across product development with the rest of the team, helping turn written scope into shipped, checked software.</p><div class="pill-row"><span class="pill">Product development</span></div></article>
-  </div>
-  <p style="margin-top:24px"><a class="card-link" href="/team/">Meet the full team</a></p>
-</div></section>
+<section class="anchor" id="services">
+  <div class="wrap">
+    <div class="section-head-row">
+      <div class="section-head">
+        <p class="eyebrow">Services &amp; starting prices</p>
+        <h2>What we build for clients</h2>
+        <p>Our own products keep our standards honest. You get written scope, starting prices in USD, and a fixed final quote before code starts.</p>
+      </div>
+      <a class="btn ghost" href="/services/">Compare all plans</a>
+    </div>
 
-<FaqSection faqs={homeFaqs} heading="Frequently asked" />
-
-<section class="tight"><div class="wrap"><div class="cta">
-  <p class="eyebrow">Work with us</p>
-  <h2>Have a small tool in mind?</h2>
-  <p>Book a free 45-minute video consultation, or tell us by email what you are trying to build. We reply personally — the same people who would build it.</p>
-  <div class="hero-cta" style="justify-content:center">
-    <a class="btn" href="mailto:hello@bytellia.com?subject=Book%20a%20free%2045-minute%20video%20consultation&body=Hi%20Bytellia%20team%2C%0A%0AI%20would%20like%20to%20book%20a%20free%2045-minute%20video%20consultation.%0A%0AName%3A%0ABusiness%20%2F%20company%3A%0AWhat%20I%20need%20help%20with%3A%0APreferred%20times%20%28please%20give%202-3%20options%29%3A%0AMy%20timezone%3A%0A%0AThanks">Book a free 45-min video call</a>
-    <a class="btn ghost" href="mailto:hello@bytellia.com">hello@bytellia.com</a>
+    <div class="service-ledger">
+      <div class="service-row">
+        <span class="service-row-num">01</span>
+        <h3 class="service-row-title">Websites &amp; landing pages</h3>
+        <p class="service-row-desc">Fast, accessible marketing pages and multi-page business sites tuned for search, real phone screens, and clean handoff.</p>
+        <span class="service-row-price"><a href="/services/#websites">From $299</a></span>
+      </div>
+      <div class="service-row">
+        <span class="service-row-num">02</span>
+        <h3 class="service-row-title">Web applications &amp; MVPs</h3>
+        <p class="service-row-desc">Focused software with React, TypeScript, Node.js, Express, and SQL databases, scoped on paper and delivered in verifiable milestones.</p>
+        <span class="service-row-price"><a href="/services/#apps">From $2,499</a></span>
+      </div>
+      <div class="service-row">
+        <span class="service-row-num">03</span>
+        <h3 class="service-row-title">Mobile apps</h3>
+        <p class="service-row-desc">Android and iOS apps designed phone-first around one clear job, sharing the backend and visual language of your web product.</p>
+        <span class="service-row-price"><a href="/services/#apps">From $2,999</a></span>
+      </div>
+      <div class="service-row">
+        <span class="service-row-num">04</span>
+        <h3 class="service-row-title">UI/UX design &amp; branding</h3>
+        <p class="service-row-desc">Clear hierarchy, WCAG-checked contrast, design tokens, and compact brand identities a small team can keep consistent.</p>
+        <span class="service-row-price"><a href="/services/#design">From $399</a></span>
+      </div>
+      <div class="service-row">
+        <span class="service-row-num">05</span>
+        <h3 class="service-row-title">Practical AI features</h3>
+        <p class="service-row-desc">Search, summarisation, drafting, and classification integrated with explicit limits, fallback behaviour, and clear cost notes.</p>
+        <span class="service-row-price"><a href="/services/#addons">From $999</a></span>
+      </div>
+      <div class="service-row">
+        <span class="service-row-num">06</span>
+        <h3 class="service-row-title">Care, cloud &amp; maintenance</h3>
+        <p class="service-row-desc">Dependency updates, uptime checks, small content edits, and next-business-day support from the engineers who built your site.</p>
+        <span class="service-row-price"><a href="/services/#addons">From $149/mo</a></span>
+      </div>
+    </div>
   </div>
-</div></div></section>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How we work</p>
+      <h2>Small team, short loop</h2>
+      <p>With a small team there is nowhere for a project to get lost. The person who scopes your work builds it, tests it, and answers your email.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="n">01 / UNDERSTAND</span>
+        <h3>Problem before stack</h3>
+        <p>Who uses this, what does success look like, and what can we leave out? We agree on the job before choosing tools.</p>
+      </div>
+      <div class="step">
+        <span class="n">02 / SPECIFY</span>
+        <h3>Write the scope down</h3>
+        <p>Screens, rules, and boundaries go into a short written spec before code, so surprises surface on paper while they are cheap.</p>
+      </div>
+      <div class="step">
+        <span class="n">03 / BUILD</span>
+        <h3>Ship in slices</h3>
+        <p>We deliver small, testable pieces and show working software early instead of disappearing until a final reveal.</p>
+      </div>
+      <div class="step">
+        <span class="n">04 / VERIFY</span>
+        <h3>Check, then launch</h3>
+        <p>Links, forms, contrast, mobile layouts, and edge cases are verified before launch, and we stay reachable afterwards.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="grid grid-2" style="align-items:start">
+      <div>
+        <p class="eyebrow">Why a small studio</p>
+        <h2>Honest size, direct accountability</h2>
+        <p class="muted">We are a small team in Pakistan. We do not pretend to be a 200-person agency, and we do not take on work we cannot finish properly. You get direct access to builders, quick decisions, and people whose names sit on the release.</p>
+        <p class="muted">QuickCards runs with 600+ templates and 34 occasions maintained by a small team. That habit of tight scope, clean execution, and long-term upkeep is what we bring to client software.</p>
+        <p><a class="card-link" href="/about/">Read the full Bytellia story</a></p>
+      </div>
+      <div class="card">
+        <h3>What working with us looks like</h3>
+        <ul class="ticks">
+          <li><strong>You talk to the builders.</strong> No sales hand-off or account-manager relay.</li>
+          <li><strong>Fixed quote after written scope.</strong> You approve what will be built before paying.</li>
+          <li><strong>Working software early.</strong> Clickable links at each milestone, not mock promises.</li>
+          <li><strong>Plain trade-offs.</strong> Clear explanations of cost, stack, and maintenance.</li>
+          <li><strong>Honest boundaries.</strong> If a feature or timeline is wrong, we say so upfront.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head-row">
+      <div class="section-head">
+        <p class="eyebrow">The team</p>
+        <h2>A small team, named</h2>
+        <p>No stock portraits, no invented headcount. This is the entire company.</p>
+      </div>
+      <a class="card-link" href="/team/">Full team bios</a>
+    </div>
+    <div class="team-strip">
+      <article class="team-compact">
+        <div class="avatar lime" aria-hidden="true">AR</div>
+        <h3>Abdul Rasheed Talal</h3>
+        <p class="role">Co-founder &amp; CEO</p>
+        <p>Product, full-stack React, Node.js, Python, TypeScript, and spec-first architecture.</p>
+      </article>
+      <article class="team-compact">
+        <div class="avatar" aria-hidden="true">AR</div>
+        <h3>Ali Raza</h3>
+        <p class="role">Co-founder</p>
+        <p>Front-end interfaces in React paired with Express APIs and SQL databases.</p>
+      </article>
+      <article class="team-compact">
+        <div class="avatar" aria-hidden="true">MI</div>
+        <h3>Muhammad Imran</h3>
+        <p class="role">Co-founder</p>
+        <p>Back-end systems, SQL modelling, Node.js, Express, and Docker deployment.</p>
+      </article>
+      <article class="team-compact">
+        <div class="avatar" aria-hidden="true">AS</div>
+        <h3>Abdul Saboor</h3>
+        <p class="role">Co-founder</p>
+        <p>Product development across scope, implementation, and release verification.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+{latestPosts.length > 0 && (
+  <section>
+    <div class="wrap">
+      <div class="section-head-row">
+        <div class="section-head">
+          <p class="eyebrow">From the blog</p>
+          <h2>Recent engineering notes</h2>
+          <p>Field notes on AI reliability, compilers, software security, and building small tools.</p>
+        </div>
+        <a class="card-link" href="/blog/">All {latestPosts.length > 0 ? "blog posts" : "posts"}</a>
+      </div>
+      <div class="blog-rows">
+        {latestPosts.map((post) => (
+          <article class="blog-row">
+            <time class="meta" datetime={post.data.pubDate.toISOString()}>
+              {fmtShort(post.data.pubDate).toUpperCase()}
+            </time>
+            <div>
+              <h3 class="blog-row-title">
+                <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+              </h3>
+              <p class="blog-row-desc">{post.data.description}</p>
+            </div>
+            <a class="card-link" href={`/blog/${post.id}/`}>Read post</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<FaqSection faqs={homeFaqs} heading="Frequently asked questions" alt />
+
+<section class="tight">
+  <div class="wrap">
+    <div class="cta">
+      <p class="eyebrow">Work with us</p>
+      <h2>Have a website or tool in mind?</h2>
+      <p>Book a free 45-minute video consultation or send your project details directly. A co-founder replies personally within one business day.</p>
+      <div class="hero-cta" style="justify-content:center">
+        <a class="btn" href={contactHref({ call: true })}>Book a free 45-min video call</a>
+        <a class="btn ghost" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      </div>
+    </div>
+  </div>
+</section>
 </BaseLayout>

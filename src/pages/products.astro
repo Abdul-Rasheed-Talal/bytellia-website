@@ -1,73 +1,192 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE_URL, CONTACT_EMAIL, contactHref } from "../data/site";
+
+const breadcrumbs = [
+  { name: "Home", href: "/" },
+  { name: "Products" },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      name: "Bytellia products",
+      url: `${SITE_URL}/products/`,
+      description:
+        "Software built and maintained by Bytellia: QuickCards, Bytpaper, and MediCore.",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+    },
+    {
+      "@type": "WebApplication",
+      name: "QuickCards",
+      url: "https://quickcards.bytellia.com/",
+      applicationCategory: "DesignApplication",
+      operatingSystem: "Any",
+      description:
+        "Free online greeting-card maker with 600+ templates across 34 occasions including birthdays, weddings, Eid, Christmas, thank-you, and sorry cards.",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      creator: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "WebApplication",
+      name: "Bytpaper",
+      url: "https://bytpaper.bytellia.com/",
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any",
+      description:
+        "Free browser-based PDF suite to merge, split, annotate, sign, and AES-256 password-protect PDF files without uploading documents to a server.",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      creator: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
+};
 ---
-<BaseLayout title="Products \u2014 QuickCards, Bytpaper & MediCore | Bytellia" description="Bytellia products: QuickCards, a free greeting-card maker with 600+ templates across 34 occasions; Bytpaper, private browser-based PDF tools; and MediCore, in development." ogImage="/og/products.png" ogImageAlt="Bytellia products — QuickCards, Bytpaper and MediCore.">
-<section class="page-hero"><div class="wrap">
-  <p class="eyebrow">Products</p>
-  <h1>Tools we build<br>and run ourselves.</h1>
-  <p class="lead">Everything on this page is real software made by our four-person team in Bhakkar. Two products are live and free to use today; the third is a serious system still in development. We list them honestly, with their actual status.</p>
-</div></section>
-
-<section class="tight"><div class="wrap">
-  <article class="card featured" id="quickcards" style="padding:40px">
-    <span class="status">Live now</span>
-    <h2 style="margin-top:18px">QuickCards</h2>
-    <p style="max-width:46rem">QuickCards is our free online greeting-card maker. It holds <strong>600+ templates across 34 occasions</strong> — birthdays, weddings, Eid, Christmas, anniversaries, thank-you notes, sorry cards and more — so the right card is usually a search away instead of a design project. You choose a template, add your own words, and download or share the finished card with the person it is for.</p>
-    <p style="max-width:46rem">We built QuickCards because sending a thoughtful card should not require design software, a subscription, or an afternoon. The catalogue keeps growing by occasion, and the site is organised so each occasion is easy to browse and search engines can index every category properly.</p>
-    <div class="pill-row"><span class="pill">600+ free templates</span><span class="pill">34 occasions</span><span class="pill">Birthday</span><span class="pill">Wedding</span><span class="pill">Eid</span><span class="pill">Christmas</span><span class="pill">Sorry cards</span><span class="pill">Download &amp; share</span></div>
-    <p><a class="btn" href="https://quickcards.bytellia.com" rel="noopener" target="_blank">Make a card — quickcards.bytellia.com</a></p>
-  </article>
-</div></section>
-
-<section class="tight" style="padding-top:0"><div class="wrap"><div class="grid grid-2">
-  <article class="card" id="bytpaper">
-    <span class="status">Live now</span>
-    <h2 style="margin-top:16px;font-size:1.7rem">Bytpaper</h2>
-    <p>Bytpaper is our free PDF suite that runs entirely in your browser. Merge and split files, organise pages, annotate, fill forms, sign, and password-protect documents — then save the result.</p>
-    <p>The important part is where the work happens: <strong>your files stay in your browser</strong>. Nothing is uploaded to a server, which makes Bytpaper a sensible choice for documents you would rather keep on your own device, and it means there is nothing to install and no account to create.</p>
-    <ul class="ticks">
-      <li><strong>Merge and split</strong> PDFs, organise pages</li>
-      <li><strong>Sign and annotate</strong> documents</li>
-      <li><strong>Password-protect</strong> with AES-256 encryption</li>
-      <li><strong>Urdu/Arabic text</strong> support that shapes correctly</li>
-    </ul>
-    <p><a class="card-link" href="https://bytpaper.bytellia.com" rel="noopener" target="_blank">Open Bytpaper — bytpaper.bytellia.com →</a></p>
-  </article>
-  <article class="card" id="medicore">
-    <span class="meta">IN DEVELOPMENT — FINAL-YEAR PROJECT</span>
-    <h2 style="margin-top:16px;font-size:1.7rem">MediCore</h2>
-    <p>MediCore is a hospital management system in development as a final-year project. It is being built the way we believe serious software should be: specification first, then one module at a time, each verified before the next begins.</p>
-    <p>The system covers the core workflows a hospital runs on — patient records, appointments, laboratory orders and results, prescriptions, and billing. It is <strong>not sold as a commercial product</strong> today, and we will not pretend otherwise; it is a substantial build in progress, and it is where much of our engineering discipline comes from.</p>
-    <ul class="ticks">
-      <li>Spec-first, module-by-module development</li>
-      <li>Patient, appointment, lab and prescription workflows</li>
-      <li>Billing module in progress</li>
-    </ul>
-    <p class="muted">Interested in following MediCore, or running a facility with similar needs? <a class="card-link" href="mailto:hello@bytellia.com">Write to us →</a></p>
-  </article>
-</div></div></section>
-
-<section class="alt"><div class="wrap">
-  <div class="section-head">
-    <p class="eyebrow">Our approach to products</p>
-    <h2>Small scope. Finished properly. Kept running.</h2>
-    <p>Each product above started as one clear job. That restraint is deliberate: a tool that does one thing well is easier to trust, easier to maintain, and easier to improve without breaking what people rely on.</p>
+<BaseLayout
+  title="Products: QuickCards, Bytpaper & MediCore | Bytellia"
+  description="Bytellia software products: QuickCards (600+ free greeting-card templates), Bytpaper (private browser PDF tools), and MediCore (hospital system in development)."
+  ogImage="/og/products.png"
+  ogImageAlt="Bytellia products: QuickCards, Bytpaper, and MediCore."
+  breadcrumbs={breadcrumbs}
+  schema={schema}
+>
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Products</span>
+    </nav>
+    <p class="eyebrow">Products</p>
+    <h1>Tools we build<br>and run ourselves.</h1>
+    <p class="lead">Everything on this page is real software built by our small team in Pakistan. Two products are live and free to use today; the third is a larger system still in development. Every status is stated honestly.</p>
+    <nav class="jump-nav" aria-label="On this page">
+      <a href="#quickcards">QuickCards</a>
+      <a href="#bytpaper">Bytpaper</a>
+      <a href="#medicore">MediCore</a>
+      <a href="#approach">Our approach</a>
+    </nav>
   </div>
-  <div class="grid grid-3">
-    <article class="card"><h3>One job, done well</h3><p>QuickCards makes cards. Bytpaper handles PDFs in your browser. Neither tries to be a platform, and that focus is why a four-person team can keep both running and improving.</p></article>
-    <article class="card"><h3>Respect for the user</h3><p>Free templates that are actually free, files that stay on your device, pages that load fast on modest connections — the details people feel are the product.</p></article>
-    <article class="card"><h3>Honest status</h3><p>Live means live, demo means demo, and in development means exactly that. We would rather understate a product's status than oversell it.</p></article>
-  </div>
-  <p class="muted" style="margin-top:32px;max-width:46rem">Want something like this built for your business — a focused tool, a customer-facing site, or an internal system? That is the other half of what we do. See <a class="card-link" href="/services/">services and pricing</a>, <a class="card-link" href="/team/">who we are</a> or <a class="card-link" href="/contact/">start a conversation</a>.</p>
-</div></section>
+</section>
 
-<section class="tight"><div class="wrap"><div class="cta">
-  <p class="eyebrow">Work with us</p>
-  <h2>Have a small tool in mind?</h2>
-  <p>Tell us what you are trying to build, who it is for, and what “done” looks like. We reply personally — the same people who would build it.</p>
-  <div class="hero-cta" style="justify-content:center">
-    <a class="btn" href="mailto:hello@bytellia.com">hello@bytellia.com</a>
-    <a class="btn ghost" href="/products/">See what we have shipped</a>
+<section class="tight anchor" id="quickcards">
+  <div class="wrap">
+    <article class="product-feature">
+      <div>
+        <span class="status">Live now</span>
+        <h2 style="margin-top:16px">QuickCards</h2>
+        <p class="muted">QuickCards is our free online greeting-card maker with <strong>600+ templates across 34 occasions</strong>: birthdays, weddings, Eid, Christmas, anniversaries, thank-you notes, sorry cards, and more. Choose a design, add your own message, and download or share the finished card.</p>
+        <p class="muted">We built QuickCards because sending a thoughtful card should not require design software, a subscription, or an afternoon. The catalogue grows occasion by occasion, structured so every category is fast to browse on a phone.</p>
+        <div class="pill-row">
+          <span class="pill">600+ free templates</span>
+          <span class="pill">34 occasions</span>
+          <span class="pill">Birthday</span>
+          <span class="pill">Wedding</span>
+          <span class="pill">Eid</span>
+          <span class="pill">Christmas</span>
+          <span class="pill">Sorry cards</span>
+          <span class="pill">No sign-up</span>
+        </div>
+        <p style="margin:20px 0 0">
+          <a class="btn" href="https://quickcards.bytellia.com" rel="noopener" target="_blank">Open QuickCards</a>
+        </p>
+      </div>
+      <div class="product-feature-side">
+        <div class="stat-pair">
+          <div class="stat-box">
+            <p class="stat-val">600+</p>
+            <p class="stat-lbl">Free card templates</p>
+          </div>
+          <div class="stat-box">
+            <p class="stat-val">34</p>
+            <p class="stat-lbl">Occasion categories</p>
+          </div>
+        </div>
+        <ul class="ticks">
+          <li><strong>Free to personalise and download</strong> with no watermark paywall</li>
+          <li><strong>Dedicated pages per occasion</strong> for quick browsing</li>
+          <li><strong>Runs on quickcards.bytellia.com</strong> directly in any browser</li>
+        </ul>
+      </div>
+    </article>
+
+    <div class="grid grid-2">
+      <article class="card anchor" id="bytpaper">
+        <div>
+          <span class="status">Live now</span>
+          <h2 style="margin-top:16px;font-size:1.65rem">Bytpaper</h2>
+          <p>Bytpaper is our free PDF suite that runs entirely in your browser. Merge and split files, organise pages, annotate, fill forms, sign, and password-protect documents, then save the result locally.</p>
+          <p>The key detail is where the work runs: <strong>your files stay in your browser</strong>. Nothing is uploaded to our servers, so sensitive documents remain on your device with no account to create and nothing to install.</p>
+          <ul class="ticks">
+            <li><strong>Merge and split</strong> PDFs and reorder pages</li>
+            <li><strong>Sign and annotate</strong> documents directly</li>
+            <li><strong>Password-protect</strong> with AES-256 encryption</li>
+            <li><strong>Urdu and Arabic text</strong> support that shapes accurately</li>
+          </ul>
+        </div>
+        <div class="card-foot">
+          <a class="btn ghost" href="https://bytpaper.bytellia.com" rel="noopener" target="_blank">Open Bytpaper</a>
+        </div>
+      </article>
+
+      <article class="card anchor" id="medicore">
+        <div>
+          <span class="status-wip">In development (final-year project)</span>
+          <h2 style="margin-top:16px;font-size:1.65rem">MediCore</h2>
+          <p>MediCore is a hospital management system in development as a final-year project. We are building it specification-first, one module at a time, verifying each workflow before starting the next.</p>
+          <p>It covers core hospital operations: patient records, appointments, laboratory orders and results, prescriptions, and billing. It is <strong>not sold as a commercial product</strong> today, and it is where we practise heavier multi-module architecture.</p>
+          <ul class="ticks">
+            <li>Specification-first, module-by-module build</li>
+            <li>Patient, appointment, lab, and prescription workflows</li>
+            <li>Billing module currently in progress</li>
+          </ul>
+        </div>
+        <div class="card-foot">
+          <p class="muted" style="margin:0">Running a clinic or interested in following MediCore? <a class="inline-link" href={`mailto:${CONTACT_EMAIL}?subject=MediCore%20updates`}>Email hello@bytellia.com</a></p>
+        </div>
+      </article>
+    </div>
   </div>
-</div></div></section>
+</section>
+
+<section class="alt anchor" id="approach">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">How we build products</p>
+      <h2>Small scope. Finished properly. Kept running.</h2>
+      <p>Each product started as one clear job. That restraint lets a small team keep tools fast, reliable, and improving without breaking what people depend on.</p>
+    </div>
+    <div class="steps steps-3">
+      <div class="step">
+        <span class="n">01 / FOCUS</span>
+        <h3>One job, done well</h3>
+        <p>QuickCards makes cards. Bytpaper handles PDFs in your browser. Neither tries to become a bloated suite, which is why four people can maintain both.</p>
+      </div>
+      <div class="step">
+        <span class="n">02 / PRIVACY &amp; SPEED</span>
+        <h3>Respect for the user</h3>
+        <p>Free templates that stay free, PDF files that never leave your device, and pages that load fast on modest mobile connections.</p>
+      </div>
+      <div class="step">
+        <span class="n">03 / HONESTY</span>
+        <h3>Clear status labels</h3>
+        <p>Live means live, and in development means exactly that. We state what works today instead of dressing prototypes as finished products.</p>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:32px;max-width:46rem">Need a focused tool, business website, or web app built with the same discipline? View our <a class="inline-link" href="/services/">services and starting prices</a>, meet <a class="inline-link" href="/team/">the team</a>, or <a class="inline-link" href="/contact/">send a project enquiry</a>.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="cta">
+      <p class="eyebrow">Work with us</p>
+      <h2>Have a tool or website in mind?</h2>
+      <p>Tell us what you are trying to build, who it is for, and what finished looks like. A co-founder replies personally within one business day.</p>
+      <div class="hero-cta" style="justify-content:center">
+        <a class="btn" href={contactHref({ call: true })}>Book a free 45-min video call</a>
+        <a class="btn ghost" href="/services/">See services &amp; prices</a>
+      </div>
+    </div>
+  </div>
+</section>
 </BaseLayout>

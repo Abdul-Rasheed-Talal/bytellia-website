@@ -20,7 +20,7 @@
  * Cloudflare Turnstile can be added later once a Turnstile site key exists
  * (Web3Forms supports it) — it is intentionally not faked here.
  */
-export const WEB3FORMS_ACCESS_KEY = "REPLACE_WITH_ACCESS_KEY";
+export const WEB3FORMS_ACCESS_KEY = "a2a17065-34ae-4902-912c-05a05543f33c";
 
 export const CONTACT_EMAIL = "hello@bytellia.com";
 export const WHATSAPP_URL = "https://wa.me/923338054030";
